@@ -49,6 +49,12 @@ public class ReminderActivity extends Activity {
         if (t != type) { type = t; word = 0; render(0); }
     }
 
+    /** Ekran acildi: ustunu orten bildirim seridini sessiz bildirime cevir. */
+    @Override protected void onResume() {
+        super.onResume();
+        root.postDelayed(() -> { if (Slots.unread(this) >= 0) Notifier.post(this, Slots.unread(this), true); }, 300);
+    }
+
     @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); b.putInt("word", word); }
 
     @Override public boolean dispatchTouchEvent(MotionEvent e) { return swipe.onTouchEvent(e) || super.dispatchTouchEvent(e); }

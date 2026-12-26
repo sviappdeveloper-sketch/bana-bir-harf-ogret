@@ -8,15 +8,16 @@ load = lambda n: json.load(open(f"{SRC}/{n}.json", encoding="utf-8"))
 ar = {(q["chapter"], q["verse"]): q["text"] for q in load("ara-quransimple")["quran"]}
 tr = {(q["chapter"], q["verse"]): q["text"] for q in load("tur-elmalilihamdiya")["quran"]}
 hd = {c: {h["hadithnumber"]: h["text"] for h in load(f"h-ara-{c}")["hadiths"]} for c in ("bukhari", "muslim")}
-BASMALA = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ "
 MEAL = "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)"
 TEFSIR = "Özetlenen kaynaklar: İbn Kesîr, Tefsîru'l-Kur'âni'l-Azîm; Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
 
 
 def ayet(sure, ad, vs, baslik, tefsir, dusun):
     a = [ar[(sure, v)] for v in vs]
-    if vs[0] == 1 and a[0].startswith(BASMALA):
-        a[0] = a[0][len(BASMALA):]
+    if vs[0] == 1:  # veri kaynagi besmeleyi ilk ayete ekliyor; ilk dort kelimeyi ayir
+        bare = re.sub("[\u064b-\u0652\u0670]", "", a[0])
+        assert bare.startswith("بسم الله الرحمن الرحيم ")
+        a[0] = " ".join(a[0].split(" ")[4:])
     ref = f"{ad} Suresi, {vs[0]}" + (f"-{vs[-1]}" if len(vs) > 1 else "") + ". ayet"
     return dict(arabic=" ۝ ".join(a), text=". ".join(tr[(sure, v)].rstrip(".") for v in vs) + ("?" if tr[(sure, vs[-1])].endswith("midir") else "."),
                 ref=ref, title=baslik, tefsir=tefsir, dusun=dusun, source=MEAL + "\n" + TEFSIR)

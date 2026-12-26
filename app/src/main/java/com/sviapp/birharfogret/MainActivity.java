@@ -70,9 +70,19 @@ public class MainActivity extends Activity {
 
     private void render() {
         shownDay = LocalDate.now().toEpochDay();
-        View v = page == HOME ? home() : page == SETUP ? setup() : detail(page);
+        View v = page == HOME ? home() : page == SETUP ? underBar(setup(), PAPER) : underBar(detail(page), Look.BG[page]);
         setContentView(v);
-        Look.edgeToEdge(this, v, page == SETUP, (t, b) -> { if (t != top || b != bottom) { top = t; bottom = b; v.post(this::render); } });
+        Look.edgeToEdge(this, v, page == SETUP || page == HOME, (t, b) -> { if (t != top || b != bottom) { top = t; bottom = b; v.post(this::render); } });
+    }
+
+    /** Kayan icerik saatin altindan gecmesin diye durum cubugunun arkasina renk koyar. */
+    private View underBar(View content, int color) {
+        android.widget.FrameLayout f = new android.widget.FrameLayout(this);
+        f.addView(content);
+        View strip = new View(this);
+        strip.setBackgroundColor(color);
+        f.addView(strip, new android.widget.FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, top));
+        return f;
     }
 
     // --- Ana ekran: ekrani bastan sona dolduran bes renk bandi ---
