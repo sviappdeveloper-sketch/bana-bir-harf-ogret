@@ -6,8 +6,8 @@
   "kind": "İslami eserler",
   "about": "Hak Dini Kur'an Dili tefsirindeki mealin özgün metni, sure sure.",
   "note": "",
-  "chapters": 109,
-  "minutes": 758,
+  "chapters": 143,
+  "minutes": 872,
   "verse": false
  },
  {
@@ -18,7 +18,7 @@
   "about": "1409'da yazılan, asırlardır okunan mevlid.",
   "note": "",
   "chapters": 7,
-  "minutes": 12,
+  "minutes": 11,
   "verse": true
  },
  {
@@ -29,7 +29,7 @@
   "about": "İlahi ve şiirlerden bir derleme.",
   "note": "",
   "chapters": 100,
-  "minutes": 79,
+  "minutes": 73,
   "verse": true
  },
  {
@@ -51,7 +51,7 @@
   "about": "Millî Mücadele yıllarında verdiği iki vaaz.",
   "note": "",
   "chapters": 8,
-  "minutes": 83,
+  "minutes": 82,
   "verse": false
  },
  {
@@ -62,7 +62,7 @@
   "about": "Küfe, Seyfi Baba, Bülbül ve başka şiirler.",
   "note": "",
   "chapters": 53,
-  "minutes": 113,
+  "minutes": 109,
   "verse": true
  },
  {
@@ -84,7 +84,7 @@
   "about": "Forsa, Pembe İncili Kaftan, Diyet ve başka tarihî hikâyeler.",
   "note": "",
   "chapters": 23,
-  "minutes": 245,
+  "minutes": 243,
   "verse": false
  },
  {
@@ -95,7 +95,7 @@
   "about": "Kaşağı, Falaka, Yüksek Ökçeler ve başka hikâyeler.",
   "note": "",
   "chapters": 26,
-  "minutes": 204,
+  "minutes": 203,
   "verse": false
  },
  {
@@ -105,8 +105,8 @@
   "kind": "Edebiyat ve tarih",
   "about": "1927'de okunan metin, dönemin diliyle. Belgeler bölümü hariç.",
   "note": "",
-  "chapters": 408,
-  "minutes": 1630,
+  "chapters": 402,
+  "minutes": 1608,
   "verse": false
  },
  {
@@ -117,7 +117,7 @@
   "about": "Merdiven, O Belde ve Bize Göre'den yazılar.",
   "note": "",
   "chapters": 55,
-  "minutes": 69,
+  "minutes": 68,
   "verse": true
  }
 ]

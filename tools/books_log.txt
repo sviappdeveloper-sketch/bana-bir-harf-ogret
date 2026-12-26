@@ -5,41 +5,19 @@ SIRA YOK Kur'an/Maide Suresi
 SIRA YOK Kur'an/Mâide Suresi
 SIRA YOK Kur'an/Nisâ Suresi
 SIRA YOK Kur'an/Saf Suresi
-sure 109 eksik [4, 5, 6, 61, 62]
-TAMAM meal: 109 bölüm, 682002 harf
-TAMAM mevlid: 7 bölüm, 10743 harf
+sure 114 eksik []
+TAMAM meal: 143 bölüm, 784361 harf
+TAMAM mevlid: 7 bölüm, 10167 harf
 YOK Bana seni gerek seni: missingtitle
 KISA yunus: Bana seni gerek seni
-YOK Değiştirilen bölüm: Hakkında yazılanlar: missingtitle
-KISA yunus: Değiştirilen bölüm: Hakkında yazılanlar
-TAMAM yunus: 100 bölüm, 70810 harf
+TAMAM yunus: 100 bölüm, 65868 harf
 mesnevi eksik []
 TAMAM mesnevi: 80 bölüm, 355599 harf
-TAMAM vaazlar: 8 bölüm, 74825 harf
-YOK Değiştirilen bölüm: Eserleri: missingtitle
-KISA safahat: Değiştirilen bölüm: Eserleri
-YOK Değiştirilen bölüm: Şiirleri: missingtitle
-KISA safahat: Değiştirilen bölüm: Şiirleri
-YOK Değiştirilen bölüm: Hitapları: missingtitle
-KISA safahat: Değiştirilen bölüm: Hitapları
-YOK Değiştirilen bölüm: Hakkında: missingtitle
-KISA safahat: Değiştirilen bölüm: Hakkında
-TAMAM safahat: 53 bölüm, 101337 harf
-TAMAM madonna: 33 bölüm, 298192 harf
-TAMAM seyfettin1: 23 bölüm, 220808 harf
-TAMAM seyfettin2: 26 bölüm, 183947 harf
+TAMAM vaazlar: 8 bölüm, 74127 harf
+TAMAM safahat: 53 bölüm, 98436 harf
+TAMAM madonna: 33 bölüm, 298051 harf
+TAMAM seyfettin1: 23 bölüm, 219075 harf
+TAMAM seyfettin2: 26 bölüm, 182866 harf
 BOLUM BOS Nutuk/19. bölüm
-TAMAM nutuk: 408 bölüm, 1467200 harf
-YOK Değiştirilen bölüm: Eserleri: missingtitle
-KISA hasim: Değiştirilen bölüm: Eserleri
-YOK Değiştirilen bölüm: Şiir: missingtitle
-KISA hasim: Değiştirilen bölüm: Şiir
-YOK Değiştirilen bölüm: Düzyazı: missingtitle
-KISA hasim: Değiştirilen bölüm: Düzyazı
-YOK Değiştirilen bölüm: Diğer eserleri: missingtitle
-KISA hasim: Değiştirilen bölüm: Diğer eserleri
-YOK Değiştirilen bölüm: Şiirleri: missingtitle
-KISA hasim: Değiştirilen bölüm: Şiirleri
-YOK Değiştirilen bölüm: Hakkında Yazılanlar:: missingtitle
-KISA hasim: Değiştirilen bölüm: Hakkında Yazılanlar:
-TAMAM hasim: 55 bölüm, 62010 harf
+TAMAM nutuk: 402 bölüm, 1447120 harf
+TAMAM hasim: 55 bölüm, 61497 harf
