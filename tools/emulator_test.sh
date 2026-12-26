@@ -76,6 +76,15 @@ B=$(grep -o 'text="Okudum"[^>]*bounds="[^"]*"' shots/ui.xml | grep -o '\[[0-9,]*
 [ -n "$4" ] && adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); sleep 1; check "uygulamada Okudum sayiliyor" "$(ui)" "Bugün 1 bilgi"
 adb shell am start -S -W -n $P/$N.MainActivity --ei detail -3 >/dev/null; shot 46_takip; ui > shots/ui.xml
 check "takip bugun" "$(cat shots/ui.xml)" "✓ Okudu"; check "takip dun: cevapsiz okumadi" "$(cat shots/ui.xml)" "Okumadı: Kur"
+# 30 gunluk icerik: 10, 16, 29, 30. gunler ve basa donus
+day() { adb shell am force-stop $P; adb shell date $1; sleep 1; adb shell am start -W -n $P/$N.MainActivity >/dev/null; sleep 2; }
+day 010407002027.00; check "10. gun" "$(ui)" "Pray, Near"; adb shell input keyevent HOME; fire 2; shot 60_gun10_kelime
+day 011007002027.00; check "16. gun" "$(ui)" "Truth, Guess"; adb shell input keyevent HOME; fire 0; shot 61_gun16_ayet
+day 011607002027.00; adb shell input keyevent HOME; fire 4; shot 62_gun22_hadis
+adb shell am start -S -W -n $P/$N.MainActivity --ei detail 2 >/dev/null; shot 63_gun22_detay
+day 012307002027.00; adb shell am start -S -W -n $P/$N.MainActivity --ei detail 4 >/dev/null; shot 64_gun29_tavsiye
+day 012407002027.00; check "30. gun" "$(ui)" "Study, Book"
+day 012507002027.00; check "31. gun basa doner" "$(ui)" "Knowledge, Read"
 adb shell am force-stop $P; adb shell am start -n $P/$N.MainActivity >/dev/null; sleep 0.9; adb exec-out screencap -p > shots/50_acilis.png; sleep 2; check "acilis kapaniyor" "$(ui)" "Takibi"
 adb shell input keyevent HOME; sleep 1; adb shell input swipe 540 2000 540 400 200; sleep 2; adb exec-out screencap -p > shots/51_simge.png; adb shell input keyevent HOME
 adb logcat -d -b crash > shots/crash.txt

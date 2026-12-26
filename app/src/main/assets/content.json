@@ -916,6 +916,3014 @@
     "neden": "Telefon görünürde olmadığında bakma isteği azalır ve yaptığın şeye dikkatini vermek kolaylaşır.",
     "ipucu": "Ailece yapmak daha kolaydır: bütün telefonları aynı kutuya koyun."
    }
+  },
+  {
+   "tema": "Sabır",
+   "words": [
+    {
+     "en": "Wait",
+     "oku": "veyt",
+     "tur": "fiil",
+     "tr": "Beklemek",
+     "s": [
+      {
+       "en": "Please wait here.",
+       "tr": "Lütfen burada bekleyin."
+      },
+      {
+       "en": "I waited for an hour.",
+       "tr": "Bir saat bekledim."
+      }
+     ]
+    },
+    {
+     "en": "Strong",
+     "oku": "strong",
+     "tur": "sıfat",
+     "tr": "Güçlü",
+     "s": [
+      {
+       "en": "She is a strong woman.",
+       "tr": "O güçlü bir kadın."
+      },
+      {
+       "en": "Strong coffee keeps me awake.",
+       "tr": "Sert kahve beni uyanık tutar."
+      }
+     ]
+    },
+    {
+     "en": "Pain",
+     "oku": "peyn",
+     "tur": "isim",
+     "tr": "Acı, ağrı",
+     "s": [
+      {
+       "en": "I have a pain in my back.",
+       "tr": "Sırtımda bir ağrı var."
+      },
+      {
+       "en": "The pain will pass.",
+       "tr": "Acı geçecek."
+      }
+     ]
+    },
+    {
+     "en": "Continue",
+     "oku": "kıntinyu",
+     "tur": "fiil",
+     "tr": "Devam etmek",
+     "s": [
+      {
+       "en": "Let's continue after lunch.",
+       "tr": "Yemekten sonra devam edelim."
+      },
+      {
+       "en": "The rain continued all day.",
+       "tr": "Yağmur bütün gün sürdü."
+      }
+     ]
+    },
+    {
+     "en": "Finally",
+     "oku": "faynıli",
+     "tur": "zarf",
+     "tr": "Sonunda",
+     "s": [
+      {
+       "en": "We finally arrived.",
+       "tr": "Sonunda vardık."
+      },
+      {
+       "en": "He finally found his keys.",
+       "tr": "Sonunda anahtarlarını buldu."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",
+    "text": "Ey iman edenler! Sabır ve namazla yardım isteyin. Şüphe yok ki Allah, sabredenlerle beraberdir.",
+    "ref": "Bakara Suresi, 153. ayet",
+    "title": "Sabır ve namazla yardım iste",
+    "tefsir": [
+     "Sa'dî sabrı, nefsi hoşlanmadığı şeye karşı tutmak olarak tanımlar ve üçe ayırır: ibadeti yerine getirirken, günahtan uzak dururken ve acı veren olaylar karşısında gösterilen sabır.",
+     "Ona göre sabır her işte büyük bir yardımcıdır. Sabretmeyen kişinin istediğine ulaşması zordur, sürekli emek isteyen işlerde buna daha çok ihtiyaç duyulur."
+    ],
+    "dusun": "Bugün üç sabırdan hangisine en çok ihtiyacın var?",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "الصَّبْرُ عِنْدَ الصَّدْمَةِ الأُولَى",
+    "text": "Sabır, sarsıntının ilk anında gösterilendir.",
+    "ref": "Buhârî, Cenâiz, 1302",
+    "yorum": [
+     "Hadisi Enes b. Mâlik nakleder. Aynı bölümdeki daha uzun rivayette bu söz, kabir başında ağlayan ve Peygamberimizi o an tanımayan bir kadına söylenir.",
+     "Zaman geçince herkes bir ölçüde yatışır. Asıl değerli olan, haberin geldiği ilk anda kendini tutabilmektir."
+    ],
+    "uygula": "Bugün canını sıkan bir şey olursa cevap vermeden önce on saniye bekle."
+   },
+   "soz": {
+    "text": "Sabır acıdır, meyvesi tatlıdır.",
+    "ref": "Türk atasözü",
+    "anlam": "Beklemek ve dayanmak zor gelir, ama sonunda elde edilen şey bu zorluğa değer.",
+    "hayat": "Yarım bıraktığın bir işe bugün on dakika daha ver."
+   },
+   "tavsiye": {
+    "title": "Cevap vermeden önce on saniye bekle",
+    "text": "Bugün seni kızdıran bir mesaja ya da söze hemen karşılık verme.",
+    "hazirlik": [
+     "Genelde seni en çabuk kızdıran durumu düşün.",
+     "Kendine kısa bir cümle seç: “Biraz sonra cevap vereceğim.”",
+     "Mesajlarda yazıp göndermeden bekletmeyi dene."
+    ],
+    "adimlar": [
+     "Kızdığını fark edince sus.",
+     "Yavaşça on kez say ve nefes al.",
+     "Söyleyeceğin şey işe yarar mı diye sor.",
+     "Gerekiyorsa sakin bir cümleyle cevap ver."
+    ],
+    "neden": "Kısa bir ara, ilk tepkiyle söylenen ve sonra pişman olunan sözleri azaltır.",
+    "ipucu": "Önemli bir mesajı ertesi sabah bir kez daha okuyup öyle gönder."
+   }
+  },
+  {
+   "tema": "Şükür",
+   "words": [
+    {
+     "en": "Thank",
+     "oku": "tenk",
+     "tur": "fiil",
+     "tr": "Teşekkür etmek",
+     "s": [
+      {
+       "en": "I want to thank you.",
+       "tr": "Sana teşekkür etmek istiyorum."
+      },
+      {
+       "en": "She thanked everyone.",
+       "tr": "Herkese teşekkür etti."
+      }
+     ]
+    },
+    {
+     "en": "Enough",
+     "oku": "inaf",
+     "tur": "sıfat / zarf",
+     "tr": "Yeterli",
+     "s": [
+      {
+       "en": "We have enough food.",
+       "tr": "Yeterince yiyeceğimiz var."
+      },
+      {
+       "en": "Is it warm enough?",
+       "tr": "Yeterince sıcak mı?"
+      }
+     ]
+    },
+    {
+     "en": "Gift",
+     "oku": "gift",
+     "tur": "isim",
+     "tr": "Hediye",
+     "s": [
+      {
+       "en": "This is a gift for you.",
+       "tr": "Bu senin için bir hediye."
+      },
+      {
+       "en": "Health is a gift.",
+       "tr": "Sağlık bir armağandır."
+      }
+     ]
+    },
+    {
+     "en": "Happy",
+     "oku": "hepi",
+     "tur": "sıfat",
+     "tr": "Mutlu",
+     "s": [
+      {
+       "en": "I am happy to see you.",
+       "tr": "Seni gördüğüme mutluyum."
+      },
+      {
+       "en": "They look happy.",
+       "tr": "Mutlu görünüyorlar."
+      }
+     ]
+    },
+    {
+     "en": "Bread",
+     "oku": "bred",
+     "tur": "isim",
+     "tr": "Ekmek",
+     "s": [
+      {
+       "en": "I bought fresh bread.",
+       "tr": "Taze ekmek aldım."
+      },
+      {
+       "en": "Don't throw the bread away.",
+       "tr": "Ekmeği atma."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "وَإِذْ تَأَذَّنَ رَبُّكُمْ لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ ۖ وَلَئِنْ كَفَرْتُمْ إِنَّ عَذَابِي لَشَدِيدٌ",
+    "text": "Ve hatırlayın ki Rabbiniz size şöyle bildirmişti: Yüceliğim hakkı için şükrederseniz elbette size (nimetimi) artırırım ve eğer nankörlük ederseniz hiç şüphesiz azabım çok şiddetlidir.",
+    "ref": "İbrâhîm Suresi, 7. ayet",
+    "title": "Şükür nimeti artırır",
+    "tefsir": [
+     "Ayet, şükredene nimetin artırılacağını vaat eder, nankörlüğe karşı ise uyarır. Sa'dî, nimetin elden alınmasını da bu uyarının bir örneği olarak anar.",
+     "Sa'dî'ye göre şükür üç şeyi bir araya getirir: Nimeti kalbiyle kabul etmek, onun için Allah'ı övmek ve onu O'nun hoşnut olacağı yolda kullanmak."
+    ],
+    "dusun": "Bugün sahip olduğun bir nimeti nasıl iyi bir işte kullanabilirsin?",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "انْظُرُوا إِلَى مَنْ أَسْفَلَ مِنْكُمْ وَلاَ تَنْظُرُوا إِلَى مَنْ هُوَ فَوْقَكُمْ فَهُوَ أَجْدَرُ أَنْ لاَ تَزْدَرُوا نِعْمَةَ اللَّهِ",
+    "text": "Sizden daha az imkânı olana bakın, daha çok olana bakmayın. Bu, Allah'ın size verdiği nimeti küçümsememeniz için daha uygundur.",
+    "ref": "Müslim, Zühd, 2963",
+    "yorum": [
+     "Hadis insanın kendini sürekli daha iyi durumda olanla kıyaslamasının, elindekini görmesini zorlaştırdığına dikkat çeker.",
+     "Buradaki ölçü imkânlarla ilgilidir. Daha az imkânı olana bakmak, hem şükretmeyi hem de yardım etmeyi hatırlatır."
+    ],
+    "uygula": "Bugün kendini birisiyle kıyasladığında, elinde olan üç şeyi say."
+   },
+   "soz": {
+    "text": "Aza kanaat etmeyen çoğu bulamaz.",
+    "ref": "Türk atasözü",
+    "anlam": "Eldekinin değerini bilmeyen, daha fazlasına ulaştığında da yetinemez. Çok, küçük şeyleri koruya koruya birikir.",
+    "hayat": "Bugün atmayı düşündüğün bir şeyi değerlendir."
+   },
+   "tavsiye": {
+    "title": "Üç şeyin adını koy",
+    "text": "Bugün iyi giden üç şeyi yaz ve her birinin nedenini ekle.",
+    "hazirlik": [
+     "Küçük bir defter ya da kâğıt bul.",
+     "Bunu yapacağın saati seç, akşam uygundur.",
+     "Büyük olaylar arama, sıradan şeyler yeter."
+    ],
+    "adimlar": [
+     "Bugünü sabahtan akşama kadar aklından geçir.",
+     "Hoşuna giden üç anı yaz.",
+     "Her birinin yanına “çünkü” ile başlayan bir cümle ekle.",
+     "Birinde payı olan kişiye bunu söyle."
+    ],
+    "neden": "Gün içinde iyi giden şeyler çabuk unutulur. Yazmak onları fark etmeyi kolaylaştırır.",
+    "ipucu": "Aynı şeyleri tekrar etmemeye çalış, dikkatin keskinleşir."
+   }
+  },
+  {
+   "tema": "Dua",
+   "words": [
+    {
+     "en": "Pray",
+     "oku": "prey",
+     "tur": "fiil",
+     "tr": "Dua etmek, namaz kılmak",
+     "s": [
+      {
+       "en": "I pray for you.",
+       "tr": "Senin için dua ediyorum."
+      },
+      {
+       "en": "They pray five times a day.",
+       "tr": "Günde beş vakit namaz kılarlar."
+      }
+     ]
+    },
+    {
+     "en": "Near",
+     "oku": "niır",
+     "tur": "edat / sıfat",
+     "tr": "Yakın",
+     "s": [
+      {
+       "en": "The school is near our house.",
+       "tr": "Okul evimize yakın."
+      },
+      {
+       "en": "Stay near me.",
+       "tr": "Yakınımda kal."
+      }
+     ]
+    },
+    {
+     "en": "Ask",
+     "oku": "ask",
+     "tur": "fiil",
+     "tr": "Sormak, istemek",
+     "s": [
+      {
+       "en": "May I ask something?",
+       "tr": "Bir şey sorabilir miyim?"
+      },
+      {
+       "en": "He asked for help.",
+       "tr": "Yardım istedi."
+      }
+     ]
+    },
+    {
+     "en": "Answer",
+     "oku": "ansır",
+     "tur": "isim / fiil",
+     "tr": "Cevap",
+     "s": [
+      {
+       "en": "I don't know the answer.",
+       "tr": "Cevabı bilmiyorum."
+      },
+      {
+       "en": "Please answer the phone.",
+       "tr": "Lütfen telefona cevap ver."
+      }
+     ]
+    },
+    {
+     "en": "Night",
+     "oku": "nayt",
+     "tur": "isim",
+     "tr": "Gece",
+     "s": [
+      {
+       "en": "The night is quiet.",
+       "tr": "Gece sessiz."
+      },
+      {
+       "en": "I read at night.",
+       "tr": "Geceleri okurum."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ ۖ فَلْيَسْتَجِيبُوا لِي وَلْيُؤْمِنُوا بِي لَعَلَّهُمْ يَرْشُدُونَ",
+    "text": "Şayet kullarım, sana benden sordularsa, gerçekten ben çok yakınımdır. Bana dua edince, duacının duasını kabul ederim. O halde onlar da benim davetime koşsunlar ve bana hakkıyla iman etsinler ki, doğru yola gidebilsinler.",
+    "ref": "Bakara Suresi, 186. ayet",
+    "title": "Allah kuluna yakındır",
+    "tefsir": [
+     "Sa'dî, ayetin bir soru üzerine indiğini aktarır: Sahabeden bazıları “Rabbimiz yakın mı, O'na sessizce mi yalvaralım, yoksa uzak mı, O'na seslenelim mi?” diye sormuştur.",
+     "Sa'dî'ye göre Allah ilmiyle bütün yarattıklarına yakındır, kendisine kulluk ve dua edene ise ayrıca karşılık vermesi ve yardımıyla yakındır.",
+     "Duanın kabulü için kalbin uyanık olmasını, meşru bir şey istenmesini ve haram kazanç gibi engellerin bulunmamasını hatırlatır."
+    ],
+    "dusun": "Bugün kendi cümlelerinle, acele etmeden kısa bir dua et.",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "الدُّعَاءُ هُوَ الْعِبَادَةُ",
+    "text": "Dua, ibadetin ta kendisidir.",
+    "ref": "Tirmizî, Tefsîru'l-Kur'ân, 2969",
+    "yorum": [
+     "Nu'mân b. Beşîr'in naklettiği hadisi Tirmizî “hasen sahih” olarak değerlendirir.",
+     "Rivayete göre Peygamber Efendimiz (s.a.v.) bu sözün ardından “Bana dua edin, size karşılık vereyim” anlamındaki ayeti okumuştur."
+    ],
+    "uygula": "Bugün kendin dışında birinin adını anarak ona dua et."
+   },
+   "soz": {
+    "text": "Alma mazlumun âhını, çıkar âheste âheste.",
+    "ref": "Türk atasözü",
+    "anlam": "Haksızlığa uğrayanın sitemi boşa gitmez, geç de olsa haksızlık yapana döner. “Âheste” yavaş yavaş demektir.",
+    "hayat": "Kırdığın birisi varsa bugün gönlünü al."
+   },
+   "tavsiye": {
+    "title": "Günün sonuna sessiz beş dakika koy",
+    "text": "Bugün yatmadan önce beş dakikanı ekransız ve sessiz geçir.",
+    "hazirlik": [
+     "Telefonunu yatağından uzakta şarja tak.",
+     "Oturacağın rahat bir yer seç.",
+     "İstersen dua edeceğin kişilerin adını önceden düşün."
+    ],
+    "adimlar": [
+     "Işığı kıs ve otur.",
+     "Bugün iyi yaptığın bir şeyi hatırla.",
+     "Yarın düzeltmek istediğin bir şeyi seç.",
+     "Duanı et ve günü bitir."
+    ],
+    "neden": "Günü bilerek kapatmak, yarım kalan düşünceleri toparlamaya yardım eder.",
+    "ipucu": "Beş dakika uzun gelirse iki dakikayla başla."
+   }
+  },
+  {
+   "tema": "Adalet",
+   "words": [
+    {
+     "en": "Fair",
+     "oku": "fer",
+     "tur": "sıfat",
+     "tr": "Adil",
+     "s": [
+      {
+       "en": "That is not fair.",
+       "tr": "Bu adil değil."
+      },
+      {
+       "en": "Our teacher is very fair.",
+       "tr": "Öğretmenimiz çok adildir."
+      }
+     ]
+    },
+    {
+     "en": "Right",
+     "oku": "rayt",
+     "tur": "isim / sıfat",
+     "tr": "Hak, doğru",
+     "s": [
+      {
+       "en": "Everyone has the right to learn.",
+       "tr": "Herkesin öğrenme hakkı vardır."
+      },
+      {
+       "en": "You are right.",
+       "tr": "Haklısın."
+      }
+     ]
+    },
+    {
+     "en": "Equal",
+     "oku": "iikvıl",
+     "tur": "sıfat",
+     "tr": "Eşit",
+     "s": [
+      {
+       "en": "Cut it into equal parts.",
+       "tr": "Onu eşit parçalara böl."
+      },
+      {
+       "en": "All people are equal.",
+       "tr": "Bütün insanlar eşittir."
+      }
+     ]
+    },
+    {
+     "en": "Judge",
+     "oku": "cac",
+     "tur": "isim / fiil",
+     "tr": "Yargıç, yargılamak",
+     "s": [
+      {
+       "en": "The judge listened carefully.",
+       "tr": "Yargıç dikkatle dinledi."
+      },
+      {
+       "en": "Don't judge people quickly.",
+       "tr": "İnsanları hemen yargılama."
+      }
+     ]
+    },
+    {
+     "en": "Share",
+     "oku": "şer",
+     "tur": "fiil",
+     "tr": "Paylaşmak",
+     "s": [
+      {
+       "en": "They share a room.",
+       "tr": "Bir odayı paylaşıyorlar."
+      },
+      {
+       "en": "Share your toys with him.",
+       "tr": "Oyuncaklarını onunla paylaş."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "۞ إِنَّ اللَّهَ يَأْمُرُ بِالْعَدْلِ وَالْإِحْسَانِ وَإِيتَاءِ ذِي الْقُرْبَىٰ وَيَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنْكَرِ وَالْبَغْيِ ۚ يَعِظُكُمْ لَعَلَّكُمْ تَذَكَّرُونَ",
+    "text": "Şüphesiz ki Allah, size adaleti, iyilik yapmayı ve yakınlara bakmayı emreder; hayasızlıktan, fenalıktan ve azgınlıktan nehyeder. Öğüt almanız için size böyle öğüt verir.",
+    "ref": "Nahl Suresi, 90. ayet",
+    "title": "Adalet ve iyilik",
+    "tefsir": [
+     "Sa'dî adaleti, hem Allah'a hem de kullara karşı hakları eksiksiz yerine getirmek olarak açıklar. Yönetici de hâkim de sorumluluğu altındakilere bunu borçludur.",
+     "Alışverişte karşıdakinin hakkını eksiltmemek ve onu aldatmamak da adaletin içindedir.",
+     "Ona göre adalet zorunludur, ihsan ise bunun üstüne eklenen iyiliktir: insanlara malıyla, emeğiyla ya da bilgisiyle faydalı olmak gibi."
+    ],
+    "dusun": "Bugün birine borçlu olduğun bir hak var mı: bir ödeme, bir söz ya da bir özür?",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "اتَّقُوا الظُّلْمَ فَإِنَّ الظُّلْمَ ظُلُمَاتٌ يَوْمَ الْقِيَامَةِ",
+    "text": "Zulümden sakının, çünkü zulüm kıyamet gününde karanlıklardır.",
+    "ref": "Müslim, Birr, 2578",
+    "yorum": [
+     "Hadisi Câbir b. Abdullah nakleder. Devamında aşırı cimrilikten de sakındırılır, bunun önceki toplulukları birbirinin kanını dökmeye götürdüğü hatırlatılır.",
+     "Zulüm yalnızca büyük haksızlıklar değildir. Birinin sırasını, emeğini ya da sözünü almak da haksızlıktır."
+    ],
+    "uygula": "Bugün sıra, pay ya da söz hakkı konusunda birinin hakkını gözet."
+   },
+   "soz": {
+    "text": "Adalet mülkün temelidir.",
+    "ref": "Geleneksel söz",
+    "anlam": "“Mülk” burada devlet ve düzen demektir. Söz, bir düzenin ancak adaletle ayakta kalacağını anlatır. Farklı kişilere atfedildiği için kesin sahibi belli değildir.",
+    "hayat": "Bugün iki kişi arasında kaldığında önce ikisini de dinle."
+   },
+   "tavsiye": {
+    "title": "Karar vermeden önce iki tarafı da dinle",
+    "text": "Bugün bir anlaşmazlıkta hemen taraf tutma, iki kişiyi de ayrı ayrı dinle.",
+    "hazirlik": [
+     "Son günlerde tek taraftan duyduğun bir olayı düşün.",
+     "Kendi ilk tahminini bir kenara yaz.",
+     "Konuşmak için sakin bir an seç."
+    ],
+    "adimlar": [
+     "Birinci kişiyi sözünü kesmeden dinle.",
+     "Anladığını kendi cümlenle tekrar et ve doğrulat.",
+     "Aynısını ikinci kişiyle yap.",
+     "İlk tahmininin değişip değişmediğine bak."
+    ],
+    "neden": "Tek taraftan duyulan hikâye eksik kalır. İki tarafı dinlemek yanlış karar verme ihtimalini azaltır.",
+    "ipucu": "Hakem olman istenmediyse yalnızca dinlemen de yeterlidir."
+   }
+  },
+  {
+   "tema": "Anne baba",
+   "words": [
+    {
+     "en": "Mother",
+     "oku": "madır",
+     "tur": "isim",
+     "tr": "Anne",
+     "s": [
+      {
+       "en": "My mother cooks very well.",
+       "tr": "Annem çok güzel yemek yapar."
+      },
+      {
+       "en": "I called my mother.",
+       "tr": "Annemi aradım."
+      }
+     ]
+    },
+    {
+     "en": "Father",
+     "oku": "fadır",
+     "tur": "isim",
+     "tr": "Baba",
+     "s": [
+      {
+       "en": "His father is a farmer.",
+       "tr": "Babası çiftçidir."
+      },
+      {
+       "en": "My father taught me to swim.",
+       "tr": "Yüzmeyi bana babam öğretti."
+      }
+     ]
+    },
+    {
+     "en": "Family",
+     "oku": "femili",
+     "tur": "isim",
+     "tr": "Aile",
+     "s": [
+      {
+       "en": "My family lives in Bursa.",
+       "tr": "Ailem Bursa'da yaşıyor."
+      },
+      {
+       "en": "We are a big family.",
+       "tr": "Biz kalabalık bir aileyiz."
+      }
+     ]
+    },
+    {
+     "en": "Respect",
+     "oku": "rispekt",
+     "tur": "isim / fiil",
+     "tr": "Saygı",
+     "s": [
+      {
+       "en": "We must respect older people.",
+       "tr": "Yaşlılara saygı göstermeliyiz."
+      },
+      {
+       "en": "He earned our respect.",
+       "tr": "Saygımızı kazandı."
+      }
+     ]
+    },
+    {
+     "en": "Care",
+     "oku": "ker",
+     "tur": "isim / fiil",
+     "tr": "Bakım, önemsemek",
+     "s": [
+      {
+       "en": "Take care of yourself.",
+       "tr": "Kendine iyi bak."
+      },
+      {
+       "en": "She cares about her students.",
+       "tr": "Öğrencilerini önemser."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "۞ وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا ۚ إِمَّا يَبْلُغَنَّ عِنْدَكَ الْكِبَرَ أَحَدُهُمَا أَوْ كِلَاهُمَا فَلَا تَقُلْ لَهُمَا أُفٍّ وَلَا تَنْهَرْهُمَا وَقُلْ لَهُمَا قَوْلًا كَرِيمًا",
+    "text": "Rabbin kesin olarak şunları emretti: Ancak kendisine ibadet edin, anne ve babaya iyilik edin. Onlardan biri veya her ikisi senin yanında yaşlanırsa, sakın onlara \"öf\" bile deme ve onları azarlama. İkisine de tatlı ve güzel söz söyle.",
+    "ref": "İsrâ Suresi, 23. ayet",
+    "title": "Anne babaya iyilik",
+    "tefsir": [
+     "Ayet, yalnızca Allah'a kulluk etme emrinin hemen ardından anne babaya iyiliği anar. Sa'dî bunu, Allah'ın hakkından sonra onların hakkının gelmesi olarak açıklar.",
+     "Ona göre iyilik hem sözle hem davranışla olur. Anne baba çocuğun varlığına sebep olmuş, ona sevgi ve emek vermiştir.",
+     "Ayet özellikle yaşlılık dönemini anar ve en küçük bıkkınlık ifadesi olan “öf” sözünden bile sakındırır."
+    ],
+    "dusun": "Anne babana ya da sende emeği olan bir büyüğüne en son ne zaman güzel bir söz söyledin?",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "مَنْ أَحَقُّ بِحُسْنِ صَحَابَتِي قَالَ أُمُّكَ . قَالَ ثُمَّ مَنْ قَالَ أُمُّكَ . قَالَ ثُمَّ مَنْ قَالَ أُمُّكَ . قَالَ ثُمَّ مَنْ قَالَ ثُمَّ أَبُوكَ",
+    "text": "Bir adam “Ey Allah'ın Resulü, güzel davranmama en layık kim?” diye sordu. “Annen” buyurdu. Adam üç kez sordu, üçünde de “Annen” cevabını aldı. Dördüncüde “Sonra baban” buyurdu.",
+    "ref": "Buhârî, Edeb, 5971",
+    "yorum": [
+     "Hadisi Ebû Hureyre nakleder. Annenin üç kez anılması, onun hakkının büyüklüğünü vurgular.",
+     "Soru “kime iyilik edeyim” değil, “en çok kim hak ediyor” diye sorulmuştur. İyilikte önce en yakındakiler gelir."
+    ],
+    "uygula": "Bugün anneni ya da anne yerine koyduğun birini ara, hâlini sor."
+   },
+   "soz": {
+    "text": "Ana gibi yâr, Bağdat gibi diyar olmaz.",
+    "ref": "Türk atasözü",
+    "anlam": "Annenin sevgisi başka hiçbir dostlukla kıyaslanmaz. “Yâr” burada dost, sevgili demektir.",
+    "hayat": "Annenden öğrendiğin bir şeyi bugün birine anlat."
+   },
+   "tavsiye": {
+    "title": "Bir büyüğünü ara ve bir anısını sor",
+    "text": "Bugün ailenden bir büyüğü ara ve gençliğinden bir anı anlatmasını iste.",
+    "hazirlik": [
+     "Kimi arayacağına karar ver.",
+     "Bir soru hazırla: “İlk işin neydi?” gibi.",
+     "Acele etmeyeceğin bir saat seç."
+    ],
+    "adimlar": [
+     "Önce hâlini hatırını sor.",
+     "Hazırladığın soruyu sor ve dinle.",
+     "Merak ettiğin bir ayrıntıyı daha sor.",
+     "Anlattığını birkaç cümleyle not et."
+    ],
+    "neden": "Büyükler anlatırken değer gördüklerini hisseder, aile hikâyeleri de kaybolmaz.",
+    "ipucu": "Kaybettiğin bir büyüğün varsa onu tanıyan birinden bir anı dinle."
+   }
+  },
+  {
+   "tema": "Güzel söz",
+   "words": [
+    {
+     "en": "Word",
+     "oku": "vörd",
+     "tur": "isim",
+     "tr": "Kelime, söz",
+     "s": [
+      {
+       "en": "What does this word mean?",
+       "tr": "Bu kelime ne demek?"
+      },
+      {
+       "en": "I give you my word.",
+       "tr": "Sana söz veriyorum."
+      }
+     ]
+    },
+    {
+     "en": "Speak",
+     "oku": "spiik",
+     "tur": "fiil",
+     "tr": "Konuşmak",
+     "s": [
+      {
+       "en": "Do you speak English?",
+       "tr": "İngilizce konuşuyor musun?"
+      },
+      {
+       "en": "Please speak slowly.",
+       "tr": "Lütfen yavaş konuş."
+      }
+     ]
+    },
+    {
+     "en": "Listen",
+     "oku": "lisın",
+     "tur": "fiil",
+     "tr": "Dinlemek",
+     "s": [
+      {
+       "en": "Listen to me carefully.",
+       "tr": "Beni dikkatle dinle."
+      },
+      {
+       "en": "I listen to music at work.",
+       "tr": "İşte müzik dinlerim."
+      }
+     ]
+    },
+    {
+     "en": "Tree",
+     "oku": "trii",
+     "tur": "isim",
+     "tr": "Ağaç",
+     "s": [
+      {
+       "en": "There is an old tree in the garden.",
+       "tr": "Bahçede yaşlı bir ağaç var."
+      },
+      {
+       "en": "We planted a tree.",
+       "tr": "Bir ağaç diktik."
+      }
+     ]
+    },
+    {
+     "en": "Root",
+     "oku": "ruut",
+     "tur": "isim",
+     "tr": "Kök",
+     "s": [
+      {
+       "en": "The roots are very deep.",
+       "tr": "Kökler çok derin."
+      },
+      {
+       "en": "Find the root of the problem.",
+       "tr": "Sorunun kökenini bul."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "أَلَمْ تَرَ كَيْفَ ضَرَبَ اللَّهُ مَثَلًا كَلِمَةً طَيِّبَةً كَشَجَرَةٍ طَيِّبَةٍ أَصْلُهَا ثَابِتٌ وَفَرْعُهَا فِي السَّمَاءِ",
+    "text": "Görmedin mi? Allah nasıl bir misal verdi. Güzel bir söz, kökü (yerde) sabit, dalları gökte olan güzel bir ağaç gibidir.",
+    "ref": "İbrâhîm Suresi, 24. ayet",
+    "title": "Güzel söz bir ağaç gibidir",
+    "tefsir": [
+     "Sa'dî buradaki güzel sözü, “Allah'tan başka ilah yoktur” şehadeti ve ondan doğan iyilikler olarak açıklar.",
+     "Benzetmedeki ağacın hurma olduğunu söyler: Kökü yerde sabittir, dalları göğe yayılır ve faydası süreklidir.",
+     "Kökü sağlam bir inancın meyvesi de insanın sözünde ve davranışında görünür."
+    ],
+    "dusun": "Bugün söylediğin sözlerden hangisi birinin aklında güzel bir iz bırakır?",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",
+    "text": "Allah'a ve ahiret gününe iman eden ya hayır söylesin ya da sussun.",
+    "ref": "Buhârî, Edeb, 6018",
+    "yorum": [
+     "Bu cümle daha uzun bir hadisin son bölümüdür. Öncesinde komşuyu incitmemek ve misafire ikram etmek öğütlenir.",
+     "Hadis konuşmayı değil, faydasız ve kırıcı konuşmayı sınırlar. Söyleyecek iyi bir şey yoksa susmak da bir tercihtir."
+    ],
+    "uygula": "Bugün bir sözü söylemeden önce kendine sor: Doğru mu, gerekli mi, kırıcı mı?"
+   },
+   "soz": {
+    "text": "Tatlı dil yılanı deliğinden çıkarır.",
+    "ref": "Türk atasözü",
+    "anlam": "Yumuşak ve güzel söz, en zor kişiyi bile ikna edebilir. Sertlikle çözülmeyen iş çoğu zaman tatlı dille çözülür.",
+    "hayat": "Bugün bir isteğini emir gibi değil, rica ederek söyle."
+   },
+   "tavsiye": {
+    "title": "Bugün üç kişiye belirli bir iltifat et",
+    "text": "Üç kişiye, gerçekten beğendiğin bir davranışını söyle.",
+    "hazirlik": [
+     "Bugün göreceğin kişileri düşün.",
+     "Her birinin iyi yaptığı bir şeyi bul.",
+     "Görünüş yerine davranış ya da emek seç."
+    ],
+    "adimlar": [
+     "Kişinin adını söyleyerek başla.",
+     "Ne yaptığını açıkça anlat.",
+     "Sana ne kattığını ekle.",
+     "Karşılık bekleme, konuyu uzatma."
+    ],
+    "neden": "Belirli bir söz, genel bir “aferin”den daha inandırıcıdır ve karşıdakine neyi iyi yaptığını gösterir.",
+    "ipucu": "İçinden gelmeyen bir iltifatı söyleme, samimiyet hemen anlaşılır."
+   }
+  },
+  {
+   "tema": "Affetmek",
+   "words": [
+    {
+     "en": "Forgive",
+     "oku": "fırgiv",
+     "tur": "fiil",
+     "tr": "Affetmek",
+     "s": [
+      {
+       "en": "Please forgive me.",
+       "tr": "Lütfen beni affet."
+      },
+      {
+       "en": "She forgave her brother.",
+       "tr": "Kardeşini affetti."
+      }
+     ]
+    },
+    {
+     "en": "Angry",
+     "oku": "engri",
+     "tur": "sıfat",
+     "tr": "Kızgın",
+     "s": [
+      {
+       "en": "Are you angry with me?",
+       "tr": "Bana kızgın mısın?"
+      },
+      {
+       "en": "He was angry but quiet.",
+       "tr": "Kızgındı ama sessizdi."
+      }
+     ]
+    },
+    {
+     "en": "Mistake",
+     "oku": "misteyk",
+     "tur": "isim",
+     "tr": "Hata",
+     "s": [
+      {
+       "en": "Everyone makes mistakes.",
+       "tr": "Herkes hata yapar."
+      },
+      {
+       "en": "It was my mistake.",
+       "tr": "Benim hatamdı."
+      }
+     ]
+    },
+    {
+     "en": "Sorry",
+     "oku": "sori",
+     "tur": "sıfat",
+     "tr": "Üzgün",
+     "s": [
+      {
+       "en": "I am sorry for being late.",
+       "tr": "Geç kaldığım için üzgünüm."
+      },
+      {
+       "en": "He said sorry.",
+       "tr": "Özür diledi."
+      }
+     ]
+    },
+    {
+     "en": "Control",
+     "oku": "kıntrol",
+     "tur": "isim / fiil",
+     "tr": "Kontrol",
+     "s": [
+      {
+       "en": "Control your anger.",
+       "tr": "Öfkeni kontrol et."
+      },
+      {
+       "en": "Everything is under control.",
+       "tr": "Her şey kontrol altında."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "خُذِ الْعَفْوَ وَأْمُرْ بِالْعُرْفِ وَأَعْرِضْ عَنِ الْجَاهِلِينَ",
+    "text": "Sen yine de affa sarıl, iyiliği emret ve cahillerden yüz çevir.",
+    "ref": "A'râf Suresi, 199. ayet",
+    "title": "Affa sarıl",
+    "tefsir": [
+     "Sa'dî bu ayeti, insanlarla güzel geçinmenin özeti sayar. İnsanlardan kolaylarına gelen kadarını kabul etmek, onlara yapılarının kaldıramayacağını yüklememek gerekir.",
+     "Kim güzel bir söz ya da davranış gösterirse ona teşekkür etmeyi, eksiklerini ise görmezden gelmeyi öğütler.",
+     "Küçüğe küçüklüğü, yoksula yoksulluğu yüzünden büyüklenmemeyi, herkese nezaketle davranmayı da bu ayetten çıkarır."
+    ],
+    "dusun": "Birinden, yapabileceğinden fazlasını bekliyor olabilir misin?",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ",
+    "text": "Güçlü kişi güreşte rakibini yenen değildir. Güçlü kişi, öfkelendiği anda kendine hâkim olandır.",
+    "ref": "Buhârî, Edeb, 6114",
+    "yorum": [
+     "Hadisi Ebû Hureyre nakleder. Gücün ölçüsü bedenden iradeye taşınır.",
+     "Hadis öfkelenmemeyi değil, öfke anında kendine sahip olmayı över. Öfke gelebilir, ona göre davranıp davranmamak ise kişinin elindedir."
+    ],
+    "uygula": "Bugün öfkelenirsen sesini yükseltmeden konuşmayı dene."
+   },
+   "soz": {
+    "text": "Öfkeyle kalkan zararla oturur.",
+    "ref": "Türk atasözü",
+    "anlam": "Öfkeyle verilen karar çoğu zaman pişmanlık getirir. Zararı da en çok öfkelenen kişi görür.",
+    "hayat": "Kızgınken alacağın bir kararı yarına bırak."
+   },
+   "tavsiye": {
+    "title": "Küçük bir kırgınlığı kapat",
+    "text": "Bugün uzayan küçük bir kırgınlık için ilk adımı sen at.",
+    "hazirlik": [
+     "Büyük değil, küçük bir kırgınlık seç.",
+     "Kendi payını düşün, küçük de olsa bul.",
+     "Sana zarar veren ya da güvende hissetmediğin kişiler için bunu yapma."
+    ],
+    "adimlar": [
+     "Kısa bir mesaj yaz ya da ara.",
+     "Kendi payını söyle, suçlama ekleme.",
+     "Görüşmek istediğini belirt.",
+     "Cevap için zaman tanı."
+    ],
+    "neden": "Küçük kırgınlıklar konuşulmadıkça büyür. İlk adım çoğu zaman karşı tarafı da rahatlatır.",
+    "ipucu": "“Ama” ile devam eden özür, özür gibi duyulmaz."
+   }
+  },
+  {
+   "tema": "Kardeşlik",
+   "words": [
+    {
+     "en": "Brother",
+     "oku": "bradır",
+     "tur": "isim",
+     "tr": "Erkek kardeş",
+     "s": [
+      {
+       "en": "My brother is a teacher.",
+       "tr": "Kardeşim öğretmendir."
+      },
+      {
+       "en": "I have two brothers.",
+       "tr": "İki erkek kardeşim var."
+      }
+     ]
+    },
+    {
+     "en": "Friend",
+     "oku": "frend",
+     "tur": "isim",
+     "tr": "Arkadaş",
+     "s": [
+      {
+       "en": "He is my best friend.",
+       "tr": "O en iyi arkadaşım."
+      },
+      {
+       "en": "I met an old friend.",
+       "tr": "Eski bir arkadaşla karşılaştım."
+      }
+     ]
+    },
+    {
+     "en": "Together",
+     "oku": "tıgedır",
+     "tur": "zarf",
+     "tr": "Birlikte",
+     "s": [
+      {
+       "en": "We work together.",
+       "tr": "Birlikte çalışıyoruz."
+      },
+      {
+       "en": "Let's eat together.",
+       "tr": "Birlikte yiyelim."
+      }
+     ]
+    },
+    {
+     "en": "Build",
+     "oku": "bild",
+     "tur": "fiil",
+     "tr": "İnşa etmek",
+     "s": [
+      {
+       "en": "They built a bridge.",
+       "tr": "Bir köprü yaptılar."
+      },
+      {
+       "en": "Trust is built slowly.",
+       "tr": "Güven yavaş yavaş kurulur."
+      }
+     ]
+    },
+    {
+     "en": "Support",
+     "oku": "sıport",
+     "tur": "isim / fiil",
+     "tr": "Destek",
+     "s": [
+      {
+       "en": "Thank you for your support.",
+       "tr": "Desteğin için teşekkürler."
+      },
+      {
+       "en": "My family supports me.",
+       "tr": "Ailem beni destekler."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا بَيْنَ أَخَوَيْكُمْ ۚ وَاتَّقُوا اللَّهَ لَعَلَّكُمْ تُرْحَمُونَ",
+    "text": "Müminler ancak kardeştirler. Öyleyse kardeşlerinizin arasını düzeltin ve Allah'tan korkun ki rahmete eresiniz.",
+    "ref": "Hucurât Suresi, 10. ayet",
+    "title": "Müminler kardeştir",
+    "tefsir": [
+     "Sa'dî bunu, Allah'ın müminler arasında kurduğu bir bağ olarak anlatır: Dünyanın neresinde olursa olsun, iman eden herkes bu kardeşliğin içindedir.",
+     "Bu kardeşlik, kişinin kendisi için sevdiğini onlar için de sevmesini, kendisi için istemediğini onlar için de istememesini gerektirir.",
+     "Ayet kardeşliği söyledikten hemen sonra bir görev verir: Araları açılanları barıştırmak."
+    ],
+    "dusun": "Aralarını bulabileceğin iki kişi var mı?",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "الْمُؤْمِنُ لِلْمُؤْمِنِ كَالْبُنْيَانِ يَشُدُّ بَعْضُهُ بَعْضًا",
+    "text": "Mümin, mümin için parçaları birbirini destekleyen bir bina gibidir.",
+    "ref": "Buhârî, Mezâlim, 2446",
+    "yorum": [
+     "Hadisi Ebû Mûsâ el-Eş'arî nakleder. Peygamber Efendimiz (s.a.v.) bunu söylerken parmaklarını birbirine geçirerek göstermiştir.",
+     "Binada her taş hem taşır hem taşınır. Yardım etmek de yardım istemek de bu bağın parçasıdır."
+    ],
+    "uygula": "Bugün bir işte birinden yardım iste ya da birine yardım öner."
+   },
+   "soz": {
+    "text": "Bir elin nesi var, iki elin sesi var.",
+    "ref": "Türk atasözü",
+    "anlam": "Tek başına yapılamayan işler birlikte yapılabilir. Birlik hem gücü hem etkiyi artırır.",
+    "hayat": "Tek başına uğraştığın bir işe bugün bir kişiyi ortak et."
+   },
+   "tavsiye": {
+    "title": "Uzun zamandır görüşmediğin birine yaz",
+    "text": "Aylardır konuşmadığın bir arkadaşına bugün kısa bir mesaj gönder.",
+    "hazirlik": [
+     "Rehberine bak ve bir isim seç.",
+     "Onunla ilgili güzel bir anı hatırla.",
+     "Bir şey istemeden yazacağını aklında tut."
+    ],
+    "adimlar": [
+     "“Aklıma geldin” diyerek başla.",
+     "Hatırladığın anıyı bir cümleyle yaz.",
+     "Nasıl olduğunu sor.",
+     "Uygunsa görüşmek için bir gün öner."
+    ],
+    "neden": "Arkadaşlıklar çoğu zaman kavga yüzünden değil, kimse ilk mesajı atmadığı için uzaklaşır.",
+    "ipucu": "Neden yazmadığını uzun uzun açıklamana gerek yok."
+   }
+  },
+  {
+   "tema": "Dedikodudan uzak durmak",
+   "words": [
+    {
+     "en": "Truth",
+     "oku": "truut",
+     "tur": "isim",
+     "tr": "Gerçek",
+     "s": [
+      {
+       "en": "Tell me the truth.",
+       "tr": "Bana gerçeği söyle."
+      },
+      {
+       "en": "The truth came out.",
+       "tr": "Gerçek ortaya çıktı."
+      }
+     ]
+    },
+    {
+     "en": "Guess",
+     "oku": "ges",
+     "tur": "fiil / isim",
+     "tr": "Tahmin etmek",
+     "s": [
+      {
+       "en": "Can you guess my age?",
+       "tr": "Yaşımı tahmin edebilir misin?"
+      },
+      {
+       "en": "It is only a guess.",
+       "tr": "Bu yalnızca bir tahmin."
+      }
+     ]
+    },
+    {
+     "en": "Secret",
+     "oku": "siikrıt",
+     "tur": "isim",
+     "tr": "Sır",
+     "s": [
+      {
+       "en": "Can you keep a secret?",
+       "tr": "Sır tutabilir misin?"
+      },
+      {
+       "en": "It is not a secret.",
+       "tr": "Bu bir sır değil."
+      }
+     ]
+    },
+    {
+     "en": "Avoid",
+     "oku": "ıvoyd",
+     "tur": "fiil",
+     "tr": "Kaçınmak",
+     "s": [
+      {
+       "en": "Avoid bad habits.",
+       "tr": "Kötü alışkanlıklardan kaçın."
+      },
+      {
+       "en": "I avoid heavy traffic.",
+       "tr": "Yoğun trafikten kaçınırım."
+      }
+     ]
+    },
+    {
+     "en": "Honest",
+     "oku": "anıst",
+     "tur": "sıfat",
+     "tr": "Dürüst",
+     "s": [
+      {
+       "en": "Be honest with me.",
+       "tr": "Bana karşı dürüst ol."
+      },
+      {
+       "en": "He is an honest man.",
+       "tr": "O dürüst bir adam."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "يَا أَيُّهَا الَّذِينَ آمَنُوا اجْتَنِبُوا كَثِيرًا مِنَ الظَّنِّ إِنَّ بَعْضَ الظَّنِّ إِثْمٌ ۖ وَلَا تَجَسَّسُوا وَلَا يَغْتَبْ بَعْضُكُمْ بَعْضًا ۚ أَيُحِبُّ أَحَدُكُمْ أَنْ يَأْكُلَ لَحْمَ أَخِيهِ مَيْتًا فَكَرِهْتُمُوهُ ۚ وَاتَّقُوا اللَّهَ ۚ إِنَّ اللَّهَ تَوَّابٌ رَحِيمٌ",
+    "text": "Ey iman edenler! Zannın bir çoğundan kaçının. Çünkü zannın bir kısmı günahtır. Birbirinizin kusurunu araştırmayın. Biriniz diğerini arkasından çekiştirmesin. Biriniz, ölmüş kardeşinin etini yemekten hoşlanır mı? İşte bundan tiksindiniz. O halde Allah'tan korkun. Şüphesiz Allah, tevbeyi çok kabul edendir, çok merhamet edendir.",
+    "ref": "Hucurât Suresi, 12. ayet",
+    "title": "Zan, casusluk ve gıybet",
+    "tefsir": [
+     "Sa'dî buradaki zannı, bir delile dayanmayan kötü tahmin olarak açıklar. Kalpte kalan kötü zan orada durmaz, kişiyi söylememesi ve yapmaması gereken şeylere götürür.",
+     "“Kusur araştırmayın” ifadesini, insanların gizli hâllerinin peşine düşmemek ve görülen eksikleri görmezden gelmek olarak yorumlar.",
+     "Gıybeti de hadisteki tanımla açıklar: Kardeşini, doğru bile olsa hoşlanmayacağı bir şeyle anmaktır."
+    ],
+    "dusun": "Bugün biri hakkında kesin bilmeden verdiğin bir hüküm oldu mu?",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "إِيَّاكُمْ وَالظَّنَّ، فَإِنَّ الظَّنَّ أَكْذَبُ الْحَدِيثِ",
+    "text": "Zandan sakının, çünkü zan sözlerin en yalanıdır.",
+    "ref": "Buhârî, Nikâh, 5144",
+    "yorum": [
+     "Hadisi Ebû Hureyre nakleder. Devamında başkalarının kusurunu araştırmamak, kin tutmamak ve kardeş olmak öğütlenir.",
+     "Zan, bilgi gibi görünür ama doğrulanmamıştır. Bu yüzden kişi yalan söylediğini fark etmeden yanlış konuşabilir."
+    ],
+    "uygula": "Birinin davranışını kötüye yorduğunda, bir de iyi bir açıklama bul."
+   },
+   "soz": {
+    "text": "Söz ola kese savaşı, söz ola kestire başı.",
+    "ref": "Yunus Emre",
+    "anlam": "Bir söz savaşı bitirebilir, bir başka söz can aldırabilir. Yunus Emre sözün gücünü ve sorumluluğunu anlatır.",
+    "hayat": "Bugün başkası hakkında duyduğun bir şeyi kimseye taşıma."
+   },
+   "tavsiye": {
+    "title": "Dedikodunun yönünü değiştir",
+    "text": "Bugün biri olmayan birini çekiştirirse konuyu nazikçe değiştir.",
+    "hazirlik": [
+     "Genelde kimlerle böyle konuşmalar açıldığını düşün.",
+     "Kullanacağın bir cümle hazırla.",
+     "Konuşacak başka bir konu bul."
+    ],
+    "adimlar": [
+     "Karşıdakini azarlamadan dinlemeyi bırak.",
+     "“Bunu ona sormak daha iyi olur” de.",
+     "Hazırladığın konuya geç.",
+     "Olmayan kişi için bildiğin iyi bir şeyi söyle."
+    ],
+    "neden": "Dedikodu dinleyen bulduğu sürece sürer. Konuyu değiştirmek, kimseyi utandırmadan onu bitirir.",
+    "ipucu": "Birinden gerçekten zarar gördüysen bunu çözebilecek kişiye anlatman dedikodu değildir."
+   }
+  },
+  {
+   "tema": "Küçük iyilikler",
+   "words": [
+    {
+     "en": "Small",
+     "oku": "smol",
+     "tur": "sıfat",
+     "tr": "Küçük",
+     "s": [
+      {
+       "en": "We live in a small house.",
+       "tr": "Küçük bir evde yaşıyoruz."
+      },
+      {
+       "en": "Start with a small step.",
+       "tr": "Küçük bir adımla başla."
+      }
+     ]
+    },
+    {
+     "en": "Good",
+     "oku": "gud",
+     "tur": "sıfat",
+     "tr": "İyi",
+     "s": [
+      {
+       "en": "This is a good idea.",
+       "tr": "Bu iyi bir fikir."
+      },
+      {
+       "en": "Do something good today.",
+       "tr": "Bugün iyi bir şey yap."
+      }
+     ]
+    },
+    {
+     "en": "See",
+     "oku": "sii",
+     "tur": "fiil",
+     "tr": "Görmek",
+     "s": [
+      {
+       "en": "I can see the sea.",
+       "tr": "Denizi görebiliyorum."
+      },
+      {
+       "en": "See you tomorrow.",
+       "tr": "Yarın görüşürüz."
+      }
+     ]
+    },
+    {
+     "en": "Every",
+     "oku": "evri",
+     "tur": "sıfat",
+     "tr": "Her",
+     "s": [
+      {
+       "en": "I walk every day.",
+       "tr": "Her gün yürürüm."
+      },
+      {
+       "en": "Every child is special.",
+       "tr": "Her çocuk özeldir."
+      }
+     ]
+    },
+    {
+     "en": "Road",
+     "oku": "roud",
+     "tur": "isim",
+     "tr": "Yol",
+     "s": [
+      {
+       "en": "The road is closed.",
+       "tr": "Yol kapalı."
+      },
+      {
+       "en": "Look before you cross the road.",
+       "tr": "Yolun karşısına geçmeden önce bak."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ ۝ وَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ",
+    "text": "Her kim zerre kadar hayır işlemişse onu görecektir. Her kim, zerre kadar şer işlemişse onu görecektir.",
+    "ref": "Zilzâl Suresi, 7-8. ayet",
+    "title": "Zerre kadar iyilik",
+    "tefsir": [
+     "Sa'dî, zerrenin en küçük şeyi temsil ettiğini söyler. En küçüğünün karşılığı görülüyorsa, ondan büyüklerinin karşılığı elbette görülecektir.",
+     "Ayetler az da olsa iyiliğe teşvik eder, küçük görünse de kötülükten sakındırır."
+    ],
+    "dusun": "Bugün kimsenin fark etmediği hangi küçük iyiliği yaptın?",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ",
+    "text": "Yarım hurmayla bile olsa ateşten korunun.",
+    "ref": "Buhârî, Zekât, 1417",
+    "yorum": [
+     "Hadisi Adî b. Hâtim nakleder. Zekât bölümünde yer alması, sadakanın azının da değerli olduğunu gösterir.",
+     "Yine Adî b. Hâtim'in naklettiği bir başka rivayette, yarım hurma bulamayanın güzel bir sözle bunu yapabileceği söylenir."
+    ],
+    "uygula": "Bugün küçük diye ertelediğin bir iyiliği yap."
+   },
+   "soz": {
+    "text": "Damlaya damlaya göl olur.",
+    "ref": "Türk atasözü",
+    "anlam": "Küçük birikimler zamanla büyük bir sonuca dönüşür. Söz yalnızca para için değil, emek ve iyilik için de geçerlidir.",
+    "hayat": "Bugün öğrendiğin beş kelimeyi yarın sabah bir kez daha oku."
+   },
+   "tavsiye": {
+    "title": "Yolundaki bir engeli kaldır",
+    "text": "Bugün ortak kullanılan bir yerde küçük bir şeyi düzelt.",
+    "hazirlik": [
+     "Her gün geçtiğin yolu ya da merdiveni düşün.",
+     "Orada insanları zorlayan küçük bir şey ara.",
+     "Eline zarar verebilecek işlerden uzak dur."
+    ],
+    "adimlar": [
+     "Gördüğün çöpü al ya da engeli kenara çek.",
+     "Kendin yapamıyorsan ilgili yere bildir.",
+     "Kapıyı arkandan gelen için tut.",
+     "Bunu kimseye anlatmadan bırak."
+    ],
+    "neden": "Küçük düzeltmeler az zaman alır ama oradan geçen herkesin işini kolaylaştırır.",
+    "ipucu": "Bozuk bir şeyi bildirirken yerini ve bir fotoğrafını eklemek işi hızlandırır."
+   }
+  },
+  {
+   "tema": "Cömertlik",
+   "words": [
+    {
+     "en": "Give",
+     "oku": "giv",
+     "tur": "fiil",
+     "tr": "Vermek",
+     "s": [
+      {
+       "en": "Give me your hand.",
+       "tr": "Bana elini ver."
+      },
+      {
+       "en": "She gives books to children.",
+       "tr": "Çocuklara kitap verir."
+      }
+     ]
+    },
+    {
+     "en": "Money",
+     "oku": "mani",
+     "tur": "isim",
+     "tr": "Para",
+     "s": [
+      {
+       "en": "I saved some money.",
+       "tr": "Biraz para biriktirdim."
+      },
+      {
+       "en": "Money is not everything.",
+       "tr": "Para her şey değildir."
+      }
+     ]
+    },
+    {
+     "en": "Poor",
+     "oku": "pur",
+     "tur": "sıfat",
+     "tr": "Yoksul",
+     "s": [
+      {
+       "en": "They help poor families.",
+       "tr": "Yoksul ailelere yardım ederler."
+      },
+      {
+       "en": "He was poor but happy.",
+       "tr": "Yoksuldu ama mutluydu."
+      }
+     ]
+    },
+    {
+     "en": "Seed",
+     "oku": "siid",
+     "tur": "isim",
+     "tr": "Tohum",
+     "s": [
+      {
+       "en": "Plant the seeds in spring.",
+       "tr": "Tohumları ilkbaharda ek."
+      },
+      {
+       "en": "A tree begins with a seed.",
+       "tr": "Bir ağaç bir tohumla başlar."
+      }
+     ]
+    },
+    {
+     "en": "Grow",
+     "oku": "grou",
+     "tur": "fiil",
+     "tr": "Büyümek, yetiştirmek",
+     "s": [
+      {
+       "en": "Children grow fast.",
+       "tr": "Çocuklar çabuk büyür."
+      },
+      {
+       "en": "We grow tomatoes.",
+       "tr": "Domates yetiştiriyoruz."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "مَثَلُ الَّذِينَ يُنْفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنْبَتَتْ سَبْعَ سَنَابِلَ فِي كُلِّ سُنْبُلَةٍ مِائَةُ حَبَّةٍ ۗ وَاللَّهُ يُضَاعِفُ لِمَنْ يَشَاءُ ۗ وَاللَّهُ وَاسِعٌ عَلِيمٌ",
+    "text": "Mallarını Allah yolunda harcayanların durumu, bir tanenin durumu gibidir ki, yedi başak bitirmiş ve her başakta yüz tane var. Allah, dilediğine daha da katlar. Allah'ın rahmeti geniştir. O, her şeyi bilir.",
+    "ref": "Bakara Suresi, 261. ayet",
+    "title": "Yedi başak veren tane",
+    "tefsir": [
+     "Ayet, Allah yolunda harcananı yedi başak veren ve her başağında yüz tane bulunan bir tohuma benzetir. Sa'dî bunu, gözle görülebilen bir örnekle karşılığın katlanacağını anlatmak olarak açıklar.",
+     "Karşılığın daha da artması, verenin içtenliğine ve samimiyetine, verilenin helal ve faydalı olmasına, yerini bulmasına göre değişir."
+    ],
+    "dusun": "Verdiğin bir şeyin yerini bulması için bugün neye dikkat edebilirsin?",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى، وَابْدَأْ بِمَنْ تَعُولُ",
+    "text": "Üstteki el alttaki elden hayırlıdır. Yardıma, bakmakla yükümlü olduklarından başla.",
+    "ref": "Buhârî, Zekât, 1428",
+    "yorum": [
+     "Hadisi Hakîm b. Hizâm nakleder. “Üstteki el” veren, “alttaki el” isteyen eldir.",
+     "Hadis yardımda sırayı da gösterir: Önce kişinin sorumluluğu altındakiler gelir. Devamında kimseden istememeye çalışana Allah'ın yardım edeceği söylenir."
+    ],
+    "uygula": "Bugün önce kendi evinden başla: Ailende birinin bir ihtiyacını karşıla."
+   },
+   "soz": {
+    "text": "Komşu komşunun külüne muhtaçtır.",
+    "ref": "Türk atasözü",
+    "anlam": "En değersiz görünen şey bile bir gün lazım olabilir. İnsanlar birbirine, sandıklarından daha çok muhtaçtır.",
+    "hayat": "Bugün bir komşunun kapısını çal ya da selam ver."
+   },
+   "tavsiye": {
+    "title": "Kullanmadığın üç eşyayı ihtiyacı olana ver",
+    "text": "Bugün evinde işe yarar durumda ama kullanmadığın üç şey seç.",
+    "hazirlik": [
+     "Yalnızca bir çekmece ya da raf seç, bütün evi açma.",
+     "Bir torba hazırla.",
+     "Kime ya da nereye vereceğini önceden belirle."
+    ],
+    "adimlar": [
+     "Bir yıldır kullanmadıklarını ayır.",
+     "Temiz ve sağlam olan üç şeyi seç.",
+     "Yıka ya da sil, eksik parçası varsa tamamla.",
+     "Bugün ya da yarın teslim et."
+    ],
+    "neden": "Eşya yeniden işe yarar, evde de yer açılır. Üçle sınırlamak işi bitirilebilir kılar.",
+    "ipucu": "Kendine verilse kullanmayacağın bir şeyi başkasına verme."
+   }
+  },
+  {
+   "tema": "Ölçülü olmak",
+   "words": [
+    {
+     "en": "Eat",
+     "oku": "iit",
+     "tur": "fiil",
+     "tr": "Yemek",
+     "s": [
+      {
+       "en": "We eat dinner at seven.",
+       "tr": "Akşam yemeğini yedide yeriz."
+      },
+      {
+       "en": "Eat slowly.",
+       "tr": "Yavaş ye."
+      }
+     ]
+    },
+    {
+     "en": "Drink",
+     "oku": "drink",
+     "tur": "fiil / isim",
+     "tr": "İçmek, içecek",
+     "s": [
+      {
+       "en": "I drink water in the morning.",
+       "tr": "Sabahları su içerim."
+      },
+      {
+       "en": "Would you like a drink?",
+       "tr": "Bir şey içmek ister misin?"
+      }
+     ]
+    },
+    {
+     "en": "Balance",
+     "oku": "belıns",
+     "tur": "isim",
+     "tr": "Denge",
+     "s": [
+      {
+       "en": "Balance is important in life.",
+       "tr": "Hayatta denge önemlidir."
+      },
+      {
+       "en": "He lost his balance.",
+       "tr": "Dengesini kaybetti."
+      }
+     ]
+    },
+    {
+     "en": "Healthy",
+     "oku": "helti",
+     "tur": "sıfat",
+     "tr": "Sağlıklı",
+     "s": [
+      {
+       "en": "Walking is healthy.",
+       "tr": "Yürümek sağlıklıdır."
+      },
+      {
+       "en": "She has two healthy children.",
+       "tr": "İki sağlıklı çocuğu var."
+      }
+     ]
+    },
+    {
+     "en": "Need",
+     "oku": "niid",
+     "tur": "fiil / isim",
+     "tr": "İhtiyaç duymak",
+     "s": [
+      {
+       "en": "I need some rest.",
+       "tr": "Biraz dinlenmeye ihtiyacım var."
+      },
+      {
+       "en": "Do you need help?",
+       "tr": "Yardıma ihtiyacın var mı?"
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "۞ يَا بَنِي آدَمَ خُذُوا زِينَتَكُمْ عِنْدَ كُلِّ مَسْجِدٍ وَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا ۚ إِنَّهُ لَا يُحِبُّ الْمُسْرِفِينَ",
+    "text": "Ey Âdemoğulları! Her mescide gidişinizde güzel giysilerinizi giyin ve yiyin, için, fakat israf etmeyin, Çünkü Allah israf edenleri sevmez.",
+    "ref": "A'râf Suresi, 31. ayet",
+    "title": "Yiyin, için, israf etmeyin",
+    "tefsir": [
+     "Sa'dî ayetin başını, namazda örtünmek ve temiz, güzel giyinmek olarak açıklar.",
+     "İsrafı ise üç türlü anlatır: bedene zarar verecek kadar yeterinden fazlasını tüketmek, yiyecek, içecek ve giyimde aşırıya kaçmak, helalin sınırını aşıp harama geçmek.",
+     "Ayet yemeyi içmeyi yasaklamaz, ölçüyü öğretir."
+    ],
+    "dusun": "Bugün evinde en çok neyin israf olduğunu düşünüyorsun?",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ، الصِّحَّةُ وَالْفَرَاغُ",
+    "text": "İki nimet vardır ki insanların çoğu onların değerini bilmeyip aldanır: sağlık ve boş vakit.",
+    "ref": "Buhârî, Rikâk, 6412",
+    "yorum": [
+     "Hadisi İbn Abbas nakleder. “Aldanır” diye çevrilen kelime, alışverişte zarar eden kişi için kullanılır.",
+     "Sağlık ve boş vakit genellikle elden gidince fark edilir. Hadis bunları varken iyi kullanmayı öğütler."
+    ],
+    "uygula": "Bugün boş kalan on dakikanı bilerek seçtiğin bir işe ayır."
+   },
+   "soz": {
+    "text": "Ayağını yorganına göre uzat.",
+    "ref": "Türk atasözü",
+    "anlam": "Harcamanı ve planını imkânına göre yap. Gelirini aşan gider kişiyi sıkıntıya sokar.",
+    "hayat": "Bugün almayı düşündüğün bir şeyi yarına kadar beklet."
+   },
+   "tavsiye": {
+    "title": "Bugün hiç yemek atma",
+    "text": "Evdeki kalanları değerlendirerek günü çöpe yiyecek atmadan bitir.",
+    "hazirlik": [
+     "Buzdolabına bak ve önce bitmesi gerekenleri öne al.",
+     "Ekmek, sebze ve kalan yemekleri ayrı düşün.",
+     "Bozulmuş olanı yemeye çalışma, onu ayır."
+    ],
+    "adimlar": [
+     "Kalan bir yemeği bugünkü öğüne kat.",
+     "Bayat ekmekten kızarmış ekmek ya da köfte harcı yap.",
+     "Tabağına az koy, doymazsan yeniden al.",
+     "Fazla kalanı etiketleyip dondur."
+    ],
+    "neden": "Önce eldekini kullanmak hem masrafı hem israfı azaltır.",
+    "ipucu": "Alışverişe çıkmadan dolabın bir fotoğrafını çek, evde olanı yeniden almazsın."
+   }
+  },
+  {
+   "tema": "Danışmak",
+   "words": [
+    {
+     "en": "Advice",
+     "oku": "ıdvays",
+     "tur": "isim",
+     "tr": "Tavsiye",
+     "s": [
+      {
+       "en": "Can you give me some advice?",
+       "tr": "Bana biraz tavsiye verir misin?"
+      },
+      {
+       "en": "Her advice helped me.",
+       "tr": "Tavsiyesi bana yardımcı oldu."
+      }
+     ]
+    },
+    {
+     "en": "Decide",
+     "oku": "disayd",
+     "tur": "fiil",
+     "tr": "Karar vermek",
+     "s": [
+      {
+       "en": "I decided to stay.",
+       "tr": "Kalmaya karar verdim."
+      },
+      {
+       "en": "You decide.",
+       "tr": "Sen karar ver."
+      }
+     ]
+    },
+    {
+     "en": "Choose",
+     "oku": "çuuz",
+     "tur": "fiil",
+     "tr": "Seçmek",
+     "s": [
+      {
+       "en": "Choose one color.",
+       "tr": "Bir renk seç."
+      },
+      {
+       "en": "She chose the blue one.",
+       "tr": "Mavi olanı seçti."
+      }
+     ]
+    },
+    {
+     "en": "Idea",
+     "oku": "aydiı",
+     "tur": "isim",
+     "tr": "Fikir",
+     "s": [
+      {
+       "en": "I have an idea.",
+       "tr": "Bir fikrim var."
+      },
+      {
+       "en": "What a great idea!",
+       "tr": "Ne güzel bir fikir!"
+      }
+     ]
+    },
+    {
+     "en": "Agree",
+     "oku": "ıgrii",
+     "tur": "fiil",
+     "tr": "Aynı fikirde olmak",
+     "s": [
+      {
+       "en": "I agree with you.",
+       "tr": "Seninle aynı fikirdeyim."
+      },
+      {
+       "en": "They agreed on the price.",
+       "tr": "Fiyatta anlaştılar."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "وَالَّذِينَ اسْتَجَابُوا لِرَبِّهِمْ وَأَقَامُوا الصَّلَاةَ وَأَمْرُهُمْ شُورَىٰ بَيْنَهُمْ وَمِمَّا رَزَقْنَاهُمْ يُنْفِقُونَ",
+    "text": "Onlar, Rablerinin davetini kabul ederler ve namazı dosdoğru kılarlar. Onların işleri de kendi aralarında bir istişare iledir. Kendilerine verdiğimiz rızıktan onlar Allah yolunda harcarlar.",
+    "ref": "Şûrâ Suresi, 38. ayet",
+    "title": "İşleri danışma iledir",
+    "tefsir": [
+     "Sa'dî, müminlerin ortak işlerinde kimsenin yalnızca kendi görüşünü dayatmadığını söyler. Danışma hem dinî hem dünyevî konuları kapsar.",
+     "Ona göre bu, aralarındaki yakınlığın, sevginin ve olgun aklın sonucudur.",
+     "Ayet danışmayı namaz ve infakla birlikte anar, onu iyi bir topluluğun temel özelliklerinden sayar."
+    ],
+    "dusun": "Tek başına vermek üzere olduğun hangi kararı birine danışabilirsin?",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "الْمُسْتَشَارُ مُؤْتَمَنٌ",
+    "text": "Kendisine danışılan kişi güvenilen kişidir.",
+    "ref": "Tirmizî, Edeb, 2822",
+    "yorum": [
+     "Hadisi Ebû Hureyre nakleder, Tirmizî “hasen” olarak değerlendirir.",
+     "Danışılan kişiye iki sorumluluk düşer: Doğru bildiğini söylemek ve kendisine açılan konuyu başkasına taşımamak."
+    ],
+    "uygula": "Bugün biri sana danışırsa, duymak istediğini değil doğru bildiğini nazikçe söyle."
+   },
+   "soz": {
+    "text": "Akıl akıldan üstündür.",
+    "ref": "Türk atasözü",
+    "anlam": "Bir kişinin göremediğini bir başkası görebilir. Danışmak bilgisizlik değil, akıllıca bir davranıştır.",
+    "hayat": "Bugün bir konuda senden farklı düşünen birinin fikrini sor."
+   },
+   "tavsiye": {
+    "title": "Bir kararı doğru kişiye danış",
+    "text": "Aklını kurcalayan bir kararı bugün o konuyu bilen birine sor.",
+    "hazirlik": [
+     "Kararını bir cümleyle yaz.",
+     "Seçeneklerini en fazla üçe indir.",
+     "O konuyu gerçekten bilen birini düşün."
+    ],
+    "adimlar": [
+     "Durumu kısaca anlat, eğilimini baştan söyleme.",
+     "“Sen olsan nelere bakardın?” diye sor.",
+     "Duyduklarını not et.",
+     "Kararı kendin ver ve sonucu ona haber ver."
+    ],
+    "neden": "Eğilimini baştan söylersen karşıdaki sana katılmaya yönelebilir. Önce dinlemek daha dürüst bir görüş almanı sağlar.",
+    "ipucu": "Sağlık, hukuk ve para konularında uzmana danış."
+   }
+  },
+  {
+   "tema": "Umut",
+   "words": [
+    {
+     "en": "Light",
+     "oku": "layt",
+     "tur": "isim",
+     "tr": "Işık",
+     "s": [
+      {
+       "en": "Turn on the light.",
+       "tr": "Işığı aç."
+      },
+      {
+       "en": "I saw a light far away.",
+       "tr": "Uzakta bir ışık gördüm."
+      }
+     ]
+    },
+    {
+     "en": "Tomorrow",
+     "oku": "tımorou",
+     "tur": "zarf / isim",
+     "tr": "Yarın",
+     "s": [
+      {
+       "en": "Tomorrow is Sunday.",
+       "tr": "Yarın pazar."
+      },
+      {
+       "en": "I will call you tomorrow.",
+       "tr": "Seni yarın ararım."
+      }
+     ]
+    },
+    {
+     "en": "Believe",
+     "oku": "biliiv",
+     "tur": "fiil",
+     "tr": "İnanmak",
+     "s": [
+      {
+       "en": "I believe you.",
+       "tr": "Sana inanıyorum."
+      },
+      {
+       "en": "Believe in yourself.",
+       "tr": "Kendine inan."
+      }
+     ]
+    },
+    {
+     "en": "Mercy",
+     "oku": "mörsi",
+     "tur": "isim",
+     "tr": "Merhamet",
+     "s": [
+      {
+       "en": "They asked for mercy.",
+       "tr": "Merhamet dilediler."
+      },
+      {
+       "en": "Mercy is stronger than anger.",
+       "tr": "Merhamet öfkeden güçlüdür."
+      }
+     ]
+    },
+    {
+     "en": "Again",
+     "oku": "ıgeyn",
+     "tur": "zarf",
+     "tr": "Yeniden",
+     "s": [
+      {
+       "en": "Try again.",
+       "tr": "Yeniden dene."
+      },
+      {
+       "en": "I want to see it again.",
+       "tr": "Onu yeniden görmek istiyorum."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "۞ قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ",
+    "text": "De ki: \"Ey haddi aşarak nefislerine karşı israf etmiş olan kullarım! Allah'ın rahmetinden ümid kesmeyin. Çünkü Allah, bütün günahları bağışlar. Şüphesiz ki O, çok bağışlayıcıdır, çok merhamet edicidir.\"",
+    "ref": "Zümer Suresi, 53. ayet",
+    "title": "Rahmetten umut kesilmez",
+    "tefsir": [
+     "Sa'dî bu ayeti, Allah'ın günah işleyen kullarına cömertliğinin genişliğini haber vermesi ve onları vakit varken dönmeye çağırması olarak açıklar.",
+     "Umutsuzluğun tehlikesini de gösterir: “Günahlarım çok, artık çıkış yok” diyen kişi, bu yüzden aynı yanlışta ısrar eder.",
+     "Ayet, Allah'ın adlarıyla biter: Çok bağışlayan ve çok merhamet eden."
+    ],
+    "dusun": "“Artık çok geç” dediğin bir konuda bugün küçük bir adım atabilir misin?",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "إِنَّ رَحْمَتِي غَلَبَتْ غَضَبِي",
+    "text": "Allah, yaratma işini tamamlayınca kendi katındaki kitaba şunu yazdı: “Rahmetim gazabıma üstün gelmiştir.”",
+    "ref": "Buhârî, Bed'ü'l-halk, 3194",
+    "yorum": [
+     "Hadisi Ebû Hureyre nakleder. Allah'ın bu sözü Peygamber Efendimiz (s.a.v.) tarafından aktarılır.",
+     "Hadis rahmetin asıl olduğunu öğretir ve hata yapan kişiye dönüş kapısının açık olduğunu hatırlatır."
+    ],
+    "uygula": "Bugün hata yapan birine, sana nasıl davranılmasını istersen öyle davran."
+   },
+   "soz": {
+    "text": "Çıkmadık candan umut kesilmez.",
+    "ref": "Türk atasözü",
+    "anlam": "Bir iş bütünüyle bitmedikçe düzelme ihtimali vardır. Söz, en zor durumda bile çabayı bırakmamayı öğütler.",
+    "hayat": "Vazgeçmek üzere olduğun bir iş için bugün bir yol daha dene."
+   },
+   "tavsiye": {
+    "title": "Yarıda kalan bir hedefi yeniden başlat",
+    "text": "Bıraktığın bir hedefi bugün daha küçük bir hâliyle yeniden başlat.",
+    "hazirlik": [
+     "Bıraktığın bir hedef seç: dil, spor, kitap.",
+     "Neden bıraktığını bir cümleyle yaz.",
+     "Hedefi önceki hâlinin dörtte birine indir."
+    ],
+    "adimlar": [
+     "Küçülttüğün hedefi yaz.",
+     "Bugün ilkini yap, beş dakika sürsün.",
+     "Takvimine yarın için aynı saati koy.",
+     "Kaçırırsan ertesi gün kaldığın yerden sürdür."
+    ],
+    "neden": "Hedefler çoğu zaman isteksizlikten değil, büyük seçildikleri için bırakılır.",
+    "ipucu": "Kaçırdığın günleri telafi etmeye çalışma, yalnızca devam et."
+   }
+  },
+  {
+   "tema": "Doğruluk",
+   "words": [
+    {
+     "en": "Promise",
+     "oku": "promis",
+     "tur": "isim / fiil",
+     "tr": "Söz vermek",
+     "s": [
+      {
+       "en": "I promise to help.",
+       "tr": "Yardım edeceğime söz veriyorum."
+      },
+      {
+       "en": "He kept his promise.",
+       "tr": "Sözünü tuttu."
+      }
+     ]
+    },
+    {
+     "en": "True",
+     "oku": "truu",
+     "tur": "sıfat",
+     "tr": "Doğru",
+     "s": [
+      {
+       "en": "Is this story true?",
+       "tr": "Bu hikâye doğru mu?"
+      },
+      {
+       "en": "A true friend helps you.",
+       "tr": "Gerçek arkadaş sana yardım eder."
+      }
+     ]
+    },
+    {
+     "en": "Lie",
+     "oku": "lay",
+     "tur": "isim / fiil",
+     "tr": "Yalan",
+     "s": [
+      {
+       "en": "Don't lie to me.",
+       "tr": "Bana yalan söyleme."
+      },
+      {
+       "en": "It was a lie.",
+       "tr": "Bu bir yalandı."
+      }
+     ]
+    },
+    {
+     "en": "Clear",
+     "oku": "kliır",
+     "tur": "sıfat",
+     "tr": "Açık, net",
+     "s": [
+      {
+       "en": "Your answer is clear.",
+       "tr": "Cevabın açık."
+      },
+      {
+       "en": "The sky is clear today.",
+       "tr": "Bugün gökyüzü açık."
+      }
+     ]
+    },
+    {
+     "en": "Simple",
+     "oku": "simpıl",
+     "tur": "sıfat",
+     "tr": "Basit, sade",
+     "s": [
+      {
+       "en": "Use simple words.",
+       "tr": "Basit kelimeler kullan."
+      },
+      {
+       "en": "The plan is simple.",
+       "tr": "Plan basit."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَقُولُوا قَوْلًا سَدِيدًا",
+    "text": "Ey iman edenler! Allah'tan korkun ve sağlam söz söyleyin.",
+    "ref": "Ahzâb Suresi, 70. ayet",
+    "title": "Sağlam söz söyleyin",
+    "tefsir": [
+     "Sa'dî “sağlam söz”ü, doğruya uygun olan ya da kesin bilgi mümkün olmadığında ona en yakın olan söz diye açıklar.",
+     "Okumak, öğrenmek ve öğretmek, bilgi konularında doğruyu bulmaya çalışmak da bunun içindedir.",
+     "İnsanlarla yumuşak ve nazik konuşmayı, öğüt verirken en uygun olanı söylemeyi de sağlam sözden sayar."
+    ],
+    "dusun": "Bugün emin olmadan söylediğin bir şey oldu mu? “Bilmiyorum” demek sana ne kadar kolay geliyor?",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "إِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ",
+    "text": "Doğruluk iyiliğe götürür, iyilik de cennete götürür.",
+    "ref": "Buhârî, Edeb, 6094",
+    "yorum": [
+     "Hadisi Abdullah b. Mes'ûd nakleder. Devamında yalanın da kötülüğe götürdüğü söylenir.",
+     "Hadis doğruluğu bir yol gibi anlatır: Kişi doğru söyledikçe doğruluk onun huyu olur. Aynı şey yalan için de geçerlidir."
+    ],
+    "uygula": "Bugün küçük bir konuda bile bahane uydurma, gerçeği nazikçe söyle."
+   },
+   "soz": {
+    "text": "Yalancının mumu yatsıya kadar yanar.",
+    "ref": "Türk atasözü",
+    "anlam": "Yalan kısa süre işe yarasa da çok geçmeden ortaya çıkar. Yatsı, günün son namaz vaktidir.",
+    "hayat": "Düzeltmen gereken bir yanlış bilgi varsa bugün düzelt."
+   },
+   "tavsiye": {
+    "title": "Paylaşmadan önce kaynağına bak",
+    "text": "Bugün bir haberi ya da mesajı göndermeden önce doğru olup olmadığını kontrol et.",
+    "hazirlik": [
+     "Sana en çok mesaj gelen grubu düşün.",
+     "Güvendiğin iki haber kaynağını belirle.",
+     "Emin değilsen paylaşmamayı baştan kabul et."
+    ],
+    "adimlar": [
+     "Haberin ilk nerede yayımlandığını ara.",
+     "Tarihine bak, eski olabilir.",
+     "Aynı bilgiyi ikinci bir kaynakta doğrula.",
+     "Doğrulayamıyorsan gönderme."
+    ],
+    "neden": "Yanlış bilgi çoğu zaman iyi niyetle yayılır. Bir dakikalık kontrol bunu durdurabilir.",
+    "ipucu": "Seni çok kızdıran ya da korkutan mesajlarda iki kat dikkatli ol."
+   }
+  },
+  {
+   "tema": "Emanet",
+   "words": [
+    {
+     "en": "Trust",
+     "oku": "trast",
+     "tur": "isim / fiil",
+     "tr": "Güven, güvenmek",
+     "s": [
+      {
+       "en": "I trust you.",
+       "tr": "Sana güveniyorum."
+      },
+      {
+       "en": "Trust takes time.",
+       "tr": "Güven zaman ister."
+      }
+     ]
+    },
+    {
+     "en": "Keep",
+     "oku": "kiip",
+     "tur": "fiil",
+     "tr": "Saklamak, tutmak",
+     "s": [
+      {
+       "en": "Keep the door closed.",
+       "tr": "Kapıyı kapalı tut."
+      },
+      {
+       "en": "You can keep the change.",
+       "tr": "Üstü kalsın."
+      }
+     ]
+    },
+    {
+     "en": "Return",
+     "oku": "ritörn",
+     "tur": "fiil",
+     "tr": "Geri vermek, dönmek",
+     "s": [
+      {
+       "en": "Please return the book.",
+       "tr": "Lütfen kitabı geri ver."
+      },
+      {
+       "en": "She returned home late.",
+       "tr": "Eve geç döndü."
+      }
+     ]
+    },
+    {
+     "en": "Borrow",
+     "oku": "borou",
+     "tur": "fiil",
+     "tr": "Ödünç almak",
+     "s": [
+      {
+       "en": "Can I borrow your umbrella?",
+       "tr": "Şemsiyeni ödünç alabilir miyim?"
+      },
+      {
+       "en": "I borrowed this from the library.",
+       "tr": "Bunu kütüphaneden ödünç aldım."
+      }
+     ]
+    },
+    {
+     "en": "Duty",
+     "oku": "duuti",
+     "tur": "isim",
+     "tr": "Görev",
+     "s": [
+      {
+       "en": "It is my duty.",
+       "tr": "Bu benim görevim."
+      },
+      {
+       "en": "The nurse is on duty tonight.",
+       "tr": "Hemşire bu gece görevde."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "۞ إِنَّ اللَّهَ يَأْمُرُكُمْ أَنْ تُؤَدُّوا الْأَمَانَاتِ إِلَىٰ أَهْلِهَا وَإِذَا حَكَمْتُمْ بَيْنَ النَّاسِ أَنْ تَحْكُمُوا بِالْعَدْلِ ۚ إِنَّ اللَّهَ نِعِمَّا يَعِظُكُمْ بِهِ ۗ إِنَّ اللَّهَ كَانَ سَمِيعًا بَصِيرًا",
+    "text": "Allah size, emanetleri ehline vermenizi ve insanlar arasında hükmettiğiniz zaman adaletle hükmetmenizi emrediyor. Allah, bununla size ne güzel öğüt veriyor. Şüphesiz ki Allah her şeyi hakkıyla işiten, hakkıyla görendir.",
+    "ref": "Nisâ Suresi, 58. ayet",
+    "title": "Emaneti ehline vermek",
+    "tefsir": [
+     "Sa'dî emaneti, insana güvenilerek bırakılan ve yerine getirmesi istenen her şey olarak açıklar: görevler, mallar, sırlar ve yalnızca Allah'ın bildiği sorumluluklar.",
+     "Emanetin eksiltilmeden ve geciktirilmeden, sahibine verilmesi gerekir.",
+     "Ayetteki adaletle hükmetme emri herkesi kapsar: yakını da uzağı da, dostu da düşmanı da."
+    ],
+    "dusun": "Sana emanet edilen ve henüz yerine getirmediğin bir şey var mı?",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "آيَةُ الْمُنَافِقِ ثَلاَثٌ إِذَا حَدَّثَ كَذَبَ، وَإِذَا وَعَدَ أَخْلَفَ، وَإِذَا اؤْتُمِنَ خَانَ",
+    "text": "Münafığın alameti üçtür: Konuştuğunda yalan söyler, söz verdiğinde sözünde durmaz, kendisine bir şey emanet edildiğinde hıyanet eder.",
+    "ref": "Buhârî, Îmân, 33",
+    "yorum": [
+     "Hadisi Ebû Hureyre nakleder. Üç alamet de güvenle ilgilidir: söze, vaade ve emanete.",
+     "Hadis başkalarını damgalamak için değil, kişinin kendine bakması için bir ölçüdür."
+    ],
+    "uygula": "Bugün verdiğin sözleri gözden geçir, tutamayacağın varsa önceden haber ver."
+   },
+   "soz": {
+    "text": "Emanete hıyanet olmaz.",
+    "ref": "Türk atasözü",
+    "anlam": "Sana güvenilerek bırakılan şeyi korumak ve olduğu gibi geri vermek gerekir. Bu eşya için de sır için de geçerlidir.",
+    "hayat": "Birinin sana anlattığı özel bir şeyi kendinde tut."
+   },
+   "tavsiye": {
+    "title": "Ödünç aldığın bir şeyi geri ver",
+    "text": "Bugün evinde duran başkasına ait bir eşyayı bul ve geri ver.",
+    "hazirlik": [
+     "Kitap, kap, alet ve giysi gibi eşyaları düşün.",
+     "Bulduğunu temizle ve eksiğine bak.",
+     "Sahibine ne zaman uğrayabileceğini planla."
+    ],
+    "adimlar": [
+     "Sahibine mesaj at ve sende olduğunu söyle.",
+     "Geciktiysen kısaca özür dile.",
+     "Bugün ya da bu hafta teslim et.",
+     "Zarar gördüyse bunu söyle ve karşılamayı öner."
+    ],
+    "neden": "Unutulan küçük bir emanet bile güveni zedeler. Geri vermek ilişkiyi tazeler.",
+    "ipucu": "Ödünç verdiklerini ve aldıklarını telefonunda kısa bir listede tut."
+   }
+  },
+  {
+   "tema": "Düşünmek",
+   "words": [
+    {
+     "en": "Think",
+     "oku": "tink",
+     "tur": "fiil",
+     "tr": "Düşünmek",
+     "s": [
+      {
+       "en": "I think you are right.",
+       "tr": "Bence haklısın."
+      },
+      {
+       "en": "Think before you speak.",
+       "tr": "Konuşmadan önce düşün."
+      }
+     ]
+    },
+    {
+     "en": "Sky",
+     "oku": "skay",
+     "tur": "isim",
+     "tr": "Gökyüzü",
+     "s": [
+      {
+       "en": "The sky is blue.",
+       "tr": "Gökyüzü mavi."
+      },
+      {
+       "en": "Look at the sky.",
+       "tr": "Gökyüzüne bak."
+      }
+     ]
+    },
+    {
+     "en": "Star",
+     "oku": "star",
+     "tur": "isim",
+     "tr": "Yıldız",
+     "s": [
+      {
+       "en": "I can see one star.",
+       "tr": "Bir yıldız görebiliyorum."
+      },
+      {
+       "en": "The stars are bright tonight.",
+       "tr": "Yıldızlar bu gece parlak."
+      }
+     ]
+    },
+    {
+     "en": "World",
+     "oku": "vörld",
+     "tur": "isim",
+     "tr": "Dünya",
+     "s": [
+      {
+       "en": "The world is changing.",
+       "tr": "Dünya değişiyor."
+      },
+      {
+       "en": "I want to see the world.",
+       "tr": "Dünyayı görmek istiyorum."
+      }
+     ]
+    },
+    {
+     "en": "Reason",
+     "oku": "riizın",
+     "tur": "isim",
+     "tr": "Sebep",
+     "s": [
+      {
+       "en": "What is the reason?",
+       "tr": "Sebep ne?"
+      },
+      {
+       "en": "There is no reason to worry.",
+       "tr": "Endişelenmek için sebep yok."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "إِنَّ فِي خَلْقِ السَّمَاوَاتِ وَالْأَرْضِ وَاخْتِلَافِ اللَّيْلِ وَالنَّهَارِ لَآيَاتٍ لِأُولِي الْأَلْبَابِ",
+    "text": "Göklerin ve yerin yaratılışında, gece ile gündüzün birbiri ardınca gelip gidişinde selim akıl sahipleri için gerçekten açık, ibretli deliller vardır.",
+    "ref": "Âl-i İmrân Suresi, 190. ayet",
+    "title": "Göklerde ve yerde deliller",
+    "tefsir": [
+     "Sa'dî bu ayetin, kulları yaratılış üzerinde düşünmeye ve onu dikkatle incelemeye teşvik ettiğini söyler.",
+     "Ayette “deliller” denip bunların ne olduğunun tek tek sayılmaması, çokluklarına işarettir.",
+     "Göklerin ve yerin büyüklüğü, düzenli işleyişi yaratıcısının kudretini, eşsiz yapısı da hikmetini gösterir."
+    ],
+    "dusun": "Bugün gökyüzüne bir dakika bak. Dikkatini ilk ne çekti?",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",
+    "text": "Ameller niyetlere göredir. Herkes için yalnızca niyet ettiği şey vardır.",
+    "ref": "Buhârî, Bed'ü'l-vahy, 1",
+    "yorum": [
+     "Hadisi Hz. Ömer nakleder ve Buhârî kitabına bu hadisle başlar.",
+     "Aynı iş farklı niyetlerle yapılabilir. Hadis, bir işe başlamadan önce onu neden yaptığını düşünmeyi öğretir."
+    ],
+    "uygula": "Bugün bir işe başlamadan önce kendine sor: Bunu kimin için ve neden yapıyorum?"
+   },
+   "soz": {
+    "text": "Düşünüyorum, öyleyse varım.",
+    "ref": "René Descartes, Yöntem Üzerine Konuşma",
+    "anlam": "Descartes her şeyden şüphe etse bile, şüphe eden bir düşüncenin var olduğundan emin olabileceğini anlatır. Bunu düşüncesinin ilk sağlam basamağı yapar.",
+    "hayat": "Doğru bildiğin bir şey için bugün “Bunu nereden biliyorum?” diye sor."
+   },
+   "tavsiye": {
+    "title": "Bir “neden” sorusunun peşine düş",
+    "text": "Bugün gördüğün sıradan bir şey için “neden böyle?” diye sor ve cevabını bul.",
+    "hazirlik": [
+     "Gün içinde merakını çeken bir şey seç.",
+     "Sorunu bir cümleyle yaz.",
+     "Aramaya başlamadan kendi tahminini ekle."
+    ],
+    "adimlar": [
+     "Bir kitaptan ya da güvenilir bir siteden cevabı ara.",
+     "Tahmininle karşılaştır.",
+     "Cevabı iki cümleyle özetle.",
+     "Yeni doğan bir soruyu yarın için not et."
+    ],
+    "neden": "Önce tahmin etmek, cevabı öğrendiğinde daha iyi hatırlamana yardım eder.",
+    "ipucu": "Çocukların sorduğu sorular bu iş için çok iyi başlangıçtır."
+   }
+  },
+  {
+   "tema": "Su ve hayat",
+   "words": [
+    {
+     "en": "Water",
+     "oku": "vodır",
+     "tur": "isim",
+     "tr": "Su",
+     "s": [
+      {
+       "en": "May I have some water?",
+       "tr": "Biraz su alabilir miyim?"
+      },
+      {
+       "en": "Water is life.",
+       "tr": "Su hayattır."
+      }
+     ]
+    },
+    {
+     "en": "Rain",
+     "oku": "reyn",
+     "tur": "isim / fiil",
+     "tr": "Yağmur",
+     "s": [
+      {
+       "en": "I love the rain.",
+       "tr": "Yağmuru severim."
+      },
+      {
+       "en": "It is raining.",
+       "tr": "Yağmur yağıyor."
+      }
+     ]
+    },
+    {
+     "en": "Garden",
+     "oku": "gardın",
+     "tur": "isim",
+     "tr": "Bahçe",
+     "s": [
+      {
+       "en": "The garden is full of flowers.",
+       "tr": "Bahçe çiçek dolu."
+      },
+      {
+       "en": "He works in the garden.",
+       "tr": "Bahçede çalışır."
+      }
+     ]
+    },
+    {
+     "en": "Bird",
+     "oku": "börd",
+     "tur": "isim",
+     "tr": "Kuş",
+     "s": [
+      {
+       "en": "A bird is singing.",
+       "tr": "Bir kuş ötüyor."
+      },
+      {
+       "en": "Birds fly south in autumn.",
+       "tr": "Kuşlar sonbaharda güneye uçar."
+      }
+     ]
+    },
+    {
+     "en": "Alive",
+     "oku": "ılayv",
+     "tur": "sıfat",
+     "tr": "Canlı, hayatta",
+     "s": [
+      {
+       "en": "The plant is still alive.",
+       "tr": "Bitki hâlâ canlı."
+      },
+      {
+       "en": "I feel alive in the morning.",
+       "tr": "Sabahları kendimi canlı hissederim."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "أَوَلَمْ يَرَ الَّذِينَ كَفَرُوا أَنَّ السَّمَاوَاتِ وَالْأَرْضَ كَانَتَا رَتْقًا فَفَتَقْنَاهُمَا ۖ وَجَعَلْنَا مِنَ الْمَاءِ كُلَّ شَيْءٍ حَيٍّ ۖ أَفَلَا يُؤْمِنُونَ",
+    "text": "O kâfir olanlar, görmediler mi ki, göklerle yer bitişik bir halde iken biz onları ayırdık. Hayatı olan her şeyi sudan yarattık. Hâlâ inanmıyorlar mı?",
+    "ref": "Enbiyâ Suresi, 30. ayet",
+    "title": "Her canlı sudan",
+    "tefsir": [
+     "Sa'dî gökle yerin “bitişik” oluşunu, gökte yağmur, yerde bitki bulunmaması olarak açıklar. “Ayrılmaları” ise göğün yağmurla, yerin bitkiyle açılmasıdır. Müfessirler arasında başka açıklamalar da vardır.",
+     "Yağmurla kuru toprağın canlanıp türlü bitkiler vermesini, Allah'ın ölüleri dirilteceğine ve rahmetine delil sayar."
+    ],
+    "dusun": "Bugün kullandığın suyu düşün: Kaç işinde ona ihtiyaç duydun?",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "مَا مِنْ مُسْلِمٍ يَغْرِسُ غَرْسًا، أَوْ يَزْرَعُ زَرْعًا، فَيَأْكُلُ مِنْهُ طَيْرٌ أَوْ إِنْسَانٌ أَوْ بَهِيمَةٌ، إِلاَّ كَانَ لَهُ بِهِ صَدَقَةٌ",
+    "text": "Bir Müslüman ağaç diker ya da ekin eker de ondan bir kuş, insan ya da hayvan yerse, bu onun için sadaka olur.",
+    "ref": "Buhârî, Müzâraa, 2320",
+    "yorum": [
+     "Hadisi Enes b. Mâlik nakleder. Faydanın insanla sınırlı olmadığını, kuş ve hayvanların da sayıldığını gösterir.",
+     "Ağaç diken kişi meyvesinden kimin yiyeceğini bilmez. İyilik, kişi orada olmasa da sürer."
+    ],
+    "uygula": "Bugün bir bitkiyi sula ya da kuşlar için bir kap su koy."
+   },
+   "soz": {
+    "text": "Ağaç yaşken eğilir.",
+    "ref": "Türk atasözü",
+    "anlam": "İnsan küçük yaşta daha kolay eğitilir. Güzel alışkanlıkları erken kazandırmak gerekir.",
+    "hayat": "Bir çocuğa bugün küçük ve faydalı bir iş öğret."
+   },
+   "tavsiye": {
+    "title": "Bugün suyu boşa akıtma",
+    "text": "Bir gün boyunca musluğu yalnızca gerektiği kadar aç.",
+    "hazirlik": [
+     "Evde suyun en çok nerede boşa gittiğini düşün.",
+     "Damlatan musluk var mı bak.",
+     "Sebze yıkamak için bir kap ayır."
+    ],
+    "adimlar": [
+     "Dişlerini fırçalarken musluğu kapat.",
+     "Sebzeyi akan suda değil kapta yıka.",
+     "O suyla çiçekleri sula.",
+     "Damlatan musluğu tamir ettir ya da bildir."
+    ],
+    "neden": "Her gün yapılan küçük bir değişiklik, yıl boyunca büyük bir miktara ulaşır.",
+    "ipucu": "Suyun ısınmasını beklerken akan soğuk suyu bir kovada biriktir."
+   }
+  },
+  {
+   "tema": "Temizlik",
+   "words": [
+    {
+     "en": "Clean",
+     "oku": "kliin",
+     "tur": "sıfat / fiil",
+     "tr": "Temiz, temizlemek",
+     "s": [
+      {
+       "en": "The kitchen is clean.",
+       "tr": "Mutfak temiz."
+      },
+      {
+       "en": "I clean my room on Saturdays.",
+       "tr": "Cumartesileri odamı temizlerim."
+      }
+     ]
+    },
+    {
+     "en": "Wash",
+     "oku": "voş",
+     "tur": "fiil",
+     "tr": "Yıkamak",
+     "s": [
+      {
+       "en": "Wash your hands.",
+       "tr": "Ellerini yıka."
+      },
+      {
+       "en": "He washed the car.",
+       "tr": "Arabayı yıkadı."
+      }
+     ]
+    },
+    {
+     "en": "Clothes",
+     "oku": "klouz",
+     "tur": "isim",
+     "tr": "Giysiler",
+     "s": [
+      {
+       "en": "These clothes are new.",
+       "tr": "Bu giysiler yeni."
+      },
+      {
+       "en": "Fold your clothes, please.",
+       "tr": "Giysilerini katla lütfen."
+      }
+     ]
+    },
+    {
+     "en": "Room",
+     "oku": "ruum",
+     "tur": "isim",
+     "tr": "Oda",
+     "s": [
+      {
+       "en": "My room is upstairs.",
+       "tr": "Odam üst katta."
+      },
+      {
+       "en": "There is room for one more.",
+       "tr": "Bir kişilik daha yer var."
+      }
+     ]
+    },
+    {
+     "en": "Order",
+     "oku": "ordır",
+     "tur": "isim / fiil",
+     "tr": "Düzen, sipariş",
+     "s": [
+      {
+       "en": "Put the books in order.",
+       "tr": "Kitapları sıraya koy."
+      },
+      {
+       "en": "I ordered soup.",
+       "tr": "Çorba sipariş ettim."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "وَثِيَابَكَ فَطَهِّرْ",
+    "text": "Elbiseni temizle.",
+    "ref": "Müddessir Suresi, 4. ayet",
+    "title": "Elbiseni temizle",
+    "tefsir": [
+     "Sa'dî ayetin iki anlama gelebileceğini aktarır. Birincisine göre “elbise” insanın amelleridir. Onları gösterişten, kibirden ve gafletten arındırmak istenir.",
+     "İkincisine göre bilinen elbisedir ve onu her zaman, özellikle namazda, pisliklerden temiz tutmak emredilir.",
+     "İki anlamı birleştirir: Dışın temizliği, için temizliğini tamamlar."
+    ],
+    "dusun": "Bugün dışını temizlerken içinde neyi temizlemek istersin?",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "الطُّهُورُ شَطْرُ الإِيمَانِ",
+    "text": "Temizlik imanın yarısıdır.",
+    "ref": "Müslim, Tahâret, 223",
+    "yorum": [
+     "Hadisi Ebû Mâlik el-Eş'arî nakleder. Müslim, abdest ve temizlik bölümüne bu hadisle başlar.",
+     "Devamında namazın nur, sadakanın delil, sabrın ışık olduğu söylenir. Temizlik, ibadetlerin yanında anılır."
+    ],
+    "uygula": "Bugün çalıştığın ya da oturduğun yeri bulduğundan daha temiz bırak."
+   },
+   "soz": {
+    "text": "Aslan yattığı yerden belli olur.",
+    "ref": "Türk atasözü",
+    "anlam": "Bir kişinin düzeni ve özeni, yaşadığı yerden anlaşılır.",
+    "hayat": "Bugün en çok zaman geçirdiğin köşeyi toparla."
+   },
+   "tavsiye": {
+    "title": "On dakikada tek bir yeri düzenle",
+    "text": "Bugün bir çekmeceyi, masayı ya da çantanı on dakikada düzenle.",
+    "hazirlik": [
+     "Tek ve küçük bir yer seç.",
+     "Yanına bir çöp torbası ve bir kutu al.",
+     "Süreyi on dakikaya kur."
+    ],
+    "adimlar": [
+     "İçindekilerin hepsini çıkar.",
+     "Yüzeyi sil.",
+     "Atılacak, başka yere gidecek ve kalacak diye ayır.",
+     "Kalanları en çok kullandığın öne gelecek şekilde yerleştir."
+    ],
+    "neden": "Küçük bir alan kısa sürede biter ve bitmiş bir iş sonrakine istek verir.",
+    "ipucu": "Süre dolunca dur, yarın başka bir çekmece seçersin."
+   }
+  },
+  {
+   "tema": "Alçakgönüllülük",
+   "words": [
+    {
+     "en": "Humble",
+     "oku": "hambıl",
+     "tur": "sıfat",
+     "tr": "Alçakgönüllü",
+     "s": [
+      {
+       "en": "He is a humble man.",
+       "tr": "O alçakgönüllü bir adam."
+      },
+      {
+       "en": "She stayed humble after her success.",
+       "tr": "Başarısından sonra da alçakgönüllü kaldı."
+      }
+     ]
+    },
+    {
+     "en": "Proud",
+     "oku": "praud",
+     "tur": "sıfat",
+     "tr": "Gururlu",
+     "s": [
+      {
+       "en": "I am proud of you.",
+       "tr": "Seninle gurur duyuyorum."
+      },
+      {
+       "en": "He was too proud to ask.",
+       "tr": "Soramayacak kadar gururluydu."
+      }
+     ]
+    },
+    {
+     "en": "Walk",
+     "oku": "vok",
+     "tur": "fiil / isim",
+     "tr": "Yürümek",
+     "s": [
+      {
+       "en": "We walk to school.",
+       "tr": "Okula yürürüz."
+      },
+      {
+       "en": "Let's go for a walk.",
+       "tr": "Yürüyüşe çıkalım."
+      }
+     ]
+    },
+    {
+     "en": "People",
+     "oku": "piipıl",
+     "tur": "isim",
+     "tr": "İnsanlar",
+     "s": [
+      {
+       "en": "Many people live here.",
+       "tr": "Burada çok insan yaşıyor."
+      },
+      {
+       "en": "People need each other.",
+       "tr": "İnsanların birbirine ihtiyacı var."
+      }
+     ]
+    },
+    {
+     "en": "Face",
+     "oku": "feys",
+     "tur": "isim",
+     "tr": "Yüz",
+     "s": [
+      {
+       "en": "Your face is familiar.",
+       "tr": "Yüzün tanıdık."
+      },
+      {
+       "en": "Wash your face.",
+       "tr": "Yüzünü yıka."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا ۖ إِنَّ اللَّهَ لَا يُحِبُّ كُلَّ مُخْتَالٍ فَخُورٍ",
+    "text": "Hem insanlara karşı avurdunu şişirme (kibirlenme) ve yeryüzünde çalımla yürüme. Çünkü Allah övünen ve kuruntu edenlerin hiçbirini sevmez.",
+    "ref": "Lokmân Suresi, 18. ayet",
+    "title": "Lokman'ın öğüdü",
+    "tefsir": [
+     "Bu ayet, Hz. Lokman'ın oğluna verdiği öğütler arasında yer alır.",
+     "Sa'dî ilk cümleyi, insanlardan büyüklenerek yüz çevirmemek ve onlara surat asmamak olarak açıklar.",
+     "Çalımla yürümeyi, nimetle övünüp onu vereni unutmak ve kendini beğenmek diye yorumlar."
+    ],
+    "dusun": "Bugün selam vermeden geçtiğin biri oldu mu?",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "وَمَا تَوَاضَعَ أَحَدٌ لِلَّهِ إِلاَّ رَفَعَهُ اللَّهُ",
+    "text": "Allah için alçakgönüllü olanı Allah yükseltir.",
+    "ref": "Müslim, Birr, 2588",
+    "yorum": [
+     "Hadisi Ebû Hureyre nakleder. Başında, sadakanın malı eksiltmediği ve affedenin değerinin arttığı söylenir.",
+     "Üçü de dışarıdan kayıp gibi görünür: vermek, affetmek ve alçakgönüllü olmak. Hadis bunların gerçekte kazanç olduğunu bildirir."
+    ],
+    "uygula": "Bugün bir konuda “Sen daha iyi biliyorsun, bana anlatır mısın?” de."
+   },
+   "soz": {
+    "text": "Gelin tanış olalım, işi kolay kılalım, sevelim sevilelim, dünya kimseye kalmaz.",
+    "ref": "Yunus Emre",
+    "anlam": "Yunus Emre insanları tanışmaya ve sevmeye çağırır. Dünyanın kimseye kalmayacağını hatırlatarak büyüklenmenin anlamsızlığını gösterir.",
+    "hayat": "Her gün gördüğün ama adını bilmediğin birine bugün adını sor."
+   },
+   "tavsiye": {
+    "title": "Birinden sana bir şey öğretmesini iste",
+    "text": "Bugün senden farklı bir işi olan birine, işinin bir inceliğini sor.",
+    "hazirlik": [
+     "Karşılaşacağın kişileri düşün: esnaf, komşu, iş arkadaşı.",
+     "Gerçekten merak ettiğin bir şey bul.",
+     "Yoğun olmadığı bir anı kolla."
+    ],
+    "adimlar": [
+     "Kısa ve nazik bir soruyla başla.",
+     "Anlatırken kendi bildiklerini araya sokma.",
+     "Bir soru daha sor.",
+     "Teşekkür et ve öğrendiğini söyle."
+    ],
+    "neden": "Herkes senin bilmediğin bir şeyi bilir. Sormak hem öğretir hem karşıdakine değer verdiğini gösterir.",
+    "ipucu": "Yaşça küçük birinden öğrenmek, bu alışkanlığın en iyi denemesidir."
+   }
+  },
+  {
+   "tema": "Namaz",
+   "words": [
+    {
+     "en": "Morning",
+     "oku": "morning",
+     "tur": "isim",
+     "tr": "Sabah",
+     "s": [
+      {
+       "en": "Good morning!",
+       "tr": "Günaydın!"
+      },
+      {
+       "en": "I run in the morning.",
+       "tr": "Sabahları koşarım."
+      }
+     ]
+    },
+    {
+     "en": "Five",
+     "oku": "fayv",
+     "tur": "sayı",
+     "tr": "Beş",
+     "s": [
+      {
+       "en": "I have five books.",
+       "tr": "Beş kitabım var."
+      },
+      {
+       "en": "The shop opens at five.",
+       "tr": "Dükkân beşte açılır."
+      }
+     ]
+    },
+    {
+     "en": "River",
+     "oku": "rivır",
+     "tur": "isim",
+     "tr": "Nehir",
+     "s": [
+      {
+       "en": "The river is deep.",
+       "tr": "Nehir derin."
+      },
+      {
+       "en": "We sat by the river.",
+       "tr": "Nehrin kıyısında oturduk."
+      }
+     ]
+    },
+    {
+     "en": "Door",
+     "oku": "dor",
+     "tur": "isim",
+     "tr": "Kapı",
+     "s": [
+      {
+       "en": "Open the door, please.",
+       "tr": "Kapıyı aç lütfen."
+      },
+      {
+       "en": "Someone is at the door.",
+       "tr": "Kapıda biri var."
+      }
+     ]
+    },
+    {
+     "en": "Stand",
+     "oku": "stend",
+     "tur": "fiil",
+     "tr": "Ayakta durmak",
+     "s": [
+      {
+       "en": "Please stand here.",
+       "tr": "Lütfen burada dur."
+      },
+      {
+       "en": "We stood in line.",
+       "tr": "Sırada bekledik."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "اتْلُ مَا أُوحِيَ إِلَيْكَ مِنَ الْكِتَابِ وَأَقِمِ الصَّلَاةَ ۖ إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنْكَرِ ۗ وَلَذِكْرُ اللَّهِ أَكْبَرُ ۗ وَاللَّهُ يَعْلَمُ مَا تَصْنَعُونَ",
+    "text": "Sana vahyedilen Kitabı oku ve namazı kıl. Muhakkak ki namaz hayasızlıktan ve kötülükten alıkoyar. Allah'ı anmak elbette en büyük ibadettir. Allah yaptıklarınızı bilir.",
+    "ref": "Ankebût Suresi, 45. ayet",
+    "title": "Namaz kötülükten alıkoyar",
+    "tefsir": [
+     "Sa'dî Kitab'ı okumayı yalnızca sözlerini seslendirmek değil, ona uymak, anlamı üzerinde düşünmek ve gösterdiği yoldan gitmek olarak açıklar.",
+     "“Hayasızlık” nefsin istediği ve herkesin çirkin bulduğu büyük günahlardır, “kötülük” ise aklın ve temiz yaratılışın kabul etmediği her günahtır.",
+     "Namazın kişiyi bunlardan alıkoyması, onun gereklerine uyularak ve içtenlikle kılınmasıyla ilgilidir."
+    ],
+    "dusun": "Namazın ya da duanın gününe bir etkisi oluyor mu? Bugün buna dikkat et.",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "أَرَأَيْتُمْ لَوْ أَنَّ نَهَرًا بِبَابِ أَحَدِكُمْ، يَغْتَسِلُ فِيهِ كُلَّ يَوْمٍ خَمْسًا، مَا تَقُولُ ذَلِكَ يُبْقِي مِنْ دَرَنِهِ . قَالُوا لاَ يُبْقِي مِنْ دَرَنِهِ شَيْئًا. قَالَ فَذَلِكَ مِثْلُ الصَّلَوَاتِ الْخَمْسِ، يَمْحُو اللَّهُ بِهَا الْخَطَايَا",
+    "text": "“Birinizin kapısının önünden bir nehir geçse ve her gün onda beş kez yıkansa, üzerinde kir kalır mı?” “Kalmaz” dediler. “İşte beş vakit namaz da böyledir, Allah onlarla hataları siler” buyurdu.",
+    "ref": "Buhârî, Mevâkît, 528",
+    "yorum": [
+     "Hadisi Ebû Hureyre nakleder. Peygamber Efendimiz (s.a.v.) önce soru sorar, cevabı dinleyenlere söyletir, sonra benzetmeyi açıklar.",
+     "Nehir kapının önündedir, yani yakın ve ulaşılırdır. Temizlenmek için günde beş ayrı fırsat vardır."
+    ],
+    "uygula": "Bugün bir vakti acele etmeden, sözlerinin anlamını düşünerek kıl."
+   },
+   "soz": {
+    "text": "Bir kez gönül yıktın ise, bu kıldığın namaz değil.",
+    "ref": "Yunus Emre",
+    "anlam": "Yunus Emre ibadetin insanın davranışına yansıması gerektiğini anlatır. Gönül kıran kişinin, kıldığı namazın özünü kaçırdığını söyler.",
+    "hayat": "Bugün kırdığın biri olduysa günü bitirmeden gönlünü al."
+   },
+   "tavsiye": {
+    "title": "Beş küçük mola ver",
+    "text": "Bugünü beşe böl ve her bölümün sonunda iki dakika dur.",
+    "hazirlik": [
+     "Namaz vakitlerini ya da sana uygun beş saati seç.",
+     "Bunları telefonuna sessiz hatırlatma olarak ekle.",
+     "Molada telefona bakmamayı kararlaştır."
+    ],
+    "adimlar": [
+     "Hatırlatma gelince elindeki işi bırak.",
+     "Ayağa kalk ve birkaç adım yürü.",
+     "Şimdiye kadar ne yaptığını düşün.",
+     "Sıradaki bölüm için tek bir iş seç."
+    ],
+    "neden": "Düzenli aralar, günün fark etmeden geçip gitmesini önler.",
+    "ipucu": "Molayı atlarsan sonrakini bekle, üst üste eklemeye çalışma."
+   }
+  },
+  {
+   "tema": "Değişim",
+   "words": [
+    {
+     "en": "Change",
+     "oku": "çeync",
+     "tur": "fiil / isim",
+     "tr": "Değişmek, değişiklik",
+     "s": [
+      {
+       "en": "People can change.",
+       "tr": "İnsanlar değişebilir."
+      },
+      {
+       "en": "I need a change.",
+       "tr": "Bir değişikliğe ihtiyacım var."
+      }
+     ]
+    },
+    {
+     "en": "Start",
+     "oku": "start",
+     "tur": "fiil / isim",
+     "tr": "Başlangıç, başlatmak",
+     "s": [
+      {
+       "en": "Start with yourself.",
+       "tr": "Kendinden başla."
+      },
+      {
+       "en": "It was a good start.",
+       "tr": "İyi bir başlangıçtı."
+      }
+     ]
+    },
+    {
+     "en": "Action",
+     "oku": "ekşın",
+     "tur": "isim",
+     "tr": "Eylem, davranış",
+     "s": [
+      {
+       "en": "Actions speak louder than words.",
+       "tr": "Davranışlar sözlerden daha çok şey anlatır."
+      },
+      {
+       "en": "We need action now.",
+       "tr": "Şimdi harekete geçmemiz gerek."
+      }
+     ]
+    },
+    {
+     "en": "Inside",
+     "oku": "insayd",
+     "tur": "zarf / edat",
+     "tr": "İçeride, içinde",
+     "s": [
+      {
+       "en": "It is warm inside.",
+       "tr": "İçerisi sıcak."
+      },
+      {
+       "en": "What is inside the box?",
+       "tr": "Kutunun içinde ne var?"
+      }
+     ]
+    },
+    {
+     "en": "Better",
+     "oku": "bedır",
+     "tur": "sıfat / zarf",
+     "tr": "Daha iyi",
+     "s": [
+      {
+       "en": "I feel better today.",
+       "tr": "Bugün daha iyi hissediyorum."
+      },
+      {
+       "en": "Tomorrow will be better.",
+       "tr": "Yarın daha iyi olacak."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "لَهُ مُعَقِّبَاتٌ مِنْ بَيْنِ يَدَيْهِ وَمِنْ خَلْفِهِ يَحْفَظُونَهُ مِنْ أَمْرِ اللَّهِ ۗ إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنْفُسِهِمْ ۗ وَإِذَا أَرَادَ اللَّهُ بِقَوْمٍ سُوءًا فَلَا مَرَدَّ لَهُ ۚ وَمَا لَهُمْ مِنْ دُونِهِ مِنْ وَالٍ",
+    "text": "Her insan için önünden ve arkasından takip edenler vardır. Allah'ın emrinden dolayı onu gözetirler. Allah bir kavme verdiğini, o kavim kendisini bozup değiştirmedikçe değiştirmez. Allah bir kavme de kötülük murad etti mi, artık onun geri çevrilmesine de imkan yoktur. Onlar için Allah'dan başka bir veli de bulunmaz.",
+    "ref": "Ra'd Suresi, 11. ayet",
+    "title": "Değişim insandan başlar",
+    "tefsir": [
+     "Sa'dî ayetin başındaki “takip edenler”i, gece gündüz nöbetleşe insanı koruyan ve yaptıklarını kaydeden melekler olarak açıklar.",
+     "Bir topluluğun kendini değiştirmesini iki yönlü anlatır: Şükürden nankörlüğe, itaatten günaha geçerlerse ellerindeki nimet alınır.",
+     "Günahtan itaate döndüklerinde ise Allah onların kötü durumunu iyiye çevirir."
+    ],
+    "dusun": "Çevrende değişmesini istediğin bir şey için kendinde neyi değiştirebilirsin?",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "إِنَّ اللَّهَ لاَ يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ",
+    "text": "Allah sizin dış görünüşünüze ve mallarınıza bakmaz, kalplerinize ve amellerinize bakar.",
+    "ref": "Müslim, Birr, 2564",
+    "yorum": [
+     "Hadisi Ebû Hureyre nakleder. İnsanların birbirini değerlendirirken kullandığı iki ölçüyü, görünüşü ve malı bir kenara bırakır.",
+     "Yerine iki şey koyar: niyetin bulunduğu kalp ve onun dışa yansıması olan davranış. İkisi birlikte anılır."
+    ],
+    "uygula": "Bugün birini görünüşüne göre değil, davranışına göre değerlendir."
+   },
+   "soz": {
+    "text": "Âyinesi iştir kişinin, lâfa bakılmaz.",
+    "ref": "Ziya Paşa, Terkîb-i Bend",
+    "anlam": "“Âyine” ayna demektir. İnsanı gösteren ayna yaptığı iştir, söylediği söz değildir. Beytin devamında aklın derecesinin eserinde göründüğü söylenir.",
+    "hayat": "Bugün anlatmak yerine yaparak göstereceğin bir şey seç."
+   },
+   "tavsiye": {
+    "title": "Yeni alışkanlığı eskisine bağla",
+    "text": "Kazanmak istediğin küçük bir alışkanlığı, her gün zaten yaptığın bir işin arkasına ekle.",
+    "hazirlik": [
+     "Her gün hiç atlamadığın bir iş bul: çay demlemek, diş fırçalamak.",
+     "Kazanmak istediğin alışkanlığı iki dakikaya indir.",
+     "İkisini tek cümlede yaz."
+    ],
+    "adimlar": [
+     "“… yaptıktan sonra … yapacağım” cümlesini tamamla.",
+     "Gereken eşyayı oraya koy.",
+     "Bugün ilk kez dene.",
+     "Takvimde yaptığın günü işaretle."
+    ],
+    "neden": "Eski alışkanlık hatırlatıcı görevi görür, yenisini ayrıca aklında tutman gerekmez.",
+    "ipucu": "Alışkanlık oturana kadar süreyi uzatma, her gün yapmak daha önemlidir."
+   }
+  },
+  {
+   "tema": "İlimde artmak",
+   "words": [
+    {
+     "en": "Study",
+     "oku": "stadi",
+     "tur": "fiil / isim",
+     "tr": "Ders çalışmak",
+     "s": [
+      {
+       "en": "I study at the library.",
+       "tr": "Kütüphanede ders çalışırım."
+      },
+      {
+       "en": "She is studying law.",
+       "tr": "Hukuk okuyor."
+      }
+     ]
+    },
+    {
+     "en": "Book",
+     "oku": "buk",
+     "tur": "isim",
+     "tr": "Kitap",
+     "s": [
+      {
+       "en": "This book is about space.",
+       "tr": "Bu kitap uzay hakkında."
+      },
+      {
+       "en": "I forgot my book.",
+       "tr": "Kitabımı unuttum."
+      }
+     ]
+    },
+    {
+     "en": "Science",
+     "oku": "sayıns",
+     "tur": "isim",
+     "tr": "Bilim",
+     "s": [
+      {
+       "en": "Science answers many questions.",
+       "tr": "Bilim birçok soruya cevap verir."
+      },
+      {
+       "en": "He loves science.",
+       "tr": "Bilimi çok sever."
+      }
+     ]
+    },
+    {
+     "en": "Increase",
+     "oku": "inkriis",
+     "tur": "fiil",
+     "tr": "Artmak, artırmak",
+     "s": [
+      {
+       "en": "Prices increased this year.",
+       "tr": "Fiyatlar bu yıl arttı."
+      },
+      {
+       "en": "Reading increases your vocabulary.",
+       "tr": "Okumak kelime bilgini artırır."
+      }
+     ]
+    },
+    {
+     "en": "Guide",
+     "oku": "gayd",
+     "tur": "isim / fiil",
+     "tr": "Rehber, yol göstermek",
+     "s": [
+      {
+       "en": "Our guide was very kind.",
+       "tr": "Rehberimiz çok nazikti."
+      },
+      {
+       "en": "A good book can guide you.",
+       "tr": "İyi bir kitap sana yol gösterebilir."
+      }
+     ]
+    }
+   ],
+   "ayet": {
+    "arabic": "فَتَعَالَى اللَّهُ الْمَلِكُ الْحَقُّ ۗ وَلَا تَعْجَلْ بِالْقُرْآنِ مِنْ قَبْلِ أَنْ يُقْضَىٰ إِلَيْكَ وَحْيُهُ ۖ وَقُلْ رَبِّ زِدْنِي عِلْمًا",
+    "text": "Hükmü her yerde geçerli gerçek hükümdar olan Allah yücedir. (Ey Muhammed!) Kur'ân sana vahyedilirken, vahiy bitmeden önce (unutma korkusu ile) Kur'ân'ı okumada acele etme; \"Rabbim! benim ilmimi artır\" de.",
+    "ref": "Tâhâ Suresi, 114. ayet",
+    "title": "Rabbim, ilmimi artır",
+    "tefsir": [
+     "Sa'dî ayetteki uyarıyı şöyle açıklar: Cebrail Kur'an'ı okurken onu almak için acele etme, okuması bitene kadar sabret.",
+     "Ayet, Allah'ın gerçek hükümdar olduğunu hatırlatarak başlar. İnsanların sahip olduğu her hükümranlık geçicidir.",
+     "Ayetin sonunda Peygamber Efendimize (s.a.v.) ilminin artması için dua etmesi öğretilir. Dinlemek, acele etmemek ve daha fazlasını istemek bir arada anılır."
+    ],
+    "dusun": "Bugün “Rabbim, ilmimi artır” derken aklından hangi konu geçiyor?",
+    "source": "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)\nÖzetlenen kaynak: Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
+   },
+   "hadis": {
+    "arabic": "مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ",
+    "text": "Allah kimin için hayır dilerse, ona dinde derin bir anlayış verir.",
+    "ref": "Buhârî, İlim, 71",
+    "yorum": [
+     "Hadisi Muâviye bir hutbesinde nakletmiştir. Buhârî onu ilimle ilgili bölümde aktarır.",
+     "“Derin anlayış” yalnızca bilgi toplamak değildir. Bilinenin anlamını ve amacını kavramaktır."
+    ],
+    "uygula": "Bugün bildiğin bir duanın ya da surenin anlamını öğren."
+   },
+   "soz": {
+    "text": "Hayatta en hakiki mürşit ilimdir.",
+    "ref": "Mustafa Kemal Atatürk",
+    "anlam": "“Mürşit” yol gösteren demektir. Atatürk'ün 22 Eylül 1924'te Samsun'da öğretmenlere yaptığı konuşmadaki sözlerinin yaygın kısa biçimidir.",
+    "hayat": "Bugün bir kararını tahminle değil, bilgi toplayarak ver."
+   },
+   "tavsiye": {
+    "title": "Öğrendiklerini tek sayfada topla",
+    "text": "Son bir ayda öğrendiğin en değerli şeyleri bugün bir sayfaya yaz.",
+    "hazirlik": [
+     "Bir kâğıt ve kalem al.",
+     "Notlarına ve okuduklarına kısaca göz at.",
+     "Üç başlık belirle: kelimeler, bilgiler, alışkanlıklar."
+    ],
+    "adimlar": [
+     "Önce hiçbir yere bakmadan aklında kalanları yaz.",
+     "Sonra eksikleri notlarından tamamla.",
+     "En çok işine yarayan üçünü işaretle.",
+     "Gelecek ay öğrenmek istediğin tek bir şeyi en alta ekle."
+    ],
+    "neden": "Bakmadan hatırlamaya çalışmak bilgiyi pekiştirir ve neyi unuttuğunu gösterir.",
+    "ipucu": "Sayfayı görebileceğin bir yere as."
+   }
   }
  ]
 }

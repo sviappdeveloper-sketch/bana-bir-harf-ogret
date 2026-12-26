@@ -1,26 +1,26 @@
 #!/usr/bin/env python3
 """Icerigi kaynak veri dosyalarindan (Tanzil / hadith-api) alip content.json uretir.
 Arapca metinler ve mealler elle yazilmaz, kaynaktan okunur."""
-import json, re, sys
+import json, os, re, sys
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 load = lambda n: json.load(open(f"{SRC}/{n}.json", encoding="utf-8"))
 ar = {(q["chapter"], q["verse"]): q["text"] for q in load("ara-quransimple")["quran"]}
 tr = {(q["chapter"], q["verse"]): q["text"] for q in load("tur-elmalilihamdiya")["quran"]}
-hd = {c: {h["hadithnumber"]: h["text"] for h in load(f"h-ara-{c}")["hadiths"]} for c in ("bukhari", "muslim")}
+hd = {c: {h["hadithnumber"]: h["text"] for h in load(f"h-ara-{c}")["hadiths"]} for c in ("bukhari", "muslim", "tirmidhi")}
 MEAL = "Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş, tanzil.net)"
 TEFSIR = "Özetlenen kaynaklar: İbn Kesîr, Tefsîru'l-Kur'âni'l-Azîm; Sa'dî, Teysîru'l-Kerîmi'r-Rahmân"
 
 
-def ayet(sure, ad, vs, baslik, tefsir, dusun):
+def ayet(sure, ad, vs, baslik, tefsir, dusun, kaynak=TEFSIR):
     a = [ar[(sure, v)] for v in vs]
     if vs[0] == 1:  # veri kaynagi besmeleyi ilk ayete ekliyor; ilk dort kelimeyi ayir
         bare = re.sub("[\u064b-\u0652\u0670]", "", a[0])
         assert bare.startswith("بسم الله الرحمن الرحيم ")
         a[0] = " ".join(a[0].split(" ")[4:])
     ref = f"{ad} Suresi, {vs[0]}" + (f"-{vs[-1]}" if len(vs) > 1 else "") + ". ayet"
-    return dict(arabic=" ۝ ".join(a), text=". ".join(tr[(sure, v)].rstrip(".") for v in vs) + ("?" if tr[(sure, vs[-1])].endswith("midir") else "."),
-                ref=ref, title=baslik, tefsir=tefsir, dusun=dusun, source=MEAL + "\n" + TEFSIR)
+    return dict(arabic=" ۝ ".join(a), text=". ".join(tr[(sure, v)].rstrip(".") for v in vs) + ("?" if re.search(r"m[iıuü](dir)?$", tr[(sure, vs[-1])]) else "." + ('"' if sum(tr[(sure, v)].count('"') for v in vs) % 2 else "")),
+                ref=ref, title=baslik, tefsir=tefsir, dusun=dusun, source=MEAL + "\n" + kaynak)
 
 
 def hadis(c, no, start, end, text, ref, yorum, uygula):
@@ -232,9 +232,15 @@ days = [
    "Ailece yapmak daha kolaydır: bütün telefonları aynı kutuya koyun.")),
 ]
 
-assert len(days) == 7 and all(len(d["words"]) == 5 for d in days)
-allw = [x["en"] for d in days for x in d["words"]]
-assert len(set(allw)) == 35
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "days_08_30.py"), encoding="utf-8").read())
+days += more
+assert len(days) == 30 and all(len(d["words"]) == 5 for d in days)
+allw = [x["en"].lower() for d in days for x in d["words"]]
+assert len(set(allw)) == 150, [x for x in set(allw) if allw.count(x) > 1]
+for key in ("ayet", "hadis"):
+    refs = [d[key]["ref"] for d in days]
+    assert len(set(refs)) == 30, refs
+assert len({d["soz"]["text"] for d in days}) == len({d["tavsiye"]["title"] for d in days}) == 30
 json.dump(dict(days=days), open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 for d in days:
     print(d["tema"], "|", d["ayet"]["ref"], "|", d["ayet"]["text"][-70:], "|", d["hadis"]["arabic"])
