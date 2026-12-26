@@ -17,7 +17,7 @@ import org.json.JSONObject;
 /** Ekrani kaplayan bilgi. Dokununca siradaki kelimeye gecer, sonuncuda kapanir. */
 public class ReminderActivity extends Activity {
     private static final long OPEN_GUARD = 1000, TAP_GUARD = 250;
-    private int type, word, top, bottom;
+    private int slot, type, word, top, bottom;
     private long readyAt;
     private FrameLayout root;
 
@@ -29,7 +29,8 @@ public class ReminderActivity extends Activity {
         root.setOnClickListener(v -> tap());
         setContentView(root);
         if (b != null) word = b.getInt("word");
-        type = getIntent().getIntExtra("slot", 0) / 2;
+        slot = getIntent().getIntExtra("slot", 0);
+        type = Slots.type(slot);
         render();
         Look.edgeToEdge(this, root, false, (t, bo) -> { if (t != top || bo != bottom) { top = t; bottom = bo; render(); } });
     }
@@ -37,13 +38,24 @@ public class ReminderActivity extends Activity {
     @Override protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
         setIntent(i);
-        int t = i.getIntExtra("slot", 0) / 2;
-        if (t != type) { type = t; word = 0; readyAt = SystemClock.elapsedRealtime() + OPEN_GUARD; render(); }
+        show(i.getIntExtra("slot", 0));
+    }
+
+    private void show(int next) {
+        slot = next;
+        if (Slots.type(next) == type && type != Slots.ASK) return;
+        type = Slots.type(next);
+        word = 0;
+        readyAt = SystemClock.elapsedRealtime() + OPEN_GUARD;
+        render();
     }
 
     /** Ekran acildi: ustunu orten bildirim seridini sessiz bildirime cevir. */
     @Override protected void onResume() {
         super.onResume();
+        int u = Slots.unread(this);
+        if (u < 0) { finishAndRemoveTask(); return; } // uygulama icinden okunmus
+        if (Slots.type(u) != type || type == Slots.ASK) show(u);
         readyAt = SystemClock.elapsedRealtime() + OPEN_GUARD;
         root.postDelayed(() -> { if (Slots.unread(this) >= 0) Notifier.post(this, Slots.unread(this), true); }, 300);
     }
@@ -59,14 +71,54 @@ public class ReminderActivity extends Activity {
         long now = SystemClock.elapsedRealtime();
         if (now < readyAt) return; // ekran yeni acildi, yanlislikla dokunmus olabilir
         readyAt = now + TAP_GUARD;
+        if (type == Slots.ASK) return; // soruda yalnizca cevaplar calisir
         if (type == Slots.WORDS && word < 4) { word++; render(); return; }
-        Slots.markRead(this);
-        finishAndRemoveTask();
+        Tracker.markRead(this, type);
+        close();
+    }
+
+    private void answer(int asked, boolean read) {
+        if (SystemClock.elapsedRealtime() < readyAt) return;
+        if (read) Tracker.markRead(this, asked);
+        close();
+    }
+
+    /** Bekleyen baska bir ekran varsa ona gecer, yoksa kapanir. */
+    private void close() {
+        Slots.clear(this, slot);
+        int next = Slots.unread(this);
+        if (next >= 0) { show(next); Notifier.post(this, next, true); } else finishAndRemoveTask();
+    }
+
+    private View askView() {
+        int asked = Math.max(0, Tracker.toAsk(this));
+        int bg = asked == Slots.QURAN ? Look.BG[Slots.AYET] : Look.BG[asked], fg = asked == Slots.QURAN ? Look.FG[Slots.AYET] : Look.FG[asked];
+        int fill = LayoutParams.MATCH_PARENT;
+        root.setBackgroundColor(bg);
+        LinearLayout col = Look.column(this);
+        TextView q = half(Notifier.question(asked), bg, fg);
+        q.setMaxLines(4);
+        Look.autoSize(q, 20, 52, getResources().getDisplayMetrics().widthPixels - Look.dp(this, 48));
+        q.setPadding(q.getPaddingLeft(), top, q.getPaddingRight(), 0);
+        TextView yes = half("Okudum", fg, bg);
+        TextView no = half("Henüz değil", bg, fg);
+        no.setMaxLines(1);
+        no.setPadding(no.getPaddingLeft(), 0, no.getPaddingRight(), bottom);
+        for (TextView t : new TextView[]{yes, no}) {
+            Look.autoSize(t, 20, 40, getResources().getDisplayMetrics().widthPixels - Look.dp(this, 48));
+            t.setFocusable(true);
+        }
+        yes.setOnClickListener(v -> answer(asked, true));
+        no.setOnClickListener(v -> answer(asked, false));
+        col.addView(q, Look.lp(fill, 0, 2));
+        col.addView(yes, Look.lp(fill, 0, 1));
+        col.addView(no, Look.lp(fill, 0, 1));
+        return col;
     }
 
     private void render() {
         root.removeAllViews();
-        root.addView(type == Slots.WORDS ? wordView() : textView());
+        root.addView(type == Slots.ASK ? askView() : type == Slots.WORDS ? wordView() : textView());
     }
 
     private View wordView() {

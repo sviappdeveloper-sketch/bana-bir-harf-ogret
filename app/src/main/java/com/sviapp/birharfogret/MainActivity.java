@@ -25,8 +25,9 @@ import org.json.JSONObject;
 
 /** Bugunun bes bilgisi, detaylari ve ayarlar. Gecmis ve gelecek gun yoktur. */
 public class MainActivity extends Activity {
-    private static final int HOME = -1, SETUP = -2;
+    private static final int HOME = -1, SETUP = -2, TRACK = -3;
     private static final int NAVY = 0xFF16245C, INK = 0xFF1B1B24, SOFT = 0xFF5C5C68, LINE = 0xFFE3E4EA, PAPER = 0xFFFFFFFF;
+    private static final String[] SHORT = {"Ayet", "Kelimeler", "Hadis", "Söz", "Tavsiye", "Kur'an"};
     private int page = HOME, top, bottom;
     private long shownDay;
 
@@ -48,11 +49,14 @@ public class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         if (shownDay != LocalDate.now().toEpochDay()) { page = HOME; render(); }
-        else if (page == HOME || page == SETUP) render();
+        else if (page < 0) render();
+        App.reading = true;
         int u = Slots.unread(this);
-        if (u >= 0 && !getIntent().hasExtra("detail")) startActivity(Notifier.screen(this, u));
+        if (u >= 0 && u < Slots.FIRST_ASK && !getIntent().hasExtra("detail")) startActivity(Notifier.screen(this, u));
         getIntent().removeExtra("detail");
     }
+
+    @Override protected void onPause() { super.onPause(); App.reading = false; }
 
     @Override public void onRequestPermissionsResult(int r, String[] p, int[] g) {
         if (g.length > 0 && g[0] != 0 && !shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS))
@@ -64,13 +68,17 @@ public class MainActivity extends Activity {
         if (page == HOME) super.onBackPressed(); else open(HOME);
     }
 
-    private void open(int p) { page = p; render(); }
+    private void open(int p) {
+        page = p;
+        render();
+    }
 
     private int dp(float v) { return Look.dp(this, v); }
 
     private void render() {
         shownDay = LocalDate.now().toEpochDay();
-        View v = underBar(page == HOME ? home() : page == SETUP ? setup() : detail(page));
+        if (page >= 0 && page < Slots.QURAN && !Tracker.isRead(this, page)) Tracker.markRead(this, page); // detayi acan okumustur
+        View v = underBar(page == HOME ? home() : page == SETUP ? setup() : page == TRACK ? track() : page == Slots.QURAN ? quran() : detail(page));
         setContentView(v);
         Look.edgeToEdge(this, v, true, (t, b) -> { if (t != top || b != bottom) { top = t; bottom = b; v.post(this::render); } });
     }
@@ -118,10 +126,10 @@ public class MainActivity extends Activity {
 
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout names = Look.column(this);
-        names.addView(Look.text(this, "Bana Bir Harf Öğret", 20, NAVY, true));
-        names.addView(Look.text(this, LocalDate.now().format(DateTimeFormatter.ofPattern("d MMMM EEEE", new Locale("tr"))), 15, SOFT, false));
-        head.addView(names, Look.lp(0, w, 1));
+        LinearLayout titles = Look.column(this);
+        titles.addView(Look.text(this, "Bana Bir Harf Öğret", 20, NAVY, true));
+        titles.addView(Look.text(this, LocalDate.now().format(DateTimeFormatter.ofPattern("d MMMM EEEE", new Locale("tr"))), 15, SOFT, false));
+        head.addView(titles, Look.lp(0, w, 1));
         android.widget.ImageView gear = new android.widget.ImageView(this);
         gear.setImageResource(R.drawable.ic_gear);
         gear.setScaleType(android.widget.ImageView.ScaleType.CENTER);
@@ -140,19 +148,129 @@ public class MainActivity extends Activity {
             col.addView(t, Look.wide(this, 12));
         }
 
-        String[] names5 = {"Ayet", "Kelimeler", "Hadis", "Söz", "Tavsiye"};
-        for (int t = 0; t < 5; t++) {
+        for (int t = 0; t < 6; t++) {
             final int type = t;
             if (t == 0) { View gap = new View(this); col.addView(gap, Look.lp(1, dp(16), 0)); } else line(col, 0);
             LinearLayout row = Look.column(this);
             row.setPadding(0, dp(18), 0, dp(18));
-            row.addView(Look.text(this, names5[t], 18, NAVY, true));
+            LinearLayout name = new LinearLayout(this);
+            name.addView(Look.text(this, SHORT[t], 18, NAVY, true), Look.lp(0, w, 1));
+            if (Tracker.isRead(this, t)) {
+                TextView tick = Look.text(this, "✓", 18, NAVY, true);
+                tick.setContentDescription("okundu");
+                name.addView(tick);
+            }
+            row.addView(name);
             TextView s = Look.text(this, Notifier.summary(this, t), 16, SOFT, false);
             s.setSingleLine(true);
             s.setEllipsize(android.text.TextUtils.TruncateAt.END);
             row.addView(s, Look.wide(this, 4));
             pressable(row, v -> open(type));
             col.addView(row);
+        }
+        line(col, 0);
+        TextView track = Look.text(this, "Takip: bugün " + Tracker.countToday(this) + " / 6 okundu", 17, NAVY, true);
+        track.setGravity(Gravity.CENTER_VERTICAL);
+        track.setMinHeight(dp(64));
+        pressable(track, v -> open(TRACK));
+        col.addView(track, Look.wide(this, 0));
+        return sc;
+    }
+
+    // --- Takip: okudu / okumadi ---
+
+    private View track() {
+        ScrollView sc = new ScrollView(this);
+        LinearLayout col = page(sc);
+        col.addView(back());
+        col.addView(Look.text(this, "Takip", 26, NAVY, true), Look.wide(this, 8));
+        long today = LocalDate.now().toEpochDay(), first = Math.max(Tracker.firstDay(this), today - Tracker.HISTORY + 1);
+
+        int quranDays = 0;
+        for (long d = first; d <= today; d++) if (Tracker.isRead(this, d, Slots.QURAN)) quranDays++;
+        long total = Math.max(1, today - first + 1);
+        col.addView(Look.text(this, total == 1 ? "Takip bugün başladı." : "Son " + total + " günün " + quranDays + " gününde Kur'an okundu.", 16, SOFT, false), Look.wide(this, 4));
+
+        col.addView(Look.text(this, "Bugün", 18, NAVY, true), Look.wide(this, 24));
+        for (int t : Tracker.ORDER) {
+            boolean read = Tracker.isRead(this, t);
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setMinimumHeight(dp(44));
+            row.addView(Look.text(this, SHORT[t], 17, INK, false), Look.lp(0, LayoutParams.WRAP_CONTENT, 1));
+            row.addView(Look.text(this, read ? "✓ Okudu" : Tracker.due(this, t) ? "Okumadı" : "Vakti gelmedi", 17, read ? NAVY : SOFT, read));
+            col.addView(row);
+        }
+        for (long d = today - 1; d >= first; d--) {
+            line(col, 16);
+            col.addView(Look.text(this, LocalDate.ofEpochDay(d).format(DateTimeFormatter.ofPattern("d MMMM EEEE", new Locale("tr"))), 18, NAVY, true), Look.wide(this, 16));
+            StringBuilder yes = new StringBuilder(), no = new StringBuilder();
+            for (int t : Tracker.ORDER) {
+                StringBuilder to = Tracker.isRead(this, d, t) ? yes : no;
+                to.append(to.length() == 0 ? "" : ", ").append(SHORT[t]);
+            }
+            if (yes.length() > 0) col.addView(Look.text(this, "✓ Okudu: " + yes, 16, INK, false), Look.wide(this, 6));
+            if (no.length() > 0) col.addView(Look.text(this, "Okumadı: " + no, 16, SOFT, false), Look.wide(this, 4));
+        }
+        col.addView(Look.text(this, "Cevaplanmayanlar okumadı sayılır.", 15, SOFT, false), Look.wide(this, 28));
+        return sc;
+    }
+
+    // --- Kur'an: bugunun sayfasi ---
+
+    private View quran() {
+        int no = Tracker.page(this);
+        ScrollView sc = new ScrollView(this);
+        LinearLayout col = page(sc);
+        col.addView(back());
+        col.addView(Look.text(this, "Kur'an", 26, NAVY, true), Look.wide(this, 8));
+        col.addView(Look.text(this, Quran.label(this, no), 16, SOFT, false), Look.wide(this, 4));
+        JSONArray parts = Quran.page(this, no);
+        for (int i = 0; i < parts.length(); i++) {
+            JSONObject p = parts.optJSONObject(i);
+            JSONArray vs = p.optJSONArray("v");
+            if (vs.optJSONArray(0).optInt(0) == 1 && (i > 0 || parts.length() > 1)) {
+                TextView h = Look.text(this, p.optString("ad") + " Suresi", 17, NAVY, true);
+                h.setGravity(Gravity.CENTER);
+                col.addView(h, Look.wide(this, 24));
+            }
+            if (p.has("b")) {
+                TextView b = Look.arabicText(this, p.optString("b"), 26, INK);
+                b.setGravity(Gravity.CENTER);
+                col.addView(b, Look.wide(this, 16));
+            }
+            StringBuilder ar = new StringBuilder();
+            for (int k = 0; k < vs.length(); k++)
+                ar.append(k == 0 ? "" : " ").append(vs.optJSONArray(k).optString(1)).append('\u00A0').append(Quran.end(vs.optJSONArray(k).optInt(0)));
+            TextView t = Look.arabicText(this, ar.toString(), 28, INK);
+            t.setLineSpacing(0, 1.2f);
+            col.addView(t, Look.wide(this, 12));
+        }
+        line(col, 28);
+        col.addView(Look.text(this, "Meal", 18, NAVY, true), Look.wide(this, 24));
+        for (int i = 0; i < parts.length(); i++) {
+            JSONObject p = parts.optJSONObject(i);
+            if (parts.length() > 1) col.addView(Look.text(this, p.optString("ad") + " Suresi", 16, SOFT, true), Look.wide(this, 16));
+            JSONArray vs = p.optJSONArray("v");
+            for (int k = 0; k < vs.length(); k++) {
+                TextView t = Look.text(this, vs.optJSONArray(k).optInt(0) + ". " + vs.optJSONArray(k).optString(2), 17, INK, false);
+                t.setLineSpacing(0, 1.3f);
+                col.addView(t, Look.wide(this, 8));
+            }
+        }
+        col.addView(Look.text(this, "Arapça metin: Tanzil. Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş).", 14, SOFT, false), Look.wide(this, 20));
+        if (Tracker.isRead(this, Slots.QURAN)) {
+            TextView done = Look.text(this, "✓ Bugün okudun. Sonraki sayfa yarın gelecek.", 17, NAVY, true);
+            col.addView(done, Look.wide(this, 24));
+        } else {
+            TextView ok = Look.button(this, "Okudum", NAVY, PAPER);
+            ok.setOnClickListener(v -> {
+                Tracker.markRead(this, Slots.QURAN);
+                int u = Slots.unread(this);
+                if (u < 0) { Slots.cancelRetry(this); Notifier.cancel(this); }
+                open(HOME);
+            });
+            col.addView(ok, Look.wide(this, 24));
         }
         return sc;
     }
@@ -285,15 +403,28 @@ public class MainActivity extends Activity {
             col.addView(row, Look.wide(this, 4));
         }
 
+        col.addView(Look.text(this, "“Okudun mu?” soruları", 17, INK, true), Look.wide(this, 20));
+        for (int i = Slots.FIRST_ASK; i < Slots.COUNT; i++) {
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.addView(Look.text(this, (i - Slots.FIRST_ASK + 1) + ". soru", 17, INK, false), Look.lp(0, LayoutParams.WRAP_CONTENT, 1));
+            row.addView(time(i, ink), Look.lp(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, 0));
+            col.addView(row, Look.wide(this, 4));
+        }
+
         col.addView(Look.text(this, "Şimdi dene", 20, ink, true), Look.wide(this, 36));
         col.addView(Look.text(this, "Seçtiğin bilgi 10 saniye sonra gelir. Bu sürede ekranı kilitleyebilir ya da başka bir uygulamaya geçebilirsin.", 16, SOFT, false), Look.wide(this, 4));
-        for (int t = 0; t < 5; t++) {
-            final int slot = t * 2;
+        for (int t = 0; t < 6; t++) {
+            final int slot = t * 2; // 5 * 2 = ilk soru
             if (t > 0) line(col, 0);
-            TextView b = Look.text(this, Slots.NAMES[t], 17, NAVY, true);
+            TextView b = Look.text(this, t == 5 ? "Okudun mu? sorusu" : Slots.NAMES[t], 17, NAVY, true);
             b.setGravity(Gravity.CENTER_VERTICAL);
             b.setMinHeight(dp(52));
             pressable(b, v -> {
+                if (slot >= Slots.FIRST_ASK && Tracker.toAsk(this) < 0) {
+                    android.widget.Toast.makeText(this, "Bugün hepsi okundu, sorulacak bir şey yok", android.widget.Toast.LENGTH_SHORT).show();
+                    return;
+                }
                 Slots.test(this, slot);
                 android.widget.Toast.makeText(this, "10 saniye sonra gelecek", android.widget.Toast.LENGTH_SHORT).show();
             });

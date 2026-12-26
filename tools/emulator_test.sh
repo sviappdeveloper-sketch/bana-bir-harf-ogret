@@ -52,6 +52,30 @@ adb shell uiautomator dump /sdcard/u.xml >/dev/null
 check "gun donunce yeni icerik" "$(adb shell cat /sdcard/u.xml)" "Easy, Difficult"
 adb shell date 123009002026.00; sleep 1; fire 2; shot 32_gun5_1; tap; tap; shot 33_gun5_3; tap; tap; shot 34_gun5_5
 adb shell am start -S -W -n $P/$N.MainActivity >/dev/null; adb shell date 122809002026.00; tap; fire 6; shot 35_gun3_soz
+# "Okudun mu?" ve takip
+gone() { case "$(topact)" in *ReminderActivity*) echo "HATA $1" >> $LOG; FAIL=1;; *) echo "OK   $1" >> $LOG;; esac; }
+ui() { adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb shell cat /sdcard/u.xml; }
+adb shell am force-stop $P; adb shell date 123112292026.00; sleep 1
+adb shell am start -W -n $P/$N.MainActivity >/dev/null; sleep 1; adb shell input keyevent HOME; sleep 1
+adb shell date 123112292026.52; sleep 25
+check "12.30 sorusu saatinde geliyor" "$(topact)" ReminderActivity; check "once Kur'an sorusu" "$(ui)" "Kur'an okudun mu"; shot 40_soru
+adb shell input keyevent BACK; adb shell input tap 540 600; sleep 1; check "cevapsiz kapanmiyor" "$(topact)" ReminderActivity
+adb shell input tap 540 2050; sleep 2; gone "Henuz degil kapatiyor"
+fire 11; check "Henuz degil sonrasi yine Kur'an soruyor" "$(ui)" "Kur'an okudun mu"
+adb shell input tap 540 1500; sleep 2; gone "Okudum kapatiyor"
+fire 12; check "sonra ayeti soruyor" "$(ui)" "ayetini okudun mu"; shot 41_soru_ayet
+fire 4; check "yeni bilgi sorunun onune geciyor" "$(ui)" "Buh\|Müslim"; adb shell input tap 540 1500; sleep 2
+check "bilgiden sonra soru geri geliyor" "$(ui)" "ayetini okudun mu"; sleep 1; adb shell input tap 540 2050; sleep 2; gone "soru kapandi"
+adb shell am start -W -n $P/$N.MainActivity >/dev/null; shot 42_ana_isaretli; check "ana ekranda 2 okundu" "$(ui)" "bugün 2 / 6"
+adb shell am start -S -W -n $P/$N.MainActivity --ei detail 5 >/dev/null; shot 43_kuran
+for i in 1 2 3; do adb shell input swipe 500 2000 500 500 200; done; shot 44_kuran_alt; check "bugun okundu yazisi" "$(ui)" "Sonraki sayfa"
+adb shell date 010209002027.00; sleep 1
+adb shell am start -S -W -n $P/$N.MainActivity --ei detail 5 >/dev/null; shot 45_kuran_s2; check "ertesi gun 2. sayfa" "$(ui)" "2. sayfa"
+for i in 1 2 3 4 5 6 7 8; do adb shell input swipe 500 2000 500 500 200; done; sleep 1; ui > shots/ui.xml
+B=$(grep -o 'text="Okudum"[^>]*bounds="[^"]*"' shots/ui.xml | grep -o '\[[0-9,]*\]\[[0-9,]*\]' | tr -c '0-9\n' ' '); set -- $B
+[ -n "$4" ] && adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); sleep 1; check "uygulamada Okudum sayiliyor" "$(ui)" "bugün 1 / 6"
+adb shell am start -S -W -n $P/$N.MainActivity --ei detail -3 >/dev/null; shot 46_takip; ui > shots/ui.xml
+check "takip bugun" "$(cat shots/ui.xml)" "✓ Okudu"; check "takip dun: cevapsiz okumadi" "$(cat shots/ui.xml)" "Okumadı: Kur"
 adb logcat -d -b crash > shots/crash.txt
 grep -q $N shots/crash.txt && { echo "HATA cokme var" >> $LOG; FAIL=1; } || echo "OK   cokme yok" >> $LOG
 cat $LOG; exit $FAIL

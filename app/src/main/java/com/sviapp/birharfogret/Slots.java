@@ -11,12 +11,14 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.ZoneId;
 
-/** Gunluk 10 gosterim: 5 tur x 2. Slot no = tur * 2 + (0 ilk, 1 tekrar). */
+/** Gunluk 10 bilgi (5 tur x 2, slot = tur * 2 + 0/1) ve 5 "Okudun mu?" sorusu (slot 10-14). */
 final class Slots {
-    static final int AYET = 0, WORDS = 1, HADIS = 2, SOZ = 3, TAVSIYE = 4;
-    static final int COUNT = 10, RETRY = 100;
-    static final String[] NAMES = {"Ayet", "5 İngilizce kelime", "Hadis", "Söz", "Tavsiye"};
-    private static final int[] DEFAULTS = {480, 1020, 600, 1110, 720, 1200, 810, 1260, 900, 1320};
+    static final int AYET = 0, WORDS = 1, HADIS = 2, SOZ = 3, TAVSIYE = 4, QURAN = 5, ASK = 6;
+    static final int COUNT = 15, FIRST_ASK = 10, RETRY = 100;
+    static final String[] NAMES = {"Ayet", "5 İngilizce kelime", "Hadis", "Söz", "Tavsiye", "Kur'an"};
+    private static final int[] DEFAULTS = {480, 1020, 600, 1110, 720, 1200, 810, 1260, 900, 1320, 540, 750, 960, 1140, 1290};
+
+    static int type(int slot) { return slot >= FIRST_ASK ? ASK : slot / 2; }
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("app", Context.MODE_PRIVATE); }
 
@@ -79,22 +81,28 @@ final class Slots {
             am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p);
     }
 
-    // --- Okunmayi bekleyen bildirim ---
+    // --- Okunmayi ya da cevabi bekleyen ekran ---
+
+    private static long today() { return LocalDate.now().toEpochDay(); }
 
     static void setUnread(Context c, int slot) {
-        prefs(c).edit().putInt("unread", slot).putLong("unreadDay", LocalDate.now().toEpochDay()).commit();
+        String k = slot >= FIRST_ASK ? "ask" : "unread";
+        prefs(c).edit().putInt(k, slot).putLong(k + "Day", today()).commit();
     }
 
-    /** Bugune ait okunmamis slot ya da -1. Dunden kalan bilgi gosterilmez. */
+    /** Bekleyen slot ya da -1. Once okunmamis bilgi, sonra soru. Dunden kalan gosterilmez. */
     static int unread(Context c) {
         SharedPreferences p = prefs(c);
-        return p.getLong("unreadDay", -1) == LocalDate.now().toEpochDay() ? p.getInt("unread", -1) : -1;
+        if (p.getLong("unreadDay", -1) == today() && p.contains("unread")) return p.getInt("unread", -1);
+        if (p.getLong("askDay", -1) == today() && p.contains("ask") && Tracker.toAsk(c) >= 0) return p.getInt("ask", -1);
+        return -1;
     }
 
-    static void markRead(Context c) {
-        prefs(c).edit().remove("unread").remove("unreadDay").commit();
-        cancelRetry(c);
-        Notifier.cancel(c);
+    /** Ekrandaki bekleyeni kapatir; baska bekleyen yoksa bildirimi de kaldirir. */
+    static void clear(Context c, int slot) {
+        String k = slot >= FIRST_ASK ? "ask" : "unread";
+        prefs(c).edit().remove(k).remove(k + "Day").commit();
+        if (unread(c) < 0) { cancelRetry(c); Notifier.cancel(c); }
     }
 
     private Slots() {}

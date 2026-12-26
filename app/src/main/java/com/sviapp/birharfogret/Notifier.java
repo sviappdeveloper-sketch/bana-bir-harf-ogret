@@ -31,6 +31,7 @@ final class Notifier {
     static void fire(Context c, int slot, boolean retry) {
         int mode = c.getSystemService(AudioManager.class).getMode();
         boolean call = mode == AudioManager.MODE_IN_CALL || mode == AudioManager.MODE_IN_COMMUNICATION || mode == AudioManager.MODE_RINGTONE;
+        if (slot >= Slots.FIRST_ASK && App.reading) call = true;
         if (retry && night()) { post(c, slot, true); return; } // gece israr etme, bildirim yerinde kalsin
         post(c, slot, call);
         Slots.retry(c, slot, 5);
@@ -49,13 +50,15 @@ final class Notifier {
         PendingIntent open = PendingIntent.getActivity(c, 1, screen(c, slot), f);
         PendingIntent gone = PendingIntent.getBroadcast(c, 200,
                 new Intent(c, AlarmReceiver.class).putExtra("reposted", true), f);
-        int type = slot / 2;
+        int type = Slots.type(slot);
+        boolean ask = type == Slots.ASK;
+        String text = ask ? "Cevaplamak için dokun." : summary(c, type);
         Notification.Builder b = new Notification.Builder(c, quiet ? CH_QUIET : CH)
                 .setSmallIcon(R.drawable.ic_b)
-                .setColor(Look.BG[type])
-                .setContentTitle(title(type))
-                .setContentText(summary(c, type))
-                .setStyle(new Notification.BigTextStyle().bigText(summary(c, type)))
+                .setColor(Look.BG[ask ? Slots.AYET : type])
+                .setContentTitle(ask ? question(Tracker.toAsk(c)) : title(type))
+                .setContentText(text)
+                .setStyle(new Notification.BigTextStyle().bigText(text))
                 .setCategory(Notification.CATEGORY_REMINDER)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setOngoing(true)
@@ -68,11 +71,23 @@ final class Notifier {
 
     static void cancel(Context c) { c.getSystemService(NotificationManager.class).cancel(ID); }
 
+    static String question(int type) {
+        switch (type) {
+            case Slots.QURAN: return "Bugün Kur'an okudun mu?";
+            case Slots.AYET: return "Bugünün ayetini okudun mu?";
+            case Slots.WORDS: return "Bugünün kelimelerini okudun mu?";
+            case Slots.HADIS: return "Bugünün hadisini okudun mu?";
+            case Slots.SOZ: return "Bugünün sözünü okudun mu?";
+            default: return "Bugünün tavsiyesini okudun mu?";
+        }
+    }
+
     static String title(int type) {
         return type == Slots.WORDS ? "Bugünün 5 kelimesi" : "Günün " + new String[]{"ayeti", "", "hadisi", "sözü", "tavsiyesi"}[type];
     }
 
     static String summary(Context c, int type) {
+        if (type == Slots.QURAN) return Quran.label(c, Tracker.page(c));
         JSONObject d = Content.today(c);
         switch (type) {
             case Slots.AYET: return d.optJSONObject("ayet").optString("text");
