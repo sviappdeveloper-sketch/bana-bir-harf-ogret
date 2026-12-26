@@ -38,7 +38,7 @@ def links(title, prefix=""):
     seen = []
     for a in root.select("a[title]"):
         t = a["title"]
-        if "redlink" in a.get("href", "") or "new" in a.get("class", []) or ":" in t.split(" ")[0]:
+        if a.get("href", "").find("title=") >= 0 or "redlink" in a.get("href", "") or "new" in a.get("class", []) or ":" in t:
             continue
         if t.startswith(prefix) and t not in seen:
             seen.append(t)
@@ -91,6 +91,34 @@ def text(title, verse):
     return out
 
 
+TAIL = re.compile(r"(Dış Bağlantılar|Kaynak(ça)?:|Public domain|Bu (eser|metin|çalışma|belge|sayfa)\b.*(kamu mal|telif|kaynak|Vikikaynak|lisans)|.*(kamu malıdır|koruma süresi|telif hak)|Vikikaynak)", re.I)
+
+
+def tidy(paras):
+    """Sayfa altindaki kaynak ve telif notlarini, susleri ve sablon kalintilarini atar."""
+    out = []
+    for i, p in enumerate(paras):
+        if TAIL.match(p) and (i > len(paras) * .5 or len(paras) < 6):
+            break
+        p = re.sub(r"\[düzenle\]|\{\{[^}]*\}?\}?|https?:\S+", "", p).strip()
+        if re.search(r"\w", p):
+            out.append(p)
+    return out
+
+
+def verses(paras):
+    """Meali ayet ayet ayirir: '1 ... 2 ... 3 ...'"""
+    t, out, n, at = " ".join(paras), [], 1, 0
+    while True:
+        m = re.compile(rf"(?<!\S){n + 1}(?=\s)").search(t, at + 1)
+        if not m:
+            break
+        out.append(t[at:m.start()].strip())
+        at, n = m.start(), n + 1
+    out.append(t[at:].strip())
+    return [re.sub(r"^(\d+) ", r"\1. ", x) for x in out]
+
+
 def split(title, paras):
     """Uzun bolumu paragraf sinirindan okunabilir parcalara ayirir."""
     total = sum(map(len, paras))
@@ -115,7 +143,11 @@ index = []
 def book(id, title, author, kind, about, pages, verse=False, note=""):
     ch = []
     for name, page in pages:
-        p = text(page, verse)
+        p = tidy(text(page, verse))
+        if id == "meal":
+            p = verses(p)
+        if id == "madonna":
+            p = p[next(i for i, x in enumerate(p) if "tesadüf ettiğim insanlardan" in x):]
         if p and p[0].strip().lower() == (name or "").lower():
             p = p[1:]
         if sum(map(len, p)) < 60:
@@ -143,6 +175,8 @@ for t in [x["title"] for x in r["query"]["allpages"]]:
         sure[int(m[1])] = t
     else:
         log.append(f"SIRA YOK {t}")
+for i, t in {4: "Nisâ", 5: "Mâide", 6: "En'âm", 61: "Saf", 62: "Cuma"}.items():
+    sure.setdefault(i, f"Kur'an/{t} Suresi")
 log.append(f"sure {len(sure)} eksik {[i for i in range(1, 115) if i not in sure]}")
 book("meal", "Kur'an-ı Kerim Meali", "Elmalılı Muhammed Hamdi Yazır", ISLAM, "Hak Dini Kur'an Dili tefsirindeki mealin özgün metni, sure sure.",
      [(sure[i][7:], sure[i]) for i in sorted(sure)])
