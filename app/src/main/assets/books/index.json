@@ -1,0 +1,123 @@
+[
+ {
+  "id": "meal",
+  "title": "Kur'an-ı Kerim Meali",
+  "author": "Elmalılı Muhammed Hamdi Yazır",
+  "kind": "İslami eserler",
+  "about": "Hak Dini Kur'an Dili tefsirindeki mealin özgün metni, sure sure.",
+  "note": "",
+  "chapters": 109,
+  "minutes": 758,
+  "verse": false
+ },
+ {
+  "id": "mevlid",
+  "title": "Mevlid-i Şerif",
+  "author": "Süleyman Çelebi",
+  "kind": "İslami eserler",
+  "about": "1409'da yazılan, asırlardır okunan mevlid.",
+  "note": "",
+  "chapters": 7,
+  "minutes": 12,
+  "verse": true
+ },
+ {
+  "id": "yunus",
+  "title": "Yunus Emre'den Şiirler",
+  "author": "Yunus Emre",
+  "kind": "İslami eserler",
+  "about": "İlahi ve şiirlerden bir derleme.",
+  "note": "",
+  "chapters": 100,
+  "minutes": 79,
+  "verse": true
+ },
+ {
+  "id": "mesnevi",
+  "title": "Mesnevî-i Şerîf, 1. Defter",
+  "author": "Mevlânâ, çeviren Ahmed Avni Konuk",
+  "kind": "İslami eserler",
+  "about": "Mesnevî'nin ilk defteri, beyit beyit çevirisi.",
+  "note": "",
+  "chapters": 80,
+  "minutes": 395,
+  "verse": false
+ },
+ {
+  "id": "vaazlar",
+  "title": "Balıkesir ve Kastamonu Vaazları",
+  "author": "Mehmet Âkif Ersoy",
+  "kind": "İslami eserler",
+  "about": "Millî Mücadele yıllarında verdiği iki vaaz.",
+  "note": "",
+  "chapters": 8,
+  "minutes": 83,
+  "verse": false
+ },
+ {
+  "id": "safahat",
+  "title": "Safahat'tan Seçmeler",
+  "author": "Mehmet Âkif Ersoy",
+  "kind": "Edebiyat ve tarih",
+  "about": "Küfe, Seyfi Baba, Bülbül ve başka şiirler.",
+  "note": "",
+  "chapters": 53,
+  "minutes": 113,
+  "verse": true
+ },
+ {
+  "id": "madonna",
+  "title": "Kürk Mantolu Madonna",
+  "author": "Sabahattin Ali",
+  "kind": "Edebiyat ve tarih",
+  "about": "1943 ilk baskısının metni, dönemin yazımıyla.",
+  "note": "",
+  "chapters": 33,
+  "minutes": 331,
+  "verse": false
+ },
+ {
+  "id": "seyfettin1",
+  "title": "Kahramanlık Hikâyeleri",
+  "author": "Ömer Seyfettin",
+  "kind": "Edebiyat ve tarih",
+  "about": "Forsa, Pembe İncili Kaftan, Diyet ve başka tarihî hikâyeler.",
+  "note": "",
+  "chapters": 23,
+  "minutes": 245,
+  "verse": false
+ },
+ {
+  "id": "seyfettin2",
+  "title": "Çocukluk ve Hayat Hikâyeleri",
+  "author": "Ömer Seyfettin",
+  "kind": "Edebiyat ve tarih",
+  "about": "Kaşağı, Falaka, Yüksek Ökçeler ve başka hikâyeler.",
+  "note": "",
+  "chapters": 26,
+  "minutes": 204,
+  "verse": false
+ },
+ {
+  "id": "nutuk",
+  "title": "Nutuk",
+  "author": "Mustafa Kemal Atatürk",
+  "kind": "Edebiyat ve tarih",
+  "about": "1927'de okunan metin, dönemin diliyle. Belgeler bölümü hariç.",
+  "note": "",
+  "chapters": 408,
+  "minutes": 1630,
+  "verse": false
+ },
+ {
+  "id": "hasim",
+  "title": "Şiirler ve Yazılar",
+  "author": "Ahmet Haşim",
+  "kind": "Edebiyat ve tarih",
+  "about": "Merdiven, O Belde ve Bize Göre'den yazılar.",
+  "note": "",
+  "chapters": 55,
+  "minutes": 69,
+  "verse": true
+ }
+]
