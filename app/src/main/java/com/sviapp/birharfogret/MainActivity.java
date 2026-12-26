@@ -242,7 +242,7 @@ public class MainActivity extends Activity {
         int screen = Math.max(getWindow().getDecorView().getHeight(), 0);
         if (screen == 0) screen = Build.VERSION.SDK_INT >= 30 ? getWindowManager().getCurrentWindowMetrics().getBounds().height() : dm.heightPixels;
         boolean warn = missing() > 0;
-        int n = Tracker.ORDER.length, fixed = top + bottom + dp(8 + 48 + 8) + dp(8 + 6 + TAB_HEIGHT) + (warn ? dp(56) : 0);
+        int n = Tracker.ORDER.length, fixed = top + bottom + dp(8 + 48 + 8) + dp(8 + 6 + TAB_HEIGHT + 2) + (warn ? dp(56) : 0);
         int row = Math.round(dp(60) * scale), least = Math.round(dp(50) * scale), hero = screen - fixed - n * row;
         if (hero < dp(170)) { row = Math.max(least, (screen - fixed - dp(170)) / n); hero = screen - fixed - n * row; }
         boolean slim = hero < dp(130); // kisa ekran: ad ile ozet yan yana
