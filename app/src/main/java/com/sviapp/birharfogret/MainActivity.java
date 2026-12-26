@@ -153,7 +153,9 @@ public class MainActivity extends Activity {
         LinearLayout t = Look.column(this);
         t.setPadding(dp(24), top + dp(8), dp(24), dp(28));
         t.addView(back());
-        t.addView(Look.text(this, title, 28, PAPER, true), Look.wide(this, 8));
+        LinearLayout.LayoutParams tl = Look.wide(this, 8);
+        if (harf != null) tl.rightMargin = dp(88); // baslik buyuk harfe degmesin
+        t.addView(Look.text(this, title, 28, PAPER, true), tl);
         if (sub != null) t.addView(Look.text(this, sub, 16, MIST, false), Look.wide(this, 4));
         head.addView(t);
         return sheet(sc, head);
@@ -392,6 +394,10 @@ public class MainActivity extends Activity {
             open(HABITS);
         });
         col.addView(save, Look.wide(this, 28));
+        if (old == null) {
+            name.requestFocus();
+            name.postDelayed(() -> getSystemService(android.view.inputmethod.InputMethodManager.class).showSoftInput(name, 0), 250);
+        }
         return sc;
     }
 

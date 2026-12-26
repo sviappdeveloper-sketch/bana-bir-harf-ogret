@@ -53,7 +53,7 @@ adb shell date 123009002026.00; sleep 1; fire 2; shot 32_gun5_1; tap; tap; shot 
 adb shell am start -S -W -n $P/$N.MainActivity >/dev/null; adb shell date 122809002026.00; tap; fire 6; shot 35_gun3_soz
 # "Okudun mu?" ve takip
 gone() { case "$(topact)" in *ReminderActivity*) echo "HATA $1" >> $LOG; FAIL=1;; *) echo "OK   $1" >> $LOG;; esac; }
-ui() { adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb shell cat /sdcard/u.xml; }
+ui() { adb shell rm -f /sdcard/u.xml; adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb shell cat /sdcard/u.xml; }
 adb shell am force-stop $P; adb shell date 123112292026.00; sleep 1
 adb shell am start -W -n $P/$N.MainActivity >/dev/null; sleep 1; adb shell input keyevent HOME; sleep 1
 adb shell date 123112292026.52; sleep 25
@@ -79,7 +79,7 @@ check "takip bugun" "$(cat shots/ui.xml)" "✓ Okudu"; check "takip dun: cevapsi
 tapon() { ui > shots/ui.xml; set -- $(grep -o "text=\"$1\"[^>]*bounds=\"[^\"]*\"" shots/ui.xml | head -1 | grep -o '\[[0-9,]*\]\[[0-9,]*\]' | tr -c '0-9\n' ' '); [ -n "$4" ] && adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); sleep 1; }
 adb shell am start -S -W -n $P/$N.MainActivity >/dev/null; sleep 2; ui > shots/ui.xml
 check "ana ekran kaymiyor" "$(grep -o 'class="android.widget.ScrollView"[^>]*scrollable="[a-z]*"' shots/ui.xml)" 'scrollable="false"'
-tapon "Alışkanlık ekle"; tapon "Alışkanlık ekle"; adb shell input tap 540 960; sleep 1; adb shell input text "Su%sic"; sleep 1; shot 80_form; tapon "Kaydet"
+tapon "Alışkanlık ekle"; tapon "Alışkanlık ekle"; sleep 1; adb shell input text "Su%sic"; sleep 1; shot 80_form; tapon "Kaydet"
 adb shell am start -S -W -n $P/$N.MainActivity --ei detail -7 >/dev/null; shot 81_aliskanlik; check "aliskanlik eklendi" "$(ui)" "Su ic"
 adb shell am force-stop $P; adb shell date 010217592027.20; sleep 1; adb shell am start -W -n $P/$N.MainActivity >/dev/null; sleep 2; adb shell input keyevent HOME; sleep 50; check "aliskanlik saatinde soruyor" "$(ui)" "Yapmadım"; shot 82_aliskanlik_soru
 adb shell input tap 540 1500; sleep 2; gone "Yaptim kapatiyor"
