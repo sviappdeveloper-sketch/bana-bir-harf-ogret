@@ -74,10 +74,23 @@ public class ReminderActivity extends Activity {
         int a = Look.PAIRS[word][0], b = Look.PAIRS[word][1];
         LinearLayout col = Look.column(this);
         root.setBackgroundColor(a);
-        TextView up = half(w.optString("en"), a, b), down = half(w.optString("tr"), b, a);
-        up.setPadding(up.getPaddingLeft(), top, up.getPaddingRight(), 0);
-        down.setPadding(down.getPaddingLeft(), 0, down.getPaddingRight(), bottom);
-        col.addView(up, Look.lp(LayoutParams.MATCH_PARENT, 0, 1));
+        int side = Look.dp(this, 24), wrap = LayoutParams.WRAP_CONTENT, fill = LayoutParams.MATCH_PARENT;
+        LinearLayout up = Look.column(this);
+        up.setBackgroundColor(a);
+        up.setGravity(Gravity.CENTER);
+        up.setPadding(side, top, side, 0);
+        TextView en = Look.text(this, w.optString("en"), 72, b, true);
+        en.setTextSize(Look.fit(en, 20, 96, getResources().getDisplayMetrics().widthPixels - 2 * side));
+        en.setGravity(Gravity.CENTER);
+        en.setMaxLines(1);
+        en.setLineSpacing(0, 1);
+        up.addView(en, Look.lp(fill, wrap, 0));
+        TextView oku = Look.text(this, w.optString("oku"), 28, b, false);
+        oku.setGravity(Gravity.CENTER);
+        up.addView(oku, Look.lp(fill, wrap, 0));
+        TextView down = half(w.optString("tr"), b, a);
+        down.setPadding(side, 0, side, bottom);
+        col.addView(up, Look.lp(fill, 0, 1));
         col.addView(down, Look.lp(LayoutParams.MATCH_PARENT, 0, 1));
         return col;
     }

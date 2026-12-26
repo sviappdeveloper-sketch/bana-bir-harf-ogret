@@ -32,7 +32,7 @@ check "cikinca bildirim duruyor" "$(adb shell dumpsys notification --noredact | 
 adb shell date 122616062026.10; adb shell am broadcast -a android.intent.action.TIME_SET -n $P/$N.BootReceiver >/dev/null; sleep 8
 check "okunmayan 5 dk sonra geri geliyor" "$(topact)" ReminderActivity
 # Kalan dokunuslar: 5. kelimeye kadar acik, sonra kapanir
-sleep 1; adb shell uiautomator dump /sdcard/u.xml >/dev/null; check "kaldigi kelimede" "$(adb shell cat /sdcard/u.xml)" 'text="Read"'
+sleep 1; adb shell uiautomator dump /sdcard/u.xml >/dev/null; check "kaldigi kelimede" "$(adb shell cat /sdcard/u.xml)" 'text="Read"'; check "okunus gorunuyor" "$(adb shell cat /sdcard/u.xml)" 'text="riid"'
 sleep 1; tap; tap; tap; shot 26_kelime5
 check "5. kelime ekranda" "$(topact)" ReminderActivity
 tap; sleep 1

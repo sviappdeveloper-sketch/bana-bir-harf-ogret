@@ -62,8 +62,8 @@ final class Look {
         return t;
     }
 
-    /** Kelimeler ortadan bolunmesin: ust sinir, en uzun kelimenin satira sigdigi boyuttur. */
-    static void autoSize(TextView t, int min, int max, int widthPx) {
+    /** En uzun kelimenin tek satira sigdigi en buyuk boyut (sp). */
+    static int fit(TextView t, int min, int max, int widthPx) {
         android.text.TextPaint p = new android.text.TextPaint(t.getPaint());
         for (; max > min + 1; max--) {
             p.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, max, t.getResources().getDisplayMetrics()));
@@ -71,6 +71,12 @@ final class Look {
             for (String word : t.getText().toString().split("\\s+")) w = Math.max(w, p.measureText(word));
             if (w <= widthPx * .98f) break;
         }
+        return max;
+    }
+
+    /** Kelimeler ortadan bolunmesin diye ust siniri fit() belirler. */
+    static void autoSize(TextView t, int min, int max, int widthPx) {
+        max = fit(t, min, max, widthPx);
         t.setAutoSizeTextTypeUniformWithConfiguration(min, max, 1, TypedValue.COMPLEX_UNIT_SP);
     }
 
