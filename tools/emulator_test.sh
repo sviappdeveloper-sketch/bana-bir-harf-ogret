@@ -29,7 +29,7 @@ tap() { adb shell input tap 540 1500; sleep 1; }
 tap; check "dokununca sonraki kelime, ekran acik" "$(topact)" ReminderActivity; shot 25_kelime2
 adb shell input keyevent HOME; sleep 2
 check "cikinca bildirim duruyor" "$(adb shell dumpsys notification --noredact | grep "pkg=$P" | head -1)" "$P"
-adb shell date 122616062026.10; adb shell am broadcast -a android.intent.action.TIME_SET -n $P/$N.BootReceiver >/dev/null; sleep 8
+adb shell date 122616082026.00; adb shell am broadcast -a android.intent.action.TIME_SET -n $P/$N.BootReceiver >/dev/null; sleep 8
 check "okunmayan 5 dk sonra geri geliyor" "$(topact)" ReminderActivity
 # Kalan dokunuslar: 5. kelimeye kadar acik, sonra kapanir
 sleep 1; adb shell uiautomator dump /sdcard/u.xml >/dev/null; check "kaldigi kelimede" "$(adb shell cat /sdcard/u.xml)" 'text="Read"'; check "okunus gorunuyor" "$(adb shell cat /sdcard/u.xml)" 'text="riid"'
