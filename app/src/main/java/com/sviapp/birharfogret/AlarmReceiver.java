@@ -1,0 +1,24 @@
+package com.sviapp.birharfogret;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+
+public class AlarmReceiver extends BroadcastReceiver {
+    @Override public void onReceive(Context c, Intent i) {
+        int slot = i.getIntExtra("slot", 0);
+        if (i.getBooleanExtra("reposted", false)) {
+            // Bildirim kaydirilip atildi: okunmadiysa geri koy.
+            if (Slots.unread(c) >= 0) Notifier.post(c, Slots.unread(c), true);
+            return;
+        }
+        if (i.getBooleanExtra("retry", false)) {
+            slot = Slots.unread(c);
+            if (slot < 0) { Notifier.cancel(c); return; }
+        } else {
+            Slots.setUnread(c, slot);
+            Slots.schedule(c, slot);
+        }
+        Notifier.fire(c, slot, i.getBooleanExtra("retry", false));
+    }
+}
