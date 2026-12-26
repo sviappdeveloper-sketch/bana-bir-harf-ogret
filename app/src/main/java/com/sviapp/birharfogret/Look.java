@@ -119,16 +119,16 @@ final class Look {
     interface Insets { void apply(int top, int bottom); }
 
     /** Icerik durum ve gezinme cubuklarinin altina tasar; ic boslugu cagiran verir. */
-    static void edgeToEdge(Activity a, View root, boolean lightBars, Insets cb) {
+    static void edgeToEdge(Activity a, View root, boolean lightNav, Insets cb) {
         if (Build.VERSION.SDK_INT >= 30) {
             a.getWindow().setDecorFitsSystemWindows(false);
             WindowInsetsController w = a.getWindow().getDecorView().getWindowInsetsController();
-            int m = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-            if (w != null) w.setSystemBarsAppearance(lightBars ? m : 0, m);
+            int m = WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+            if (w != null) w.setSystemBarsAppearance(lightNav ? m : 0, m);
         } else {
             a.getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                 | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                | (lightBars ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0));
+                | (lightNav ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0));
         }
         root.setOnApplyWindowInsetsListener((v, i) -> {
             if (Build.VERSION.SDK_INT >= 30) {

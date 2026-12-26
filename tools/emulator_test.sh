@@ -12,7 +12,7 @@ adb shell settings put global hide_error_dialogs 1
 adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null; adb shell setprop persist.sys.timezone Europe/Istanbul
 adb shell date 122616002026.00; sleep 1
 adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell am start -W -n $P/$N.MainActivity >/dev/null; shot 01_ana_izinsiz
+adb shell am start -W -n $P/$N.MainActivity >/dev/null; sleep 1; shot 01_ana_izinsiz
 adb shell pm grant $P android.permission.POST_NOTIFICATIONS
 adb shell appops set $P SYSTEM_ALERT_WINDOW allow
 adb shell appops set $P SCHEDULE_EXACT_ALARM allow
@@ -66,16 +66,18 @@ adb shell input tap 540 1500; sleep 2; gone "Okudum kapatiyor"
 fire 12; check "sonra ayeti soruyor" "$(ui)" "ayetini okudun mu"; shot 41_soru_ayet
 fire 4; check "yeni bilgi sorunun onune geciyor" "$(ui)" "Buh\|Müslim"; adb shell input tap 540 1500; sleep 2
 check "bilgiden sonra soru geri geliyor" "$(ui)" "ayetini okudun mu"; sleep 1; adb shell input tap 540 2050; sleep 2; gone "soru kapandi"
-adb shell am start -W -n $P/$N.MainActivity >/dev/null; shot 42_ana_isaretli; check "ana ekranda 2 okundu" "$(ui)" "bugün 2 / 6"
+adb shell am start -W -n $P/$N.MainActivity >/dev/null; shot 42_ana_isaretli; check "ana ekranda 2 okundu" "$(ui)" "Bugün 2 bilgi"
 adb shell am start -S -W -n $P/$N.MainActivity --ei detail 5 >/dev/null; shot 43_kuran
 for i in 1 2 3; do adb shell input swipe 500 2000 500 500 200; done; shot 44_kuran_alt; check "bugun okundu yazisi" "$(ui)" "Sonraki sayfa"
 adb shell am force-stop $P; adb shell date 010209002027.00; sleep 1
 adb shell am start -S -W -n $P/$N.MainActivity --ei detail 5 >/dev/null; shot 45_kuran_s2; check "ertesi gun 2. sayfa" "$(ui)" "2. sayfa"
 for i in 1 2 3 4 5 6 7 8; do adb shell input swipe 500 2000 500 500 200; done; sleep 1; ui > shots/ui.xml
 B=$(grep -o 'text="Okudum"[^>]*bounds="[^"]*"' shots/ui.xml | grep -o '\[[0-9,]*\]\[[0-9,]*\]' | tr -c '0-9\n' ' '); set -- $B
-[ -n "$4" ] && adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); sleep 1; check "uygulamada Okudum sayiliyor" "$(ui)" "bugün 1 / 6"
+[ -n "$4" ] && adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); sleep 1; check "uygulamada Okudum sayiliyor" "$(ui)" "Bugün 1 bilgi"
 adb shell am start -S -W -n $P/$N.MainActivity --ei detail -3 >/dev/null; shot 46_takip; ui > shots/ui.xml
 check "takip bugun" "$(cat shots/ui.xml)" "✓ Okudu"; check "takip dun: cevapsiz okumadi" "$(cat shots/ui.xml)" "Okumadı: Kur"
+adb shell am force-stop $P; adb shell am start -n $P/$N.MainActivity >/dev/null; sleep 0.9; adb exec-out screencap -p > shots/50_acilis.png; sleep 2; check "acilis kapaniyor" "$(ui)" "Takibi"
+adb shell input keyevent HOME; sleep 1; adb shell input swipe 540 2000 540 400 200; sleep 2; adb exec-out screencap -p > shots/51_simge.png; adb shell input keyevent HOME
 adb logcat -d -b crash > shots/crash.txt
 grep -q $N shots/crash.txt && { echo "HATA cokme var" >> $LOG; FAIL=1; } || echo "OK   cokme yok" >> $LOG
 cat $LOG; exit $FAIL

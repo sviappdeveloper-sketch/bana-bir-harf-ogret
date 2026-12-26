@@ -1,0 +1,13 @@
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#0C4A3E</item>
+        <item name="android:statusBarColor">#00000000</item>
+        <item name="android:navigationBarColor">#00000000</item>
+        <item name="android:windowSplashScreenBackground">#0C4A3E</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_empty</item>
+        <item name="android:colorAccent">#0C4A3E</item>
+    </style>
+    <style name="ReminderTheme" parent="AppTheme">
+        <item name="android:windowBackground">#0C4A3E</item>
+    </style>
+</resources>

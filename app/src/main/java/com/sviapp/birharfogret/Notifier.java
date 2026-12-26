@@ -55,7 +55,7 @@ final class Notifier {
         String text = ask ? "Cevaplamak için dokun." : summary(c, type);
         Notification.Builder b = new Notification.Builder(c, quiet ? CH_QUIET : CH)
                 .setSmallIcon(R.drawable.ic_b)
-                .setColor(Look.BG[ask ? Slots.AYET : type])
+                .setColor(ElifView.GREEN)
                 .setContentTitle(ask ? question(Tracker.toAsk(c)) : title(type))
                 .setContentText(text)
                 .setStyle(new Notification.BigTextStyle().bigText(text))
