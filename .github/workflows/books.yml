@@ -1,0 +1,20 @@
+name: Kitaplari hazirla
+on:
+  push:
+    branches: [main]
+    paths: ['tools/fetch_books.py', '.github/workflows/books.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  books:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests beautifulsoup4
+      - run: python tools/fetch_books.py
+      - run: |
+          git add -A app/src/main/assets/books tools/books_log.txt
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "Kitap metinlerini güncelle" || exit 0
+          git pull -q --rebase && git push -q

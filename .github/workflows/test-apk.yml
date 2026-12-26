@@ -2,7 +2,7 @@ name: Test APK
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md']
+    paths-ignore: ['**.md', 'tools/fetch_books.py', 'tools/books_log.txt', '.github/workflows/books.yml']
   workflow_dispatch:
 permissions:
   contents: write
