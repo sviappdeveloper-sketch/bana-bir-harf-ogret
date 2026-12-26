@@ -44,7 +44,7 @@ public class ReminderActivity extends Activity {
     private void show(int next) {
         boolean same = slot == next;
         slot = next;
-        if (Slots.type(next) == type && (same && type != Slots.ASK || type < Slots.ASK)) return;
+        if (Slots.type(next) == type && (same && type != Slots.ASK || Slots.info(type))) return;
         type = Slots.type(next);
         word = 0;
         readyAt = SystemClock.elapsedRealtime() + OPEN_GUARD;
@@ -65,15 +65,18 @@ public class ReminderActivity extends Activity {
 
     /** Geri tusu bilgiyi kapatmaz; kelimelerde bir oncekine doner. */
     @SuppressWarnings("deprecation") @Override public void onBackPressed() {
-        if (type == Slots.WORDS && word > 0) { word--; render(); }
+        if (cards() && word > 0) { word--; render(); }
     }
+
+    /** Bes karttan olusan kelime ekranlari. */
+    private boolean cards() { return type == Slots.WORDS || type == Slots.RARE; }
 
     private void tap() {
         long now = SystemClock.elapsedRealtime();
         if (now < readyAt) return; // ekran yeni acildi, yanlislikla dokunmus olabilir
         readyAt = now + TAP_GUARD;
-        if (type >= Slots.ASK) return; // soruda yalnizca cevaplar calisir
-        if (type == Slots.WORDS && word < 4) { word++; render(); return; }
+        if (!Slots.info(type)) return; // soruda yalnizca cevaplar calisir
+        if (cards() && word < 4) { word++; render(); return; }
         Tracker.markRead(this, type);
         close();
     }
@@ -97,12 +100,28 @@ public class ReminderActivity extends Activity {
             return question(Habits.name(this, i), ElifView.GREEN, ElifView.GOLD, "Yaptım", "Yapmadım",
                     () -> Habits.mark(this, i, true), () -> Habits.mark(this, i, false));
         }
-        int asked = Math.max(0, Tracker.toAsk(this)), look = asked == Slots.QURAN ? Slots.AYET : asked;
+        if (type == Slots.BOOK) return question("Bugün 10 dakika kitap oku", ElifView.GREEN, ElifView.GOLD,
+                new String[]{"Buradan oku", "Kendi kitabımı okudum", "Bugün değil"},
+                new Runnable[]{this::readHere, () -> Tracker.markRead(this, Slots.BOOK), () -> { }});
+        int asked = Math.max(0, Tracker.toAsk(this)), look = Look.of(asked);
         return question(Notifier.question(asked), Look.BG[look], Look.FG[look], "Okudum", "Henüz değil",
                 () -> Tracker.markRead(this, asked), () -> { });
     }
 
-    private View question(String text, int bg, int fg, String yesText, String noText, Runnable onYes, Runnable onNo) {
+    /** Kitabi acar; kilitliyse once kilidin acilmasini ister. */
+    private void readHere() {
+        Intent i = Books.open(this);
+        android.app.KeyguardManager k = getSystemService(android.app.KeyguardManager.class);
+        if (k.isKeyguardLocked()) k.requestDismissKeyguard(this, null);
+        startActivity(i);
+    }
+
+    private View question(String text, int bg, int fg, String yes, String no, Runnable onYes, Runnable onNo) {
+        return question(text, bg, fg, new String[]{yes, no}, new Runnable[]{onYes, onNo});
+    }
+
+    /** Ustte soru, altta secenekler. Ilk secenek zit renkte one cikar. */
+    private View question(String text, int bg, int fg, String[] names, Runnable[] acts) {
         int fill = LayoutParams.MATCH_PARENT, width = getResources().getDisplayMetrics().widthPixels - Look.dp(this, 48);
         root.setBackgroundColor(bg);
         LinearLayout col = Look.column(this);
@@ -110,30 +129,35 @@ public class ReminderActivity extends Activity {
         q.setMaxLines(5);
         Look.autoSize(q, 20, 56, width);
         q.setPadding(q.getPaddingLeft(), top, q.getPaddingRight(), 0);
-        TextView yes = half(yesText, fg, bg);
-        TextView no = half(noText, bg, fg);
-        no.setMaxLines(1);
-        no.setPadding(no.getPaddingLeft(), 0, no.getPaddingRight(), bottom);
-        for (TextView t : new TextView[]{yes, no}) {
-            Look.autoSize(t, 20, 40, width);
+        col.addView(q, Look.lp(fill, 0, names.length));
+        for (int i = 0; i < names.length; i++) {
+            final Runnable act = acts[i];
+            boolean last = i == names.length - 1;
+            TextView t = half(names[i], i == 0 ? fg : bg, i == 0 ? bg : fg);
+            t.setMaxLines(2);
+            Look.autoSize(t, 18, names.length > 2 ? 32 : 40, width);
+            t.setPadding(t.getPaddingLeft(), 0, t.getPaddingRight(), last ? bottom : 0);
             t.setFocusable(true);
+            t.setOnClickListener(v -> answer(act));
+            if (i > 1) {
+                View line = new View(this);
+                line.setBackgroundColor((fg & 0xFFFFFF) | 0x40000000);
+                col.addView(line, Look.lp(fill, Look.dp(this, 1), 0));
+            }
+            col.addView(t, Look.lp(fill, 0, 1));
         }
-        yes.setOnClickListener(v -> answer(onYes));
-        no.setOnClickListener(v -> answer(onNo));
-        col.addView(q, Look.lp(fill, 0, 2));
-        col.addView(yes, Look.lp(fill, 0, 1));
-        col.addView(no, Look.lp(fill, 0, 1));
         return col;
     }
 
     private void render() {
         root.removeAllViews();
-        root.addView(type >= Slots.ASK ? askView() : type == Slots.WORDS ? wordView() : textView());
+        root.addView(!Slots.info(type) ? askView() : cards() ? wordView() : textView());
     }
 
     private View wordView() {
-        JSONObject w = Content.today(this).optJSONArray("words").optJSONObject(word);
-        int a = Look.PAIRS[word][0], b = Look.PAIRS[word][1];
+        JSONObject w = Content.today(this).optJSONArray(type == Slots.RARE ? "rare" : "words").optJSONObject(word);
+        int[] pair = Look.PAIRS[type == Slots.RARE ? (word + 2) % 5 : word];
+        int a = pair[0], b = pair[1];
         LinearLayout col = Look.column(this);
         root.setBackgroundColor(a);
         int side = Look.dp(this, 24), wrap = LayoutParams.WRAP_CONTENT, fill = LayoutParams.MATCH_PARENT;
@@ -149,7 +173,7 @@ public class ReminderActivity extends Activity {
         up.addView(en, Look.lp(fill, wrap, 0));
         TextView oku = Look.text(this, w.optString("oku"), 28, b, false);
         oku.setGravity(Gravity.CENTER);
-        up.addView(oku, Look.lp(fill, wrap, 0));
+        if (oku.length() > 0) up.addView(oku, Look.lp(fill, wrap, 0));
         TextView down = half(w.optString("tr"), b, a);
         down.setPadding(side, 0, side, bottom);
         col.addView(up, Look.lp(fill, 0, 1));
@@ -161,7 +185,7 @@ public class ReminderActivity extends Activity {
         TextView t = Look.text(this, s, 72, fg, true);
         t.setBackgroundColor(bg);
         t.setGravity(Gravity.CENTER);
-        t.setMaxLines(s.contains(" ") ? 2 : 1);
+        t.setMaxLines(s.contains(" ") ? 4 : 1);
         t.setLineSpacing(0, 1);
         t.setPadding(Look.dp(this, 24), 0, Look.dp(this, 24), 0);
         Look.autoSize(t, 20, 96, getResources().getDisplayMetrics().widthPixels - Look.dp(this, 48));

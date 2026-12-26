@@ -1,0 +1,150 @@
+İhya|Yeniden canlandırma|Eski çeşmeyi onarıp ihya ettiler.
+Behemehâl|Her hâlde, mutlaka|Bu mektup behemehâl bugün gitmeli.
+Müsterih|Gönlü rahat|Müsterih ol, emanetin bende güvende.
+Zevahir|Dış görünüş|Zevahire bakıp hüküm verme.
+Nahif|İnce yapılı, zayıf|Nahif bir çocuktu ama çok çevikti.
+Cihet|Yön, taraf|Bu meselenin bir de öteki ciheti var.
+Ayan|Açıkça görünen|Gerçek sonunda ayan oldu.
+Efkâr|Kaygı, tasa|Efkâr bastı mı bağlamasını alırdı.
+Lâkin|Ama, fakat|Hava güzeldi, lâkin rüzgâr sertti.
+İnayet|Yardım, iyilik|Allah'ın inayetiyle iyileşti.
+Mütevekkil|Allah'a güvenen|Mütevekkil insan önce tedbirini alır.
+Şevk|Güçlü istek|Yeni işine büyük bir şevkle başladı.
+Arz|Sunma, bildirme|Dileğini büyüklerine arz etti.
+Gıpta|İmrenme|Çalışkanlığına gıpta ediyorum.
+Hülasa|Özet, kısacası|Hülasa, herkes elinden geleni yaptı.
+Yeknesak|Tekdüze|Yeknesak günler geziyle renklendi.
+Sebat|Kararında durma|Sebat eden hedefine ulaşır.
+Şadırvan|Ortasında havuz bulunan çeşme|Caminin şadırvanında abdest aldı.
+İstişare|Danışma|Karar vermeden önce ailesiyle istişare etti.
+Uhde|Sorumluluk, üstlenilen iş|Bu görev benim uhdemdedir.
+Hicap|Utanma|Yanlışını anlayınca hicap duydu.
+Endam|Boy bos, biçim|Selvi gibi bir endamı vardı.
+Metanet|Dayanıklılık|Acısını metanetle karşıladı.
+Kabil|Mümkün|Bunu bir günde bitirmek kabil değil.
+Vuslat|Kavuşma|Yıllar süren ayrılık vuslatla bitti.
+Mufassal|Ayrıntılı|Olayı mufassal bir mektupla anlattı.
+Lütuf|İyilik, bağış|Yardımınız benim için büyük bir lütuftur.
+Hemdem|Yakın arkadaş|Kitaplar onun hemdemi olmuştu.
+Bedbaht|Mutsuz, talihsiz|Yalnızlık onu bedbaht etmişti.
+Teskin|Yatıştırma|Ağlayan çocuğu ninniyle teskin etti.
+Nağme|Ezgi|Uzaktan tanıdık bir nağme geldi.
+Mahcup|Utanan, sıkılgan|Övülünce mahcup oldu, başını eğdi.
+Akıbet|Son, sonuç|Kaybolan geminin akıbeti bilinmiyor.
+Mütebessim|Gülümseyen|Mütebessim yüzüyle herkesi rahatlatırdı.
+Peyderpey|Azar azar, ardı ardına|Borcunu peyderpey ödedi.
+İdrak|Anlama, kavrama|Olayın önemini geç idrak ettik.
+Letafet|Hoşluk, incelik|Bahçenin letafeti insanı dinlendiriyordu.
+Meşgale|Uğraş, iş|Bahçe onun en sevdiği meşgaleydi.
+Rağbet|İstek, ilgi|Bu kitaba rağbet çok fazlaydı.
+Lâtif|Hoş, yumuşak|Lâtif bir bahar esintisi vardı.
+Tefekkür|Derin düşünme|Deniz kenarında uzun bir tefekküre daldı.
+Mübalağa|Abartma|Anlattıklarında biraz mübalağa var.
+Kelam|Söz|Az kelamla çok şey anlattı.
+Mamafih|Bununla birlikte|Yorgundu, mamafih işini bitirdi.
+Mesrur|Sevinçli|Müjdeyi alınca pek mesrur oldu.
+Hafakan|Sıkıntı, çarpıntı|Kapalı odada beni hafakanlar bastı.
+Kadirşinas|İyilik ve değer bilen|Kadirşinas öğrenciler öğretmenlerini unutmadı.
+Makbul|Beğenilen, kabul gören|En makbul hediye içten olandır.
+Zarafet|İncelik, güzellik|Konuşmasındaki zarafet dikkat çekti.
+Ümitvar|Umutlu|Yarından ümitvar olmak gerekir.
+Teenni|Acele etmeden, düşünerek davranma|Teenni ile karar veren az pişman olur.
+Muvaffak|Başarılı|Çalıştı ve sınavda muvaffak oldu.
+Ülfet|Alışma, yakınlık kurma|Yeni mahalleyle kısa sürede ülfet kurdu.
+Elzem|Çok gerekli|Yolculukta su elzemdir.
+Naçizane|Değersiz bir şey sunar gibi|Naçizane fikrim, biraz beklemenizdir.
+Muhayyile|Hayal gücü|Masallar çocuğun muhayyilesini besler.
+Firkat|Ayrılık|Firkat acısını şiire döktü.
+Mahzun|Üzgün|Misafirler gidince ev mahzun kaldı.
+Müteşekkir|Teşekkür duyan|Yardımın için sana müteşekkirim.
+Hasbihâl|Dertleşme, söyleşme|İki eski dost akşama kadar hasbihâl etti.
+Mihmandar|Konuğa yol gösteren kişi|Şehri bize bir mihmandar gezdirdi.
+Pervasız|Çekinmeyen, korkusuz|Pervasız sözleri ortamı gerdi.
+Muhabbet|Sevgi, sohbet|Akşam çayında koyu bir muhabbet başladı.
+Berrak|Duru, açık|Derenin suyu cam gibi berraktı.
+Seyrüsefer|Gidiş geliş, trafik|Sis yüzünden vapurların seyrüseferi durdu.
+Efsunkâr|Büyüleyici|Boğaz'ın efsunkâr manzarasına daldık.
+Azimet|Yola çıkış, gidiş|Azimet günü bütün mahalle kapıya çıktı.
+Ferahfeza|İç açan, ferahlatan|Bahçeden ferahfeza bir koku geliyordu.
+Mahir|Usta, becerikli|Mahir elleriyle sandalyeyi onardı.
+Şayan|Değer, yaraşır|Takdire şayan bir iş çıkardı.
+Keyfiyet|Nitelik, durum|Keyfiyeti size yazıyla bildireceğim.
+Vefakâr|Sevgisi ve dostluğu süren|Vefakâr dostu onu hiç yalnız bırakmadı.
+Malumat|Bilgi|Bu konuda malumatı olan var mı?
+Muzdarip|Acı çeken|Yıllardır bel ağrısından muzdaripti.
+Mukavemet|Direnç, dayanma|Eski köprü sele mukavemet etti.
+Cezbetmek|Kendine çekmek|Kitabın kapağı beni cezbetti.
+Tahammül|Dayanma, katlanma|Gürültüye tahammülü kalmamıştı.
+Ahenk|Uyum|Renkler arasında güzel bir ahenk var.
+Matuf|Yöneltilmiş|Bu çalışma gençlere matuftur.
+Aşikâr|Açık, belli|Yorulduğu her hâlinden aşikârdı.
+Yekpare|Tek parça|Masa yekpare ceviz ağacındandı.
+Rikkat|İncelik, yufka yüreklilik|Yaşlı kediye rikkatle baktı.
+Mütereddit|Kararsız, duraksayan|Kapının önünde mütereddit bekledi.
+Lahza|An, çok kısa zaman|Bir lahza durup etrafı dinledi.
+Mücessem|Cisimleşmiş, somut hâl almış|O, sabrın mücessem hâlidir.
+Safderun|Kolay aldanan, saf|Safderun çocuk anlatılan her şeye inandı.
+İltifat|Güzel söz, gönül alma|Küçük bir iltifat günümü güzelleştirdi.
+Sarih|Açık, anlaşılır|Sorusuna sarih bir cevap aldı.
+Meşakkat|Zorluk, sıkıntı|Meşakkat çekilmeden rahata erilmez.
+Müstehzi|Alaycı|Müstehzi bir gülüşle başını çevirdi.
+Tahayyül|Hayalinde canlandırma|Çocukken bu günü tahayyül ederdim.
+Müstesna|Eşi az bulunur, ayrı|Müstesna bir akşam geçirdik.
+Sükûnet|Sakinlik|Karın yağışıyla sokağa sükûnet indi.
+İhtimam|Özenle ilgilenme|Eski kitapları büyük bir ihtimamla temizledi.
+Yâren|Dost, arkadaş|Kış geceleri yârenler bir evde toplanırdı.
+Vakur|Ağırbaşlı|Zor haberi vakur bir duruşla karşıladı.
+Telakki|Anlayış, kabul ediş|Sessizliğini onay telakki etmeyin.
+Feraset|Çabuk ve doğru anlama|Annesinin feraseti işin aslını hemen sezdi.
+Bîtap|Yorgun, güçsüz|Uzun yoldan bîtap düştü.
+Teferruat|Ayrıntı|Teferruata takılıp işin özünü kaçırma.
+Müzmin|Uzun süredir devam eden|Müzmin öksürüğü sonunda geçti.
+Müşfik|Şefkatli|Müşfik bir sesle çocuğu yatıştırdı.
+Vaveyla|Çığlık, feryat|Kaza haberi evde vaveyla kopardı.
+Zihniyet|Anlayış, düşünüş biçimi|Eski zihniyetle yeni iş yapılmaz.
+Kasvet|İç sıkıntısı|Karanlık oda insana kasvet veriyordu.
+Muhterem|Saygıdeğer|Muhterem hocamız bugün konuğumuz.
+Bilhassa|Özellikle|Tatlıları, bilhassa aşureyi çok severim.
+Nedamet|Pişmanlık|Yaptığına nedamet getirip özür diledi.
+Bahtiyar|Mutlu|Torunlarını görünce bahtiyar oldu.
+İkbal|Baht açıklığı, yüksek mevki|İkbal günlerinde eski dostlarını unutmadı.
+Meftun|Tutkun, vurulmuş|İstanbul'un sabahlarına meftundu.
+Merhale|Aşama|Yolculuğun son merhalesine geldik.
+Mukabele|Karşılık|Selamına selamla mukabele etti.
+Mutabık|Uyuşan, anlaşmış|Fiyatta mutabık kaldık.
+Tebessüm|Gülümseme|Bir tebessüm kapıları açar.
+Tevatür|Ağızdan ağıza yayılan söz|Bu hikâye tevatürden ibaret.
+Nükte|İnce anlamlı şaka|Nasreddin Hoca'nın nükteleri düşündürür.
+Maziperest|Geçmişe çok bağlı|Maziperest dedem eski radyosunu atmazdı.
+Rayiha|Güzel koku|Odaya gül rayihası yayıldı.
+İzzetinefis|Onur, özsaygı|Kimsenin izzetinefsini kırmamaya dikkat ederdi.
+Tekâmül|Olgunlaşma, gelişme|İnsan hatalarından ders alarak tekâmül eder.
+Diğerkâm|Başkalarını düşünen|Diğerkâm insan sofrasını paylaşmadan doymaz.
+İtimat|Güven|Bu ustaya itimadım tamdır.
+Tevazu|Alçakgönüllülük|Tevazu, bilgisi arttıkça büyüyen insanda güzeldir.
+Nadide|Az bulunur, değerli|Sandıktan nadide bir el işlemesi çıktı.
+Teveccüh|İlgi, yakınlık|Teveccühünüz için teşekkür ederim.
+Temaşa|Zevkle seyretme|Gün batımını sessizce temaşa ettik.
+Müphem|Belirsiz|Verdiği cevap müphemdi.
+Refakat|Eşlik etme|Hasta babasına hastanede refakat etti.
+Kifayet|Yeterlilik|Bu kadar odun bütün kışa kifayet eder.
+Cemiyet|Toplum, topluluk|İyi komşuluk cemiyeti ayakta tutar.
+İtidal|Ölçülülük|Tartışmada itidalini kaybetmedi.
+Hamiyet|Koruma ve sahip çıkma duygusu|Hamiyetli insanlar okulun çatısını onardı.
+Serencam|Başa gelen olay, son|Köyden şehre uzanan serencamını anlattı.
+Dermeyan|Ortaya koyma|Toplantıda görüşünü açıkça dermeyan etti.
+İnşirah|İç ferahlığı|Deniz havası gönlüne inşirah verdi.
+Kâfi|Yeterli|Bu kadar tuz kâfi.
+Girizgâh|Giriş, başlangıç sözü|Uzun bir girizgâhtan sonra konuya geldi.
+Kanaatkâr|Elindekiyle yetinen|Dedem kanaatkâr, huzurlu bir insandı.
+Payidar|Kalıcı, sürekli|Dostluğunuz payidar olsun.
+Mülayim|Yumuşak huylu|Mülayim tavrıyla kavgayı önledi.
+Bilmukabele|Karşılık olarak, ben de|Bayramın kutlu olsun deyince “Bilmukabele” dedi.
+Dîdar|Yüz, çehre|Annesinin dîdarını görmeye hasret kaldı.
+Hercai|Kararsız, bir dalda durmayan|Hercai bir hevesle başladığı kursu bıraktı.
+Tezahür|Ortaya çıkma, belirme|Sevinci gözlerinde tezahür etti.
+Ebedî|Sonsuz|Güzel eserler sahibine ebedî bir ad bırakır.
+Beyhude|Boşuna|Geçmişe üzülmek beyhude bir çabadır.
+Hüsnüzan|İyiye yorma|Geç kalana önce hüsnüzan et.
+Mecal|Güç, takat|Ayakta duracak mecalim kalmadı.
+Ziyadesiyle|Fazlasıyla|Misafirperverliğiniz bizi ziyadesiyle memnun etti.

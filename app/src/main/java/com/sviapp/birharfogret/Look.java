@@ -26,6 +26,9 @@ final class Look {
         {0xFF16245C, 0xFFFFC93C}, {0xFF7A1238, 0xFFFFC2D1}, {0xFF0B4F4A, 0xFFFFD6A0},
         {0xFF3A1D6E, 0xFFA8F0C6}, {0xFF8A2B0B, 0xFFCDEBFF}};
 
+    /** Turun renk sirasi: Kur'an ayetle, nadir kelimeler kelimelerle ayni. */
+    static int of(int type) { return type == Slots.QURAN ? Slots.AYET : type == Slots.RARE ? Slots.WORDS : type; }
+
     private static Typeface regular, bold, arabic;
 
     static Typeface font(Context c, boolean b) {

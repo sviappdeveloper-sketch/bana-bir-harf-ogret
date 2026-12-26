@@ -91,7 +91,7 @@ def text(title, verse):
     return out
 
 
-TAIL = re.compile(r"(Dış Bağlantılar|Kaynak(ça)?:|Public domain|Bu (eser|metin|çalışma|belge|sayfa)\b.*(kamu mal|telif|kaynak|Vikikaynak|lisans)|.*(kamu malıdır|koruma süresi|telif hak)|Vikikaynak)", re.I)
+TAIL = re.compile(r"(Dış Bağlantılar|Kaynak(ça)?:|Public domain|Bu (eser|metin|çalışma|belge|sayfa)\b.*(kamu mal|telif|kaynak|Vikikaynak|lisans)|.*(kamu malıdır|koruma süresi|telif (hak|bilgi))|Vikikaynak)", re.I)
 
 
 def tidy(paras):
@@ -107,15 +107,20 @@ def tidy(paras):
 
 
 def verses(paras):
-    """Meali ayet ayet ayirir: '1 ... 2 ... 3 ...'"""
-    t, out, n, at = " ".join(paras), [], 1, 0
+    """Meali ayet ayet ayirir: '1 ... 2 ... 3 ...'. Kaynakta numarasi eksik olan ayet oncekine bitisik kalir."""
+    t, marks, n, at = " ".join(paras), [0], 1, 0
     while True:
-        m = re.compile(rf"(?<!\S){n + 1}(?=\s)").search(t, at + 1)
-        if not m:
+        best = None
+        for k in range(1, 6):
+            m = re.compile(rf"(?<!\S){n + k}(?=\s)").search(t, at + 1)
+            if m:
+                best = (m.start(), n + k)
+                break
+        if not best:
             break
-        out.append(t[at:m.start()].strip())
-        at, n = m.start(), n + 1
-    out.append(t[at:].strip())
+        at, n = best
+        marks.append(at)
+    out = [t[i:j].strip() for i, j in zip(marks, marks[1:] + [len(t)])]
     return [re.sub(r"^(\d+) ", r"\1. ", x) for x in out]
 
 

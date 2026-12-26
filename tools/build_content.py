@@ -241,6 +241,10 @@ for key in ("ayet", "hadis"):
     refs = [d[key]["ref"] for d in days]
     assert len(set(refs)) == 30, refs
 assert len({d["soz"]["text"] for d in days}) == len({d["tavsiye"]["title"] for d in days}) == 30
+rare = [l.split("|") for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rare_words.txt"), encoding="utf-8").read().strip().split("\n")]
+assert len({r[0] for r in rare}) == 150 and all(len(r) == 3 for r in rare)
+for i, d in enumerate(days):
+    d["rare"] = [dict(en=a, tr=b, s=[dict(en=c, tr="")]) for a, b, c in rare[i * 5:i * 5 + 5]]
 json.dump(dict(days=days), open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 for d in days:
     print(d["tema"], "|", d["ayet"]["ref"], "|", d["ayet"]["text"][-70:], "|", d["hadis"]["arabic"])

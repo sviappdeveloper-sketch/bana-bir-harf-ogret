@@ -8,7 +8,7 @@ import java.time.LocalTime;
 /** Gun gun okudu / okumadi kaydi ve Kur'an'da kalinan sayfa. Kaydi olmayan her sey "okumadi" sayilir. */
 final class Tracker {
     static final int PAGES = 604, HISTORY = 30;
-    static final int[] ORDER = {Slots.QURAN, Slots.AYET, Slots.WORDS, Slots.HADIS, Slots.SOZ, Slots.TAVSIYE};
+    static final int[] ORDER = {Slots.QURAN, Slots.AYET, Slots.WORDS, Slots.RARE, Slots.HADIS, Slots.SOZ, Slots.TAVSIYE};
 
     private static long today() { return LocalDate.now().toEpochDay(); }
 
@@ -25,7 +25,11 @@ final class Tracker {
         e.commit();
     }
 
-    static int countToday(Context c) { return Integer.bitCount(mask(c, today())); }
+    static int countToday(Context c) {
+        int n = 0;
+        for (int t : ORDER) if (isRead(c, t)) n++;
+        return n;
+    }
 
     /** Takibin basladigi gun; oncesi listelenmez. */
     static long firstDay(Context c) {
@@ -48,14 +52,14 @@ final class Tracker {
 
     /** Bugun bu bilgi (ya da Kur'an sorusu) gelmis olmali mi? */
     static boolean due(Context c, int type) {
-        int slot = type == Slots.QURAN ? Slots.FIRST_ASK : type * 2;
+        int slot = Slots.first(type);
         return Slots.minutes(c, slot) <= LocalTime.now().getHour() * 60 + LocalTime.now().getMinute();
     }
 
     /** Sorulacak siradaki okunmamis tur: once Kur'an, sonra vakti gelmis bilgiler. Yoksa -1. */
     static int toAsk(Context c) {
         if (!isRead(c, Slots.QURAN)) return Slots.QURAN;
-        for (int t = 0; t < 5; t++) if (due(c, t) && !isRead(c, t)) return t;
+        for (int t : ORDER) if (due(c, t) && !isRead(c, t)) return t;
         return -1;
     }
 

@@ -25,12 +25,18 @@ import org.json.JSONObject;
 
 /** Bugunun bes bilgisi, detaylari ve ayarlar. Gecmis ve gelecek gun yoktur. */
 public class MainActivity extends Activity {
-    private static final int HOME = -1, SETUP = -2, TRACK = -3, PERMS = -4, TIMES = -5, TEST = -6, HABITS = -7;
+    private static final int HOME = -1, SETUP = -2, TRACK = -3, PERMS = -4, TIMES = -5, TEST = -6, HABITS = -7, NOTES = -9, BOOK = -10;
+    static final int LIBRARY = -8;
     private static final int GREEN = ElifView.GREEN, GOLD = ElifView.GOLD, MIST = 0xFFC8E3DB;
     private static final int INK = 0xFF17211E, SOFT = 0xFF50625D, LINE = 0xFFDDE6E3, TINT = 0xFFE6F1ED, PAPER = 0xFFFFFFFF;
-    private static final String[] SHORT = {"Ayet", "Kelimeler", "Hadis", "Söz", "Tavsiye", "Kur'an"};
+    private static final String[] SHORT = {"Ayet", "İngilizce kelimeler", "Hadis", "Söz", "Tavsiye", "Kur'an", "", "", "Nadir kelimeler", "Kitap"};
     /** Tur sirasiyla satir harfleri. */
-    private static final String[] HARF = {"\u0622", "Aa", "\u062D", "S", "T", "\u0642"};
+    private static final String[] HARF = {"\u0622", "Aa", "\u062D", "S", "T", "\u0642", "", "", "Ğ"};
+    /** Takipte gorunenler: bilgiler ve kitap okuma. */
+    private static final int[] TRACKED = java.util.Arrays.copyOf(Tracker.ORDER, Tracker.ORDER.length + 1);
+    static { TRACKED[TRACKED.length - 1] = Slots.BOOK; }
+    /** Bolumleri gorunen kitap. */
+    private String book;
     /** Duzenlenen aliskanligin sirasi; -1 ise liste gorunur. */
     private int editing = -1, editMinutes;
     private boolean opening;
@@ -40,7 +46,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        if (b != null) page = b.getInt("page", HOME);
+        if (b != null) { page = b.getInt("page", HOME); book = b.getString("book"); }
         else {
             page = getIntent().getIntExtra("detail", HOME);
             opening = page == HOME;
@@ -54,7 +60,7 @@ public class MainActivity extends Activity {
         if (i.hasExtra("detail")) { page = i.getIntExtra("detail", HOME); render(); }
     }
 
-    @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); b.putInt("page", page); }
+    @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); b.putInt("page", page); b.putString("book", book); }
 
     @Override protected void onResume() {
         super.onResume();
@@ -62,7 +68,7 @@ public class MainActivity extends Activity {
         else if (page < 0 && editing < 0) render();
         App.reading = true;
         int u = Slots.unread(this);
-        if (u >= 0 && u < Slots.FIRST_ASK && !getIntent().hasExtra("detail")) startActivity(Notifier.screen(this, u));
+        if (u >= 0 && Slots.info(Slots.type(u)) && !getIntent().hasExtra("detail")) startActivity(Notifier.screen(this, u));
         getIntent().removeExtra("detail");
     }
 
@@ -79,7 +85,10 @@ public class MainActivity extends Activity {
     }
 
     /** Ayarlarin alt sayfalari Ayarlar'a, digerleri ana ekrana doner. */
-    private int parent() { return page == PERMS || page == TIMES || page == TEST ? SETUP : HOME; }
+    private int parent() { return page == PERMS || page == TIMES || page == TEST ? SETUP : page == HABITS ? TRACK : page == BOOK ? LIBRARY : HOME; }
+
+    /** Alt menudeki sayfalar. */
+    private boolean tab() { return page == HOME || page == LIBRARY || page == NOTES || page == TRACK; }
 
     private void goBack() {
         if (editing >= 0) { open(HABITS); return; }
@@ -96,8 +105,8 @@ public class MainActivity extends Activity {
 
     private void render() {
         shownDay = LocalDate.now().toEpochDay();
-        if (page >= 0 && page < Slots.QURAN && !Tracker.isRead(this, page)) Tracker.markRead(this, page); // detayi acan okumustur
-        View v = underBar(page == HOME ? home() : page == SETUP ? setup() : page == PERMS ? perms() : page == TIMES ? times() : page == TEST ? test() : page == HABITS ? habits() : page == TRACK ? track() : page == Slots.QURAN ? quran() : detail(page));
+        if (page >= 0 && Slots.info(page) && !Tracker.isRead(this, page)) Tracker.markRead(this, page); // detayi acan okumustur
+        View v = underBar(page == HOME ? home() : page == SETUP ? setup() : page == PERMS ? perms() : page == TIMES ? times() : page == TEST ? test() : page == HABITS ? habits() : page == TRACK ? track() : page == LIBRARY ? library() : page == BOOK ? chapters() : page == NOTES ? notes() : page == Slots.QURAN ? quran() : detail(page));
         OpeningView cover = findViewById(android.R.id.custom);
         if (cover != null) ((android.view.ViewGroup) cover.getParent()).removeView(cover);
         setContentView(v);
@@ -110,11 +119,53 @@ public class MainActivity extends Activity {
     /** Kayan icerik saatin altindan gecmesin diye durum cubugunun arkasina renk koyar. */
     private View underBar(View content) {
         android.widget.FrameLayout f = new android.widget.FrameLayout(this);
-        f.addView(content);
+        if (tab()) {
+            LinearLayout all = Look.column(this);
+            all.addView(content, Look.lp(LayoutParams.MATCH_PARENT, 0, 1));
+            all.addView(tabs());
+            f.addView(all);
+        } else f.addView(content);
         View strip = new View(this);
         strip.setBackgroundColor(GREEN);
         f.addView(strip, new android.widget.FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, top));
         return f;
+    }
+
+    private static final int TAB_HEIGHT = 64;
+
+    private View tabs() {
+        LinearLayout bar = new LinearLayout(this);
+        bar.setBackgroundColor(PAPER);
+        bar.setPadding(dp(8), 0, dp(8), bottom);
+        int[] to = {HOME, LIBRARY, NOTES, TRACK}, icon = {R.drawable.ic_b, R.drawable.ic_books, R.drawable.ic_notes, R.drawable.ic_track};
+        String[] name = {"Bugün", "Kitaplık", "Notlar", "Takip"};
+        for (int i = 0; i < to.length; i++) {
+            final int target = to[i];
+            boolean on = page == target;
+            LinearLayout one = Look.column(this);
+            one.setGravity(Gravity.CENTER);
+            android.widget.ImageView im = new android.widget.ImageView(this);
+            im.setImageResource(icon[i]);
+            im.setScaleType(android.widget.ImageView.ScaleType.CENTER_INSIDE);
+            im.setPadding(0, dp(4), 0, dp(4));
+            im.setColorFilter(on ? GREEN : SOFT);
+            if (on) {
+                android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+                g.setColor(GOLD);
+                g.setCornerRadius(dp(16));
+                im.setBackground(g);
+            }
+            one.addView(im, Look.lp(dp(56), dp(30), 0));
+            TextView t = Look.text(this, name[i], 13, on ? GREEN : SOFT, true);
+            t.setLineSpacing(0, 1);
+            t.setMaxLines(1);
+            t.setPadding(0, dp(3), 0, 0);
+            one.addView(t);
+            one.setSelected(on);
+            pressable(one, v -> { if (page != target) open(target); });
+            bar.addView(one, Look.lp(0, dp(TAB_HEIGHT), 1));
+        }
+        return bar;
     }
 
     // --- Ana ekran: sade liste ---
@@ -131,7 +182,7 @@ public class MainActivity extends Activity {
         g.setColor(PAPER);
         g.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
         body.setBackground(g);
-        body.setPadding(dp(24), dp(20), dp(24), bottom + dp(32));
+        body.setPadding(dp(24), dp(20), dp(24), (tab() ? 0 : bottom) + dp(32));
         all.addView(body, Look.lp(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, 1));
         sc.addView(all);
         return body;
@@ -152,8 +203,9 @@ public class MainActivity extends Activity {
         }
         LinearLayout t = Look.column(this);
         t.setPadding(dp(24), top + dp(8), dp(24), dp(28));
-        t.addView(back());
-        LinearLayout.LayoutParams tl = Look.wide(this, 8);
+        if (tab()) t.setPadding(dp(24), top + dp(24), dp(24), dp(24));
+        else t.addView(back());
+        LinearLayout.LayoutParams tl = Look.wide(this, tab() ? 0 : 8);
         if (harf != null) tl.rightMargin = dp(88); // baslik buyuk harfe degmesin
         t.addView(Look.text(this, title, 28, PAPER, true), tl);
         if (sub != null) t.addView(Look.text(this, sub, 16, MIST, false), Look.wide(this, 4));
@@ -188,11 +240,13 @@ public class MainActivity extends Activity {
         int screen = Math.max(getWindow().getDecorView().getHeight(), 0);
         if (screen == 0) screen = Build.VERSION.SDK_INT >= 30 ? getWindowManager().getCurrentWindowMetrics().getBounds().height() : dm.heightPixels;
         boolean warn = missing() > 0;
-        int fixed = top + bottom + dp(8 + 48 + 8) + dp(10 + 10 + 52 + 14) + (warn ? dp(56) : 0);
-        int row = Math.round(dp(62) * scale), least = Math.round(dp(52) * scale), hero = screen - fixed - 6 * row;
-        if (hero < dp(170)) { row = Math.max(least, (screen - fixed - dp(170)) / 6); hero = screen - fixed - 6 * row; }
-        hero = Math.max(dp(120), hero);
-        if (hero > dp(270)) { row = Math.min(dp(74), row + (hero - dp(270)) / 6); hero = screen - fixed - 6 * row; }
+        int n = Tracker.ORDER.length, fixed = top + bottom + dp(8 + 48 + 8) + dp(8 + 6 + TAB_HEIGHT) + (warn ? dp(56) : 0);
+        int row = Math.round(dp(60) * scale), least = Math.round(dp(50) * scale), hero = screen - fixed - n * row;
+        if (hero < dp(170)) { row = Math.max(least, (screen - fixed - dp(170)) / n); hero = screen - fixed - n * row; }
+        boolean slim = hero < dp(130); // kisa ekran: ad ile ozet yan yana
+        if (slim) { row = Math.round(dp(44) * scale); hero = screen - fixed - n * row; }
+        hero = Math.max(dp(110), hero);
+        if (hero > dp(270)) { row = Math.min(dp(74), row + (hero - dp(270)) / n); hero = screen - fixed - n * row; }
 
         ScrollView sc = new ScrollView(this);
         sc.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -214,16 +268,16 @@ public class MainActivity extends Activity {
         LinearLayout top = new LinearLayout(this);
         top.setGravity(Gravity.CENTER_VERTICAL);
         ElifView elif = new ElifView(this);
-        elif.setContentDescription("Elif, altıda " + count + " dolu");
-        elif.show(shownCount < 0 ? -1 : shownCount / 6f, count / 6f);
+        elif.setContentDescription("Elif, yedide " + count + " dolu");
+        elif.show(shownCount < 0 ? -1 : shownCount / (float) n, count / (float) n);
         shownCount = count;
         top.addView(elif, Look.lp(Math.round(hero * .37f), LayoutParams.MATCH_PARENT, 0));
         LinearLayout says = Look.column(this);
         boolean tight = hero < dp(190);
         says.addView(Look.text(this, LocalDate.now().format(DateTimeFormatter.ofPattern("d MMMM EEEE", new Locale("tr"))), 15, MIST, false));
-        says.addView(Look.text(this, count == 0 ? "Bugün henüz okumadın" : count == 6 ? "Bugün hepsini okudun" : "Bugün " + count + " bilgi okudun", tight ? 23 : 28, PAPER, true), Look.wide(this, tight ? 2 : 8));
-        says.addView(Look.text(this, count == 6 ? "Elif tamamlandı. Yarın yeniden başlayacak."
-                : count == 0 ? "6 bilgi okuyunca Elif tamamlanacak." : (6 - count) + " bilgi daha okuyunca Elif tamamlanacak.", tight ? 15 : 17, GOLD, false), Look.wide(this, tight ? 4 : 10));
+        says.addView(Look.text(this, count == 0 ? "Bugün henüz okumadın" : count == n ? "Bugün hepsini okudun" : "Bugün " + count + " bilgi okudun", tight ? 23 : 28, PAPER, true), Look.wide(this, tight ? 2 : 8));
+        says.addView(Look.text(this, count == n ? "Elif tamamlandı. Yarın yeniden başlayacak."
+                : count == 0 ? n + " bilgi okuyunca Elif tamamlanacak." : (n - count) + " bilgi daha okuyunca Elif tamamlanacak.", tight ? 15 : 17, GOLD, false), Look.wide(this, tight ? 4 : 10));
         LinearLayout.LayoutParams sp = Look.lp(0, w, 1);
         sp.leftMargin = dp(20);
         sp.rightMargin = dp(12);
@@ -231,7 +285,7 @@ public class MainActivity extends Activity {
         head.addView(top, Look.lp(LayoutParams.MATCH_PARENT, hero, 0));
 
         LinearLayout col = sheet(sc, head);
-        col.setPadding(dp(24), dp(10), dp(24), bottom + dp(14));
+        col.setPadding(dp(24), dp(8), dp(24), dp(6));
         if (warn) {
             TextView t = Look.button(this, "Hatırlatmalar için " + missing() + " izin eksik, aç", GOLD, GREEN);
             t.setTextSize(16);
@@ -251,14 +305,17 @@ public class MainActivity extends Activity {
             harf.setPadding(0, dp(2), 0, dp(8));
             harf.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             line.addView(harf, Look.lp(dp(44), w, 0));
-            LinearLayout txt = Look.column(this);
+            LinearLayout txt = slim ? new LinearLayout(this) : Look.column(this);
             TextView name = Look.text(this, SHORT[type], 17, GREEN, true), sum = Look.text(this, Notifier.summary(this, type), 15, SOFT, false);
             name.setLineSpacing(0, 1);
             sum.setLineSpacing(0, 1);
             sum.setSingleLine(true);
             sum.setEllipsize(android.text.TextUtils.TruncateAt.END);
             txt.addView(name);
-            txt.addView(sum, Look.wide(this, 2));
+            if (slim) {
+                sum.setPadding(dp(10), 0, 0, 0);
+                txt.addView(sum, Look.lp(0, w, 1));
+            } else txt.addView(sum, Look.wide(this, 2));
             LinearLayout.LayoutParams tp = Look.lp(0, w, 1);
             tp.leftMargin = dp(14);
             line.addView(txt, tp);
@@ -270,23 +327,6 @@ public class MainActivity extends Activity {
             pressable(line, v -> open(type));
             col.addView(line, Look.lp(LayoutParams.MATCH_PARENT, row, 0));
         }
-        LinearLayout foot = new LinearLayout(this);
-        int habits = Habits.count(this);
-        TextView left = Look.button(this, habits == 0 ? "Alışkanlık ekle" : "Alışkanlık " + Habits.doneToday(this) + " / " + habits, TINT, GREEN);
-        TextView right = Look.button(this, "Takip", GREEN, PAPER);
-        for (TextView t : new TextView[]{left, right}) {
-            t.setTextSize(16);
-            t.setMinHeight(0);
-            t.setPadding(dp(8), 0, dp(8), 0);
-            t.setMaxLines(1);
-        }
-        left.setOnClickListener(v -> open(HABITS));
-        right.setOnClickListener(v -> open(TRACK));
-        foot.addView(left, Look.lp(0, dp(52), 1));
-        LinearLayout.LayoutParams rp = Look.lp(0, dp(52), 1);
-        rp.leftMargin = dp(12);
-        foot.addView(right, rp);
-        col.addView(foot, Look.wide(this, 10));
         return sc;
     }
 
@@ -401,6 +441,119 @@ public class MainActivity extends Activity {
         return sc;
     }
 
+    // --- Kitaplik ---
+
+    private View library() {
+        ScrollView sc = new ScrollView(this);
+        JSONArray all = Books.all(this);
+        boolean read = Tracker.isRead(this, Slots.BOOK);
+        LinearLayout col = page(sc, "Kitaplık", read ? "Bugün kitap okudun" : "Bugün 10 dakika okuyunca Takip'e yazılır", null);
+        String last = Books.last(this);
+        if (last != null) {
+            JSONObject b = Books.info(this, last);
+            LinearLayout row = bookRow(b, 72, 104, "Kaldığın yer: " + Books.chapters(this, last).optJSONObject(Math.min(Books.chapter(this, last), b.optInt("chapters") - 1)).optString("t"));
+            row.setOnClickListener(v -> startActivity(Books.reader(this, last, -1)));
+            col.addView(row);
+            TextView go = Look.button(this, "Devam et", GREEN, PAPER);
+            go.setOnClickListener(v -> startActivity(Books.reader(this, last, -1)));
+            col.addView(go, Look.wide(this, 12));
+        }
+        if (!read) {
+            TextView own = Look.button(this, "Kendi kitabımı okudum", TINT, GREEN);
+            own.setOnClickListener(v -> { Tracker.markRead(this, Slots.BOOK); Slots.clear(this, Slots.BOOK_SLOT); render(); });
+            col.addView(own, Look.wide(this, last == null ? 4 : 10));
+        }
+        String kind = "";
+        for (int i = 0; i < all.length(); i++) {
+            JSONObject b = all.optJSONObject(i);
+            if (!kind.equals(b.optString("kind"))) {
+                kind = b.optString("kind");
+                line(col, 24);
+                col.addView(Look.text(this, kind, 21, GREEN, true), Look.wide(this, 20));
+            }
+            LinearLayout row = bookRow(b, 52, 76, b.optString("author"));
+            row.setOnClickListener(v -> { book = b.optString("id"); open(BOOK); });
+            col.addView(row, Look.wide(this, 8));
+        }
+        col.addView(Look.text(this, "Bu eserlerin telif süresi dolmuştur. Metinler Vikikaynak'tan alındı (CC BY-SA), dönemin yazımı korundu.", 14, SOFT, false), Look.wide(this, 28));
+        return sc;
+    }
+
+    private LinearLayout bookRow(JSONObject b, int w, int h, String sub) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(0, dp(6), 0, dp(6));
+        int at = 0;
+        JSONArray all = Books.all(this);
+        while (all.optJSONObject(at) != b && at < all.length() - 1) at++;
+        row.addView(new CoverView(this, b.optString("title"), Look.PAIRS[at % Look.PAIRS.length]), Look.lp(dp(w), dp(h), 0));
+        LinearLayout txt = Look.column(this);
+        txt.addView(Look.text(this, b.optString("title"), 18, GREEN, true));
+        TextView s = Look.text(this, sub, 15, SOFT, false);
+        s.setMaxLines(2);
+        s.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        txt.addView(s, Look.wide(this, 2));
+        int seen = Books.chapter(this, b.optString("id"));
+        txt.addView(Look.text(this, seen < 0 ? b.optInt("chapters") + " bölüm" : (seen + 1) + ". bölümdesin, toplam " + b.optInt("chapters"), 14, SOFT, false), Look.wide(this, 2));
+        LinearLayout.LayoutParams p = Look.lp(0, LayoutParams.WRAP_CONTENT, 1);
+        p.leftMargin = dp(16);
+        row.addView(txt, p);
+        pressable(row, null);
+        return row;
+    }
+
+    private View chapters() {
+        ScrollView sc = new ScrollView(this);
+        JSONObject b = Books.info(this, book);
+        JSONArray cs = Books.chapters(this, book);
+        int seen = Books.chapter(this, book);
+        LinearLayout col = page(sc, b.optString("title"), b.optString("author"), null);
+        if (!b.optString("about").isEmpty()) col.addView(Look.text(this, b.optString("about"), 17, INK, false));
+        if (!b.optString("note").isEmpty()) col.addView(Look.text(this, b.optString("note"), 15, SOFT, false), Look.wide(this, 8));
+        TextView go = Look.button(this, seen < 0 ? "Okumaya başla" : "Devam et", GREEN, PAPER);
+        go.setOnClickListener(v -> startActivity(Books.reader(this, book, seen < 0 ? 0 : -1)));
+        col.addView(go, Look.wide(this, 20));
+        col.addView(Look.text(this, "Bölümler", 18, GREEN, true), Look.wide(this, 24));
+        for (int i = 0; i < cs.length(); i++) {
+            final int at = i;
+            if (i > 0) line(col, 0);
+            TextView t = Look.text(this, cs.optJSONObject(i).optString("t"), 17, i == seen ? GREEN : INK, i == seen);
+            t.setGravity(Gravity.CENTER_VERTICAL);
+            t.setMinHeight(dp(52));
+            t.setPadding(0, dp(8), 0, dp(8));
+            pressable(t, v -> startActivity(Books.reader(this, book, at)));
+            col.addView(t);
+        }
+        return sc;
+    }
+
+    // --- Notlar ---
+
+    private View notes() {
+        ScrollView sc = new ScrollView(this);
+        JSONArray all = Notes.all(this);
+        LinearLayout col = page(sc, "Notlar", all.length() == 0 ? "Henüz not yok" : all.length() + " not, yalnızca bu telefonda", null);
+        TextView add = Look.button(this, "Not ekle", GREEN, PAPER);
+        add.setOnClickListener(v -> Notes.edit(this, null, null, this::render));
+        col.addView(add, Look.wide(this, 4));
+        if (all.length() == 0) col.addView(Look.text(this, "Aklında kalsın istediğin her şeyi yaz. Bir ayeti, hadisi ya da kitabı okurken de “Not” düğmesiyle ekleyebilirsin. Notlar yalnızca bu telefonda durur.", 17, INK, false), Look.wide(this, 20));
+        for (int i = 0; i < all.length(); i++) {
+            JSONObject n = all.optJSONObject(i);
+            if (i > 0) line(col, 0);
+            LinearLayout row = Look.column(this);
+            row.setPadding(0, dp(16), 0, dp(16));
+            if (!n.optString("about").isEmpty()) row.addView(Look.text(this, n.optString("about"), 15, GREEN, true));
+            TextView t = Look.text(this, n.optString("t"), 17, INK, false);
+            t.setMaxLines(6);
+            t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            row.addView(t, Look.wide(this, 2));
+            row.addView(Look.text(this, java.time.Instant.ofEpochMilli(n.optLong("id")).atZone(java.time.ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("d MMMM yyyy", new Locale("tr"))), 14, SOFT, false), Look.wide(this, 4));
+            pressable(row, v -> Notes.edit(this, n, null, this::render));
+            col.addView(row, Look.wide(this, i == 0 ? 8 : 0));
+        }
+        return sc;
+    }
+
     // --- Takip: okudu / okumadi ---
 
     private View track() {
@@ -412,8 +565,11 @@ public class MainActivity extends Activity {
         long total = Math.max(1, today - first + 1);
         LinearLayout col = page(sc, "Takip", total == 1 ? "Takip bugün başladı." : "Son " + total + " günün " + quranDays + " gününde Kur'an okundu.", null);
 
-        col.addView(Look.text(this, "Bugün", 18, GREEN, true), Look.wide(this, 4));
-        for (int t : Tracker.ORDER) {
+        int habits = Habits.count(this);
+        menu(col, "Alışkanlıklar", habits == 0 ? "3 alışkanlık ekleyebilirsin" : "Bugün " + habits + " alışkanlığın " + Habits.doneToday(this) + " tanesi yapıldı", HABITS, true);
+        line(col, 0);
+        col.addView(Look.text(this, "Bugün", 18, GREEN, true), Look.wide(this, 20));
+        for (int t : TRACKED) {
             boolean read = Tracker.isRead(this, t);
             LinearLayout row = new LinearLayout(this);
             row.setGravity(Gravity.CENTER_VERTICAL);
@@ -437,7 +593,7 @@ public class MainActivity extends Activity {
             line(col, 16);
             col.addView(Look.text(this, LocalDate.ofEpochDay(d).format(DateTimeFormatter.ofPattern("d MMMM EEEE", new Locale("tr"))), 18, GREEN, true), Look.wide(this, 16));
             StringBuilder yes = new StringBuilder(), no = new StringBuilder();
-            for (int t : Tracker.ORDER) {
+            for (int t : TRACKED) {
                 StringBuilder to = Tracker.isRead(this, d, t) ? yes : no;
                 to.append(to.length() == 0 ? "" : ", ").append(SHORT[t]);
             }
@@ -496,6 +652,7 @@ public class MainActivity extends Activity {
             }
         }
         col.addView(Look.text(this, "Arapça metin: Tanzil. Meal: Elmalılı Hamdi Yazır (sadeleştirilmiş).", 14, SOFT, false), Look.wide(this, 20));
+        noteButton(col, "Kur'an, " + Quran.label(this, no));
         if (Tracker.isRead(this, Slots.QURAN)) {
             TextView done = Look.text(this, "✓ Bugün okudun. Sonraki sayfa yarın gelecek.", 17, GREEN, true);
             col.addView(done, Look.wide(this, 24));
@@ -517,13 +674,15 @@ public class MainActivity extends Activity {
     private View detail(int type) {
         JSONObject day = Content.today(this);
         ScrollView sc = new ScrollView(this);
-        if (type == Slots.WORDS) {
-            LinearLayout col = page(sc, "Kelimeler", "Bugünün 5 kelimesi", HARF[type]);
-            JSONArray ws = day.optJSONArray("words");
+        if (type == Slots.WORDS || type == Slots.RARE) {
+            boolean rare = type == Slots.RARE;
+            LinearLayout col = page(sc, SHORT[type], rare ? "Türkçede az duyulan 5 kelime" : "Bugünün 5 kelimesi", HARF[type]);
+            JSONArray ws = day.optJSONArray(rare ? "rare" : "words");
             for (int i = 0; i < ws.length(); i++) {
                 if (i > 0) line(col, 20);
                 word(col, ws.optJSONObject(i));
             }
+            noteButton(col, SHORT[type]);
             return sc;
         }
         JSONObject o = day.optJSONObject(new String[]{"ayet", "", "hadis", "soz", "tavsiye"}[type]);
@@ -550,11 +709,12 @@ public class MainActivity extends Activity {
             section(col, "Neden işe yarar", o.optString("neden"));
             section(col, "Küçük bir ipucu", o.optString("ipucu"));
         }
+        noteButton(col, type == Slots.AYET || type == Slots.HADIS ? o.optString("ref") : title.isEmpty() ? Notifier.title(type) : title);
         return sc;
     }
 
     private View back() {
-        TextView b = Look.text(this, editing >= 0 ? "‹ Alışkanlıklar" : parent() == SETUP ? "‹ Ayarlar" : "‹ Bugün", 17, GOLD, true);
+        TextView b = Look.text(this, editing >= 0 ? "‹ Alışkanlıklar" : page == HABITS ? "‹ Takip" : page == BOOK ? "‹ Kitaplık" : parent() == SETUP ? "‹ Ayarlar" : "‹ Bugün", 17, GOLD, true);
         b.setGravity(Gravity.CENTER_VERTICAL);
         b.setMinHeight(dp(48));
         b.setMinWidth(dp(96));
@@ -566,12 +726,19 @@ public class MainActivity extends Activity {
     private void word(LinearLayout to, JSONObject w) {
         to.addView(Look.text(this, w.optString("en"), 24, GREEN, true), Look.wide(this, 20));
         to.addView(Look.text(this, w.optString("tr"), 19, INK, false), Look.wide(this, 2));
-        to.addView(Look.text(this, "okunuşu: " + w.optString("oku") + " (" + w.optString("tur") + ")", 15, SOFT, false), Look.wide(this, 2));
+        if (w.has("oku")) to.addView(Look.text(this, "okunuşu: " + w.optString("oku") + " (" + w.optString("tur") + ")", 15, SOFT, false), Look.wide(this, 2));
         JSONArray s = w.optJSONArray("s");
         for (int i = 0; i < s.length(); i++) {
-            to.addView(Look.text(this, s.optJSONObject(i).optString("en"), 17, INK, true), Look.wide(this, 14));
-            to.addView(Look.text(this, s.optJSONObject(i).optString("tr"), 16, SOFT, false), Look.wide(this, 2));
+            boolean two = !s.optJSONObject(i).optString("tr").isEmpty();
+            to.addView(Look.text(this, s.optJSONObject(i).optString("en"), 17, two ? INK : SOFT, two), Look.wide(this, two ? 14 : 8));
+            if (two) to.addView(Look.text(this, s.optJSONObject(i).optString("tr"), 16, SOFT, false), Look.wide(this, 2));
         }
+    }
+
+    private void noteButton(LinearLayout to, String about) {
+        TextView b = Look.button(this, "Not al", TINT, GREEN);
+        b.setOnClickListener(v -> Notes.edit(this, null, about, () -> android.widget.Toast.makeText(this, "Notlara eklendi", android.widget.Toast.LENGTH_SHORT).show()));
+        to.addView(b, Look.wide(this, 32));
     }
 
     private void section(LinearLayout to, String title, String text) {
@@ -672,14 +839,15 @@ public class MainActivity extends Activity {
         }
         head.setGravity(Gravity.CENTER_VERTICAL);
         col.addView(head);
-        for (int t = 0; t < 5; t++) {
+        for (int t : Tracker.ORDER) {
+            if (t == Slots.QURAN) continue; // Kur'an sorularla hatirlatilir
             LinearLayout row = new LinearLayout(this);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.addView(Look.text(this, SHORT[t], 17, INK, false), Look.lp(0, LayoutParams.WRAP_CONTENT, 1));
             for (int r = 0; r < 2; r++) {
                 LinearLayout.LayoutParams p = Look.lp(dp(80), dp(48), 0);
                 p.leftMargin = dp(8);
-                row.addView(time(t * 2 + r), p);
+                row.addView(time(Slots.first(t) + r), p);
             }
             col.addView(row, Look.wide(this, 8));
         }
@@ -692,22 +860,29 @@ public class MainActivity extends Activity {
             row.addView(time(i), p);
         }
         col.addView(row, Look.wide(this, 10));
+        line(col, 20);
+        LinearLayout read = new LinearLayout(this);
+        read.setGravity(Gravity.CENTER_VERTICAL);
+        read.addView(Look.text(this, "Kitap okuma", 18, GREEN, true), Look.lp(0, LayoutParams.WRAP_CONTENT, 1));
+        read.addView(time(Slots.BOOK_SLOT), Look.lp(dp(80), dp(48), 0));
+        col.addView(read, Look.wide(this, 16));
         return sc;
     }
 
     private View test() {
         ScrollView sc = new ScrollView(this);
         LinearLayout col = page(sc, "Hatırlatmayı dene", "Dokunduktan 10 saniye sonra gelir", null);
-        for (int t = 0; t < 6; t++) {
-            final int slot = t * 2; // 5 * 2 = ilk soru
-            if (t > 0) line(col, 0);
-            TextView b = Look.text(this, t == 5 ? "“Okudun mu?” sorusu" : SHORT[t], 18, GREEN, true);
+        int[] types = {Slots.AYET, Slots.WORDS, Slots.RARE, Slots.HADIS, Slots.SOZ, Slots.TAVSIYE, Slots.QURAN, Slots.BOOK};
+        for (int t : types) {
+            final int slot = Slots.first(t);
+            if (t != Slots.AYET) line(col, 0);
+            TextView b = Look.text(this, t == Slots.QURAN ? "“Okudun mu?” sorusu" : t == Slots.BOOK ? "Kitap okuma" : SHORT[t], 18, GREEN, true);
             b.setGravity(Gravity.CENTER_VERTICAL);
             b.setMinHeight(dp(60));
             pressable(b, v -> {
-                boolean none = slot >= Slots.FIRST_ASK && Tracker.toAsk(this) < 0;
+                boolean none = t == Slots.QURAN && Tracker.toAsk(this) < 0 || t == Slots.BOOK && Tracker.isRead(this, t);
                 if (!none) Slots.test(this, slot);
-                android.widget.Toast.makeText(this, none ? "Bugün hepsi okundu, sorulacak bir şey yok" : "10 saniye sonra gelecek", android.widget.Toast.LENGTH_SHORT).show();
+                android.widget.Toast.makeText(this, none ? "Bugün okundu, soru gelmez" : "10 saniye sonra gelecek", android.widget.Toast.LENGTH_SHORT).show();
             });
             col.addView(b);
         }

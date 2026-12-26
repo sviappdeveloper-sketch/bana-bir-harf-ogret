@@ -129,7 +129,59 @@
     ],
     "neden": "Kısa ve sabit bir süre başlamayı kolaylaştırır. Günde 10 dakika, yılda yaklaşık 60 saat okuma demektir.",
     "ipucu": "Bir günü kaçırırsan ertesi gün süreyi iki katına çıkarma, yine 10 dakika oku."
-   }
+   },
+   "rare": [
+    {
+     "en": "İhya",
+     "tr": "Yeniden canlandırma",
+     "s": [
+      {
+       "en": "Eski çeşmeyi onarıp ihya ettiler.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Behemehâl",
+     "tr": "Her hâlde, mutlaka",
+     "s": [
+      {
+       "en": "Bu mektup behemehâl bugün gitmeli.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Müsterih",
+     "tr": "Gönlü rahat",
+     "s": [
+      {
+       "en": "Müsterih ol, emanetin bende güvende.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Zevahir",
+     "tr": "Dış görünüş",
+     "s": [
+      {
+       "en": "Zevahire bakıp hüküm verme.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Nahif",
+     "tr": "İnce yapılı, zayıf",
+     "s": [
+      {
+       "en": "Nahif bir çocuktu ama çok çevikti.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Kolaylık",
@@ -260,7 +312,59 @@
     ],
     "neden": "Belirsiz ve büyük bir iş nereden başlanacağını göstermez. Küçük ve net bir adım ise hemen yapılabilir.",
     "ipucu": "Adımları fiille yaz: “Sunum” yerine “Sunumun başlıklarını yaz”."
-   }
+   },
+   "rare": [
+    {
+     "en": "Cihet",
+     "tr": "Yön, taraf",
+     "s": [
+      {
+       "en": "Bu meselenin bir de öteki ciheti var.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Ayan",
+     "tr": "Açıkça görünen",
+     "s": [
+      {
+       "en": "Gerçek sonunda ayan oldu.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Efkâr",
+     "tr": "Kaygı, tasa",
+     "s": [
+      {
+       "en": "Efkâr bastı mı bağlamasını alırdı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Lâkin",
+     "tr": "Ama, fakat",
+     "s": [
+      {
+       "en": "Hava güzeldi, lâkin rüzgâr sertti.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "İnayet",
+     "tr": "Yardım, iyilik",
+     "s": [
+      {
+       "en": "Allah'ın inayetiyle iyileşti.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Emek",
@@ -391,7 +495,59 @@
     ],
     "neden": "Pomodoro tekniği olarak bilinen bu yöntem, işin başını ve sonunu belli ettiği için dikkati toplamayı kolaylaştırır.",
     "ipucu": "25 dakika uzun geliyorsa 15 dakikayla başla."
-   }
+   },
+   "rare": [
+    {
+     "en": "Mütevekkil",
+     "tr": "Allah'a güvenen",
+     "s": [
+      {
+       "en": "Mütevekkil insan önce tedbirini alır.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Şevk",
+     "tr": "Güçlü istek",
+     "s": [
+      {
+       "en": "Yeni işine büyük bir şevkle başladı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Arz",
+     "tr": "Sunma, bildirme",
+     "s": [
+      {
+       "en": "Dileğini büyüklerine arz etti.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Gıpta",
+     "tr": "İmrenme",
+     "s": [
+      {
+       "en": "Çalışkanlığına gıpta ediyorum.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Hülasa",
+     "tr": "Özet, kısacası",
+     "s": [
+      {
+       "en": "Hülasa, herkes elinden geleni yaptı.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Bilgi",
@@ -522,7 +678,59 @@
     ],
     "neden": "Anlatmak, bildiğini sandığın ama açıklayamadığın yerleri ortaya çıkarır. Hatırlamaya çalışmak da bilginin kalıcılığını artırır.",
     "ipucu": "Çocuklara anlatmak en iyi denemedir, anlamadıklarını hemen söylerler."
-   }
+   },
+   "rare": [
+    {
+     "en": "Yeknesak",
+     "tr": "Tekdüze",
+     "s": [
+      {
+       "en": "Yeknesak günler geziyle renklendi.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Sebat",
+     "tr": "Kararında durma",
+     "s": [
+      {
+       "en": "Sebat eden hedefine ulaşır.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Şadırvan",
+     "tr": "Ortasında havuz bulunan çeşme",
+     "s": [
+      {
+       "en": "Caminin şadırvanında abdest aldı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "İstişare",
+     "tr": "Danışma",
+     "s": [
+      {
+       "en": "Karar vermeden önce ailesiyle istişare etti.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Uhde",
+     "tr": "Sorumluluk, üstlenilen iş",
+     "s": [
+      {
+       "en": "Bu görev benim uhdemdedir.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Zaman",
@@ -653,7 +861,59 @@
     ],
     "neden": "Sabah neyle başlayacağını düşünmek zorunda kalmazsın. Üç işle sınırlamak da listeyi bitirilebilir tutar.",
     "ipucu": "Üçü biterse yenisini ekleyebilirsin, ama listeye baştan dördüncüyü yazma."
-   }
+   },
+   "rare": [
+    {
+     "en": "Hicap",
+     "tr": "Utanma",
+     "s": [
+      {
+       "en": "Yanlışını anlayınca hicap duydu.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Endam",
+     "tr": "Boy bos, biçim",
+     "s": [
+      {
+       "en": "Selvi gibi bir endamı vardı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Metanet",
+     "tr": "Dayanıklılık",
+     "s": [
+      {
+       "en": "Acısını metanetle karşıladı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Kabil",
+     "tr": "Mümkün",
+     "s": [
+      {
+       "en": "Bunu bir günde bitirmek kabil değil.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Vuslat",
+     "tr": "Kavuşma",
+     "s": [
+      {
+       "en": "Yıllar süren ayrılık vuslatla bitti.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "İyilik",
@@ -784,7 +1044,59 @@
     ],
     "neden": "Genel bir “sağ ol” yerine belirli bir anıyı söylemek, karşıdaki kişiye emeğinin fark edildiğini gösterir.",
     "ipucu": "Cevap gelmezse üzülme, amacın teşekkür etmekti."
-   }
+   },
+   "rare": [
+    {
+     "en": "Mufassal",
+     "tr": "Ayrıntılı",
+     "s": [
+      {
+       "en": "Olayı mufassal bir mektupla anlattı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Lütuf",
+     "tr": "İyilik, bağış",
+     "s": [
+      {
+       "en": "Yardımınız benim için büyük bir lütuftur.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Hemdem",
+     "tr": "Yakın arkadaş",
+     "s": [
+      {
+       "en": "Kitaplar onun hemdemi olmuştu.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Bedbaht",
+     "tr": "Mutsuz, talihsiz",
+     "s": [
+      {
+       "en": "Yalnızlık onu bedbaht etmişti.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Teskin",
+     "tr": "Yatıştırma",
+     "s": [
+      {
+       "en": "Ağlayan çocuğu ninniyle teskin etti.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Huzur",
@@ -915,7 +1227,59 @@
     ],
     "neden": "Telefon görünürde olmadığında bakma isteği azalır ve yaptığın şeye dikkatini vermek kolaylaşır.",
     "ipucu": "Ailece yapmak daha kolaydır: bütün telefonları aynı kutuya koyun."
-   }
+   },
+   "rare": [
+    {
+     "en": "Nağme",
+     "tr": "Ezgi",
+     "s": [
+      {
+       "en": "Uzaktan tanıdık bir nağme geldi.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Mahcup",
+     "tr": "Utanan, sıkılgan",
+     "s": [
+      {
+       "en": "Övülünce mahcup oldu, başını eğdi.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Akıbet",
+     "tr": "Son, sonuç",
+     "s": [
+      {
+       "en": "Kaybolan geminin akıbeti bilinmiyor.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Mütebessim",
+     "tr": "Gülümseyen",
+     "s": [
+      {
+       "en": "Mütebessim yüzüyle herkesi rahatlatırdı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Peyderpey",
+     "tr": "Azar azar, ardı ardına",
+     "s": [
+      {
+       "en": "Borcunu peyderpey ödedi.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Sabır",
@@ -1045,7 +1409,59 @@
     ],
     "neden": "Kısa bir ara, ilk tepkiyle söylenen ve sonra pişman olunan sözleri azaltır.",
     "ipucu": "Önemli bir mesajı ertesi sabah bir kez daha okuyup öyle gönder."
-   }
+   },
+   "rare": [
+    {
+     "en": "İdrak",
+     "tr": "Anlama, kavrama",
+     "s": [
+      {
+       "en": "Olayın önemini geç idrak ettik.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Letafet",
+     "tr": "Hoşluk, incelik",
+     "s": [
+      {
+       "en": "Bahçenin letafeti insanı dinlendiriyordu.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Meşgale",
+     "tr": "Uğraş, iş",
+     "s": [
+      {
+       "en": "Bahçe onun en sevdiği meşgaleydi.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Rağbet",
+     "tr": "İstek, ilgi",
+     "s": [
+      {
+       "en": "Bu kitaba rağbet çok fazlaydı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Lâtif",
+     "tr": "Hoş, yumuşak",
+     "s": [
+      {
+       "en": "Lâtif bir bahar esintisi vardı.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Şükür",
@@ -1175,7 +1591,59 @@
     ],
     "neden": "Gün içinde iyi giden şeyler çabuk unutulur. Yazmak onları fark etmeyi kolaylaştırır.",
     "ipucu": "Aynı şeyleri tekrar etmemeye çalış, dikkatin keskinleşir."
-   }
+   },
+   "rare": [
+    {
+     "en": "Tefekkür",
+     "tr": "Derin düşünme",
+     "s": [
+      {
+       "en": "Deniz kenarında uzun bir tefekküre daldı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Mübalağa",
+     "tr": "Abartma",
+     "s": [
+      {
+       "en": "Anlattıklarında biraz mübalağa var.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Kelam",
+     "tr": "Söz",
+     "s": [
+      {
+       "en": "Az kelamla çok şey anlattı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Mamafih",
+     "tr": "Bununla birlikte",
+     "s": [
+      {
+       "en": "Yorgundu, mamafih işini bitirdi.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Mesrur",
+     "tr": "Sevinçli",
+     "s": [
+      {
+       "en": "Müjdeyi alınca pek mesrur oldu.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Dua",
@@ -1306,7 +1774,59 @@
     ],
     "neden": "Günü bilerek kapatmak, yarım kalan düşünceleri toparlamaya yardım eder.",
     "ipucu": "Beş dakika uzun gelirse iki dakikayla başla."
-   }
+   },
+   "rare": [
+    {
+     "en": "Hafakan",
+     "tr": "Sıkıntı, çarpıntı",
+     "s": [
+      {
+       "en": "Kapalı odada beni hafakanlar bastı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Kadirşinas",
+     "tr": "İyilik ve değer bilen",
+     "s": [
+      {
+       "en": "Kadirşinas öğrenciler öğretmenlerini unutmadı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Makbul",
+     "tr": "Beğenilen, kabul gören",
+     "s": [
+      {
+       "en": "En makbul hediye içten olandır.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Zarafet",
+     "tr": "İncelik, güzellik",
+     "s": [
+      {
+       "en": "Konuşmasındaki zarafet dikkat çekti.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Ümitvar",
+     "tr": "Umutlu",
+     "s": [
+      {
+       "en": "Yarından ümitvar olmak gerekir.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Adalet",
@@ -1437,7 +1957,59 @@
     ],
     "neden": "Tek taraftan duyulan hikâye eksik kalır. İki tarafı dinlemek yanlış karar verme ihtimalini azaltır.",
     "ipucu": "Hakem olman istenmediyse yalnızca dinlemen de yeterlidir."
-   }
+   },
+   "rare": [
+    {
+     "en": "Teenni",
+     "tr": "Acele etmeden, düşünerek davranma",
+     "s": [
+      {
+       "en": "Teenni ile karar veren az pişman olur.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Muvaffak",
+     "tr": "Başarılı",
+     "s": [
+      {
+       "en": "Çalıştı ve sınavda muvaffak oldu.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Ülfet",
+     "tr": "Alışma, yakınlık kurma",
+     "s": [
+      {
+       "en": "Yeni mahalleyle kısa sürede ülfet kurdu.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Elzem",
+     "tr": "Çok gerekli",
+     "s": [
+      {
+       "en": "Yolculukta su elzemdir.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Naçizane",
+     "tr": "Değersiz bir şey sunar gibi",
+     "s": [
+      {
+       "en": "Naçizane fikrim, biraz beklemenizdir.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Anne baba",
@@ -1568,7 +2140,59 @@
     ],
     "neden": "Büyükler anlatırken değer gördüklerini hisseder, aile hikâyeleri de kaybolmaz.",
     "ipucu": "Kaybettiğin bir büyüğün varsa onu tanıyan birinden bir anı dinle."
-   }
+   },
+   "rare": [
+    {
+     "en": "Muhayyile",
+     "tr": "Hayal gücü",
+     "s": [
+      {
+       "en": "Masallar çocuğun muhayyilesini besler.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Firkat",
+     "tr": "Ayrılık",
+     "s": [
+      {
+       "en": "Firkat acısını şiire döktü.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Mahzun",
+     "tr": "Üzgün",
+     "s": [
+      {
+       "en": "Misafirler gidince ev mahzun kaldı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Müteşekkir",
+     "tr": "Teşekkür duyan",
+     "s": [
+      {
+       "en": "Yardımın için sana müteşekkirim.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Hasbihâl",
+     "tr": "Dertleşme, söyleşme",
+     "s": [
+      {
+       "en": "İki eski dost akşama kadar hasbihâl etti.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Güzel söz",
@@ -1699,7 +2323,59 @@
     ],
     "neden": "Belirli bir söz, genel bir “aferin”den daha inandırıcıdır ve karşıdakine neyi iyi yaptığını gösterir.",
     "ipucu": "İçinden gelmeyen bir iltifatı söyleme, samimiyet hemen anlaşılır."
-   }
+   },
+   "rare": [
+    {
+     "en": "Mihmandar",
+     "tr": "Konuğa yol gösteren kişi",
+     "s": [
+      {
+       "en": "Şehri bize bir mihmandar gezdirdi.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Pervasız",
+     "tr": "Çekinmeyen, korkusuz",
+     "s": [
+      {
+       "en": "Pervasız sözleri ortamı gerdi.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Muhabbet",
+     "tr": "Sevgi, sohbet",
+     "s": [
+      {
+       "en": "Akşam çayında koyu bir muhabbet başladı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Berrak",
+     "tr": "Duru, açık",
+     "s": [
+      {
+       "en": "Derenin suyu cam gibi berraktı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Seyrüsefer",
+     "tr": "Gidiş geliş, trafik",
+     "s": [
+      {
+       "en": "Sis yüzünden vapurların seyrüseferi durdu.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Affetmek",
@@ -1830,7 +2506,59 @@
     ],
     "neden": "Küçük kırgınlıklar konuşulmadıkça büyür. İlk adım çoğu zaman karşı tarafı da rahatlatır.",
     "ipucu": "“Ama” ile devam eden özür, özür gibi duyulmaz."
-   }
+   },
+   "rare": [
+    {
+     "en": "Efsunkâr",
+     "tr": "Büyüleyici",
+     "s": [
+      {
+       "en": "Boğaz'ın efsunkâr manzarasına daldık.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Azimet",
+     "tr": "Yola çıkış, gidiş",
+     "s": [
+      {
+       "en": "Azimet günü bütün mahalle kapıya çıktı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Ferahfeza",
+     "tr": "İç açan, ferahlatan",
+     "s": [
+      {
+       "en": "Bahçeden ferahfeza bir koku geliyordu.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Mahir",
+     "tr": "Usta, becerikli",
+     "s": [
+      {
+       "en": "Mahir elleriyle sandalyeyi onardı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Şayan",
+     "tr": "Değer, yaraşır",
+     "s": [
+      {
+       "en": "Takdire şayan bir iş çıkardı.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Kardeşlik",
@@ -1961,7 +2689,59 @@
     ],
     "neden": "Arkadaşlıklar çoğu zaman kavga yüzünden değil, kimse ilk mesajı atmadığı için uzaklaşır.",
     "ipucu": "Neden yazmadığını uzun uzun açıklamana gerek yok."
-   }
+   },
+   "rare": [
+    {
+     "en": "Keyfiyet",
+     "tr": "Nitelik, durum",
+     "s": [
+      {
+       "en": "Keyfiyeti size yazıyla bildireceğim.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Vefakâr",
+     "tr": "Sevgisi ve dostluğu süren",
+     "s": [
+      {
+       "en": "Vefakâr dostu onu hiç yalnız bırakmadı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Malumat",
+     "tr": "Bilgi",
+     "s": [
+      {
+       "en": "Bu konuda malumatı olan var mı?",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Muzdarip",
+     "tr": "Acı çeken",
+     "s": [
+      {
+       "en": "Yıllardır bel ağrısından muzdaripti.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Mukavemet",
+     "tr": "Direnç, dayanma",
+     "s": [
+      {
+       "en": "Eski köprü sele mukavemet etti.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Dedikodudan uzak durmak",
@@ -2092,7 +2872,59 @@
     ],
     "neden": "Dedikodu dinleyen bulduğu sürece sürer. Konuyu değiştirmek, kimseyi utandırmadan onu bitirir.",
     "ipucu": "Birinden gerçekten zarar gördüysen bunu çözebilecek kişiye anlatman dedikodu değildir."
-   }
+   },
+   "rare": [
+    {
+     "en": "Cezbetmek",
+     "tr": "Kendine çekmek",
+     "s": [
+      {
+       "en": "Kitabın kapağı beni cezbetti.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Tahammül",
+     "tr": "Dayanma, katlanma",
+     "s": [
+      {
+       "en": "Gürültüye tahammülü kalmamıştı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Ahenk",
+     "tr": "Uyum",
+     "s": [
+      {
+       "en": "Renkler arasında güzel bir ahenk var.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Matuf",
+     "tr": "Yöneltilmiş",
+     "s": [
+      {
+       "en": "Bu çalışma gençlere matuftur.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Aşikâr",
+     "tr": "Açık, belli",
+     "s": [
+      {
+       "en": "Yorulduğu her hâlinden aşikârdı.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Küçük iyilikler",
@@ -2222,7 +3054,59 @@
     ],
     "neden": "Küçük düzeltmeler az zaman alır ama oradan geçen herkesin işini kolaylaştırır.",
     "ipucu": "Bozuk bir şeyi bildirirken yerini ve bir fotoğrafını eklemek işi hızlandırır."
-   }
+   },
+   "rare": [
+    {
+     "en": "Yekpare",
+     "tr": "Tek parça",
+     "s": [
+      {
+       "en": "Masa yekpare ceviz ağacındandı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Rikkat",
+     "tr": "İncelik, yufka yüreklilik",
+     "s": [
+      {
+       "en": "Yaşlı kediye rikkatle baktı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Mütereddit",
+     "tr": "Kararsız, duraksayan",
+     "s": [
+      {
+       "en": "Kapının önünde mütereddit bekledi.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Lahza",
+     "tr": "An, çok kısa zaman",
+     "s": [
+      {
+       "en": "Bir lahza durup etrafı dinledi.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Mücessem",
+     "tr": "Cisimleşmiş, somut hâl almış",
+     "s": [
+      {
+       "en": "O, sabrın mücessem hâlidir.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Cömertlik",
@@ -2352,7 +3236,59 @@
     ],
     "neden": "Eşya yeniden işe yarar, evde de yer açılır. Üçle sınırlamak işi bitirilebilir kılar.",
     "ipucu": "Kendine verilse kullanmayacağın bir şeyi başkasına verme."
-   }
+   },
+   "rare": [
+    {
+     "en": "Safderun",
+     "tr": "Kolay aldanan, saf",
+     "s": [
+      {
+       "en": "Safderun çocuk anlatılan her şeye inandı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "İltifat",
+     "tr": "Güzel söz, gönül alma",
+     "s": [
+      {
+       "en": "Küçük bir iltifat günümü güzelleştirdi.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Sarih",
+     "tr": "Açık, anlaşılır",
+     "s": [
+      {
+       "en": "Sorusuna sarih bir cevap aldı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Meşakkat",
+     "tr": "Zorluk, sıkıntı",
+     "s": [
+      {
+       "en": "Meşakkat çekilmeden rahata erilmez.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Müstehzi",
+     "tr": "Alaycı",
+     "s": [
+      {
+       "en": "Müstehzi bir gülüşle başını çevirdi.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Ölçülü olmak",
@@ -2483,7 +3419,59 @@
     ],
     "neden": "Önce eldekini kullanmak hem masrafı hem israfı azaltır.",
     "ipucu": "Alışverişe çıkmadan dolabın bir fotoğrafını çek, evde olanı yeniden almazsın."
-   }
+   },
+   "rare": [
+    {
+     "en": "Tahayyül",
+     "tr": "Hayalinde canlandırma",
+     "s": [
+      {
+       "en": "Çocukken bu günü tahayyül ederdim.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Müstesna",
+     "tr": "Eşi az bulunur, ayrı",
+     "s": [
+      {
+       "en": "Müstesna bir akşam geçirdik.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Sükûnet",
+     "tr": "Sakinlik",
+     "s": [
+      {
+       "en": "Karın yağışıyla sokağa sükûnet indi.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "İhtimam",
+     "tr": "Özenle ilgilenme",
+     "s": [
+      {
+       "en": "Eski kitapları büyük bir ihtimamla temizledi.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Yâren",
+     "tr": "Dost, arkadaş",
+     "s": [
+      {
+       "en": "Kış geceleri yârenler bir evde toplanırdı.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Danışmak",
@@ -2614,7 +3602,59 @@
     ],
     "neden": "Eğilimini baştan söylersen karşıdaki sana katılmaya yönelebilir. Önce dinlemek daha dürüst bir görüş almanı sağlar.",
     "ipucu": "Sağlık, hukuk ve para konularında uzmana danış."
-   }
+   },
+   "rare": [
+    {
+     "en": "Vakur",
+     "tr": "Ağırbaşlı",
+     "s": [
+      {
+       "en": "Zor haberi vakur bir duruşla karşıladı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Telakki",
+     "tr": "Anlayış, kabul ediş",
+     "s": [
+      {
+       "en": "Sessizliğini onay telakki etmeyin.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Feraset",
+     "tr": "Çabuk ve doğru anlama",
+     "s": [
+      {
+       "en": "Annesinin feraseti işin aslını hemen sezdi.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Bîtap",
+     "tr": "Yorgun, güçsüz",
+     "s": [
+      {
+       "en": "Uzun yoldan bîtap düştü.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Teferruat",
+     "tr": "Ayrıntı",
+     "s": [
+      {
+       "en": "Teferruata takılıp işin özünü kaçırma.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Umut",
@@ -2745,7 +3785,59 @@
     ],
     "neden": "Hedefler çoğu zaman isteksizlikten değil, büyük seçildikleri için bırakılır.",
     "ipucu": "Kaçırdığın günleri telafi etmeye çalışma, yalnızca devam et."
-   }
+   },
+   "rare": [
+    {
+     "en": "Müzmin",
+     "tr": "Uzun süredir devam eden",
+     "s": [
+      {
+       "en": "Müzmin öksürüğü sonunda geçti.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Müşfik",
+     "tr": "Şefkatli",
+     "s": [
+      {
+       "en": "Müşfik bir sesle çocuğu yatıştırdı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Vaveyla",
+     "tr": "Çığlık, feryat",
+     "s": [
+      {
+       "en": "Kaza haberi evde vaveyla kopardı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Zihniyet",
+     "tr": "Anlayış, düşünüş biçimi",
+     "s": [
+      {
+       "en": "Eski zihniyetle yeni iş yapılmaz.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Kasvet",
+     "tr": "İç sıkıntısı",
+     "s": [
+      {
+       "en": "Karanlık oda insana kasvet veriyordu.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Doğruluk",
@@ -2876,7 +3968,59 @@
     ],
     "neden": "Yanlış bilgi çoğu zaman iyi niyetle yayılır. Bir dakikalık kontrol bunu durdurabilir.",
     "ipucu": "Seni çok kızdıran ya da korkutan mesajlarda iki kat dikkatli ol."
-   }
+   },
+   "rare": [
+    {
+     "en": "Muhterem",
+     "tr": "Saygıdeğer",
+     "s": [
+      {
+       "en": "Muhterem hocamız bugün konuğumuz.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Bilhassa",
+     "tr": "Özellikle",
+     "s": [
+      {
+       "en": "Tatlıları, bilhassa aşureyi çok severim.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Nedamet",
+     "tr": "Pişmanlık",
+     "s": [
+      {
+       "en": "Yaptığına nedamet getirip özür diledi.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Bahtiyar",
+     "tr": "Mutlu",
+     "s": [
+      {
+       "en": "Torunlarını görünce bahtiyar oldu.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "İkbal",
+     "tr": "Baht açıklığı, yüksek mevki",
+     "s": [
+      {
+       "en": "İkbal günlerinde eski dostlarını unutmadı.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Emanet",
@@ -3007,7 +4151,59 @@
     ],
     "neden": "Unutulan küçük bir emanet bile güveni zedeler. Geri vermek ilişkiyi tazeler.",
     "ipucu": "Ödünç verdiklerini ve aldıklarını telefonunda kısa bir listede tut."
-   }
+   },
+   "rare": [
+    {
+     "en": "Meftun",
+     "tr": "Tutkun, vurulmuş",
+     "s": [
+      {
+       "en": "İstanbul'un sabahlarına meftundu.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Merhale",
+     "tr": "Aşama",
+     "s": [
+      {
+       "en": "Yolculuğun son merhalesine geldik.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Mukabele",
+     "tr": "Karşılık",
+     "s": [
+      {
+       "en": "Selamına selamla mukabele etti.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Mutabık",
+     "tr": "Uyuşan, anlaşmış",
+     "s": [
+      {
+       "en": "Fiyatta mutabık kaldık.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Tebessüm",
+     "tr": "Gülümseme",
+     "s": [
+      {
+       "en": "Bir tebessüm kapıları açar.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Düşünmek",
@@ -3138,7 +4334,59 @@
     ],
     "neden": "Önce tahmin etmek, cevabı öğrendiğinde daha iyi hatırlamana yardım eder.",
     "ipucu": "Çocukların sorduğu sorular bu iş için çok iyi başlangıçtır."
-   }
+   },
+   "rare": [
+    {
+     "en": "Tevatür",
+     "tr": "Ağızdan ağıza yayılan söz",
+     "s": [
+      {
+       "en": "Bu hikâye tevatürden ibaret.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Nükte",
+     "tr": "İnce anlamlı şaka",
+     "s": [
+      {
+       "en": "Nasreddin Hoca'nın nükteleri düşündürür.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Maziperest",
+     "tr": "Geçmişe çok bağlı",
+     "s": [
+      {
+       "en": "Maziperest dedem eski radyosunu atmazdı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Rayiha",
+     "tr": "Güzel koku",
+     "s": [
+      {
+       "en": "Odaya gül rayihası yayıldı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "İzzetinefis",
+     "tr": "Onur, özsaygı",
+     "s": [
+      {
+       "en": "Kimsenin izzetinefsini kırmamaya dikkat ederdi.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Su ve hayat",
@@ -3268,7 +4516,59 @@
     ],
     "neden": "Her gün yapılan küçük bir değişiklik, yıl boyunca büyük bir miktara ulaşır.",
     "ipucu": "Suyun ısınmasını beklerken akan soğuk suyu bir kovada biriktir."
-   }
+   },
+   "rare": [
+    {
+     "en": "Tekâmül",
+     "tr": "Olgunlaşma, gelişme",
+     "s": [
+      {
+       "en": "İnsan hatalarından ders alarak tekâmül eder.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Diğerkâm",
+     "tr": "Başkalarını düşünen",
+     "s": [
+      {
+       "en": "Diğerkâm insan sofrasını paylaşmadan doymaz.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "İtimat",
+     "tr": "Güven",
+     "s": [
+      {
+       "en": "Bu ustaya itimadım tamdır.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Tevazu",
+     "tr": "Alçakgönüllülük",
+     "s": [
+      {
+       "en": "Tevazu, bilgisi arttıkça büyüyen insanda güzeldir.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Nadide",
+     "tr": "Az bulunur, değerli",
+     "s": [
+      {
+       "en": "Sandıktan nadide bir el işlemesi çıktı.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Temizlik",
@@ -3399,7 +4699,59 @@
     ],
     "neden": "Küçük bir alan kısa sürede biter ve bitmiş bir iş sonrakine istek verir.",
     "ipucu": "Süre dolunca dur, yarın başka bir çekmece seçersin."
-   }
+   },
+   "rare": [
+    {
+     "en": "Teveccüh",
+     "tr": "İlgi, yakınlık",
+     "s": [
+      {
+       "en": "Teveccühünüz için teşekkür ederim.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Temaşa",
+     "tr": "Zevkle seyretme",
+     "s": [
+      {
+       "en": "Gün batımını sessizce temaşa ettik.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Müphem",
+     "tr": "Belirsiz",
+     "s": [
+      {
+       "en": "Verdiği cevap müphemdi.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Refakat",
+     "tr": "Eşlik etme",
+     "s": [
+      {
+       "en": "Hasta babasına hastanede refakat etti.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Kifayet",
+     "tr": "Yeterlilik",
+     "s": [
+      {
+       "en": "Bu kadar odun bütün kışa kifayet eder.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Alçakgönüllülük",
@@ -3530,7 +4882,59 @@
     ],
     "neden": "Herkes senin bilmediğin bir şeyi bilir. Sormak hem öğretir hem karşıdakine değer verdiğini gösterir.",
     "ipucu": "Yaşça küçük birinden öğrenmek, bu alışkanlığın en iyi denemesidir."
-   }
+   },
+   "rare": [
+    {
+     "en": "Cemiyet",
+     "tr": "Toplum, topluluk",
+     "s": [
+      {
+       "en": "İyi komşuluk cemiyeti ayakta tutar.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "İtidal",
+     "tr": "Ölçülülük",
+     "s": [
+      {
+       "en": "Tartışmada itidalini kaybetmedi.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Hamiyet",
+     "tr": "Koruma ve sahip çıkma duygusu",
+     "s": [
+      {
+       "en": "Hamiyetli insanlar okulun çatısını onardı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Serencam",
+     "tr": "Başa gelen olay, son",
+     "s": [
+      {
+       "en": "Köyden şehre uzanan serencamını anlattı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Dermeyan",
+     "tr": "Ortaya koyma",
+     "s": [
+      {
+       "en": "Toplantıda görüşünü açıkça dermeyan etti.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Namaz",
@@ -3661,7 +5065,59 @@
     ],
     "neden": "Düzenli aralar, günün fark etmeden geçip gitmesini önler.",
     "ipucu": "Molayı atlarsan sonrakini bekle, üst üste eklemeye çalışma."
-   }
+   },
+   "rare": [
+    {
+     "en": "İnşirah",
+     "tr": "İç ferahlığı",
+     "s": [
+      {
+       "en": "Deniz havası gönlüne inşirah verdi.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Kâfi",
+     "tr": "Yeterli",
+     "s": [
+      {
+       "en": "Bu kadar tuz kâfi.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Girizgâh",
+     "tr": "Giriş, başlangıç sözü",
+     "s": [
+      {
+       "en": "Uzun bir girizgâhtan sonra konuya geldi.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Kanaatkâr",
+     "tr": "Elindekiyle yetinen",
+     "s": [
+      {
+       "en": "Dedem kanaatkâr, huzurlu bir insandı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Payidar",
+     "tr": "Kalıcı, sürekli",
+     "s": [
+      {
+       "en": "Dostluğunuz payidar olsun.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "Değişim",
@@ -3792,7 +5248,59 @@
     ],
     "neden": "Eski alışkanlık hatırlatıcı görevi görür, yenisini ayrıca aklında tutman gerekmez.",
     "ipucu": "Alışkanlık oturana kadar süreyi uzatma, her gün yapmak daha önemlidir."
-   }
+   },
+   "rare": [
+    {
+     "en": "Mülayim",
+     "tr": "Yumuşak huylu",
+     "s": [
+      {
+       "en": "Mülayim tavrıyla kavgayı önledi.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Bilmukabele",
+     "tr": "Karşılık olarak, ben de",
+     "s": [
+      {
+       "en": "Bayramın kutlu olsun deyince “Bilmukabele” dedi.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Dîdar",
+     "tr": "Yüz, çehre",
+     "s": [
+      {
+       "en": "Annesinin dîdarını görmeye hasret kaldı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Hercai",
+     "tr": "Kararsız, bir dalda durmayan",
+     "s": [
+      {
+       "en": "Hercai bir hevesle başladığı kursu bıraktı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Tezahür",
+     "tr": "Ortaya çıkma, belirme",
+     "s": [
+      {
+       "en": "Sevinci gözlerinde tezahür etti.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "tema": "İlimde artmak",
@@ -3923,7 +5431,59 @@
     ],
     "neden": "Bakmadan hatırlamaya çalışmak bilgiyi pekiştirir ve neyi unuttuğunu gösterir.",
     "ipucu": "Sayfayı görebileceğin bir yere as."
-   }
+   },
+   "rare": [
+    {
+     "en": "Ebedî",
+     "tr": "Sonsuz",
+     "s": [
+      {
+       "en": "Güzel eserler sahibine ebedî bir ad bırakır.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Beyhude",
+     "tr": "Boşuna",
+     "s": [
+      {
+       "en": "Geçmişe üzülmek beyhude bir çabadır.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Hüsnüzan",
+     "tr": "İyiye yorma",
+     "s": [
+      {
+       "en": "Geç kalana önce hüsnüzan et.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Mecal",
+     "tr": "Güç, takat",
+     "s": [
+      {
+       "en": "Ayakta duracak mecalim kalmadı.",
+       "tr": ""
+      }
+     ]
+    },
+    {
+     "en": "Ziyadesiyle",
+     "tr": "Fazlasıyla",
+     "s": [
+      {
+       "en": "Misafirperverliğiniz bizi ziyadesiyle memnun etti.",
+       "tr": ""
+      }
+     ]
+    }
+   ]
   }
  ]
 }

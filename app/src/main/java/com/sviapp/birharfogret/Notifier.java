@@ -31,7 +31,7 @@ final class Notifier {
     static void fire(Context c, int slot, boolean retry) {
         int mode = c.getSystemService(AudioManager.class).getMode();
         boolean call = mode == AudioManager.MODE_IN_CALL || mode == AudioManager.MODE_IN_COMMUNICATION || mode == AudioManager.MODE_RINGTONE;
-        if (slot >= Slots.FIRST_ASK && App.reading) call = true;
+        if (!Slots.info(Slots.type(slot)) && App.reading) call = true;
         if (retry && night()) { post(c, slot, true); return; } // gece israr etme, bildirim yerinde kalsin
         post(c, slot, call);
         Slots.retry(c, slot, 5);
@@ -51,12 +51,12 @@ final class Notifier {
         PendingIntent gone = PendingIntent.getBroadcast(c, 200,
                 new Intent(c, AlarmReceiver.class).putExtra("reposted", true), f);
         int type = Slots.type(slot);
-        boolean ask = type >= Slots.ASK;
-        String text = type == Slots.HABIT ? "Bugün yaptın mı?" : ask ? "Cevaplamak için dokun." : summary(c, type);
+        boolean ask = !Slots.info(type);
+        String text = type == Slots.BOOK ? "İstersen buradan oku." : type == Slots.HABIT ? "Bugün yaptın mı?" : ask ? "Cevaplamak için dokun." : summary(c, type);
         Notification.Builder b = new Notification.Builder(c, quiet ? CH_QUIET : CH)
                 .setSmallIcon(R.drawable.ic_b)
                 .setColor(ElifView.GREEN)
-                .setContentTitle(type == Slots.HABIT ? Habits.name(c, slot - Slots.FIRST_HABIT) : ask ? question(Tracker.toAsk(c)) : title(type))
+                .setContentTitle(type == Slots.BOOK ? "10 dakika kitap oku" : type == Slots.HABIT ? Habits.name(c, slot - Slots.FIRST_HABIT) : ask ? question(Tracker.toAsk(c)) : title(type))
                 .setContentText(text)
                 .setStyle(new Notification.BigTextStyle().bigText(text))
                 .setCategory(Notification.CATEGORY_REMINDER)
@@ -74,6 +74,7 @@ final class Notifier {
     static String question(int type) {
         switch (type) {
             case Slots.QURAN: return "Bugün Kur'an okudun mu?";
+            case Slots.RARE: return "Bugünün nadir kelimelerini okudun mu?";
             case Slots.AYET: return "Bugünün ayetini okudun mu?";
             case Slots.WORDS: return "Bugünün kelimelerini okudun mu?";
             case Slots.HADIS: return "Bugünün hadisini okudun mu?";
@@ -83,6 +84,7 @@ final class Notifier {
     }
 
     static String title(int type) {
+        if (type == Slots.RARE) return "Bugünün nadir kelimeleri";
         return type == Slots.WORDS ? "Bugünün 5 kelimesi" : "Günün " + new String[]{"ayeti", "", "hadisi", "sözü", "tavsiyesi"}[type];
     }
 
@@ -96,7 +98,7 @@ final class Notifier {
             case Slots.TAVSIYE: return d.optJSONObject("tavsiye").optString("title");
             default:
                 StringBuilder s = new StringBuilder();
-                for (int i = 0; i < 5; i++) s.append(i == 0 ? "" : ", ").append(d.optJSONArray("words").optJSONObject(i).optString("en"));
+                for (int i = 0; i < 5; i++) s.append(i == 0 ? "" : ", ").append(d.optJSONArray(type == Slots.RARE ? "rare" : "words").optJSONObject(i).optString("en"));
                 return s.toString();
         }
     }

@@ -17,7 +17,7 @@ adb shell pm grant $P android.permission.POST_NOTIFICATIONS
 adb shell appops set $P SYSTEM_ALERT_WINDOW allow
 adb shell appops set $P SCHEDULE_EXACT_ALARM allow
 adb shell am start -W -n $P/$N.MainActivity >/dev/null; shot 02_ana
-for t in 0 1 2 3 4; do adb shell am start -S -W -n $P/$N.MainActivity --ei detail $t >/dev/null; shot 1${t}_detay; done
+for t in 0 1 2 3 4 8; do adb shell am start -S -W -n $P/$N.MainActivity --ei detail $t >/dev/null; shot 1${t}_detay; done
 for d in 2 4 5 6 7; do adb shell am start -S -W -n $P/$N.MainActivity --ei detail -$d >/dev/null; shot 7${d}_ayar; done
 adb shell input keyevent HOME; sleep 1
 for t in 0 2 3 4 1; do
@@ -79,14 +79,35 @@ check "takip bugun" "$(cat shots/ui.xml)" "✓ Okudu"; check "takip dun: cevapsi
 tapon() { ui > shots/ui.xml; set -- $(grep -o "text=\"$1\"[^>]*bounds=\"[^\"]*\"" shots/ui.xml | head -1 | grep -o '\[[0-9,]*\]\[[0-9,]*\]' | tr -c '0-9\n' ' '); [ -n "$4" ] && adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); sleep 1; }
 adb shell am start -S -W -n $P/$N.MainActivity >/dev/null; sleep 2; ui > shots/ui.xml
 check "ana ekran kaymiyor" "$(grep -o 'class="android.widget.ScrollView"[^>]*scrollable="[a-z]*"' shots/ui.xml)" 'scrollable="false"'
-tapon "Alışkanlık ekle"; tapon "Alışkanlık ekle"; sleep 1; adb shell input text "Su%sic"; sleep 1; shot 80_form; tapon "Kaydet"
+tapon "Takip"; tapon "Alışkanlıklar"; tapon "Alışkanlık ekle"; sleep 1; adb shell input text "Su%sic"; sleep 1; shot 80_form; tapon "Kaydet"
 adb shell am start -S -W -n $P/$N.MainActivity --ei detail -7 >/dev/null; shot 81_aliskanlik; check "aliskanlik eklendi" "$(ui)" "Su ic"
 adb shell am force-stop $P; adb shell date 010217592027.20; sleep 1; adb shell am start -W -n $P/$N.MainActivity >/dev/null; sleep 2; adb shell input keyevent HOME; sleep 50; check "aliskanlik saatinde soruyor" "$(ui)" "Yapmadım"; shot 82_aliskanlik_soru
 adb shell input tap 540 1500; sleep 2; gone "Yaptim kapatiyor"
 adb shell am start -S -W -n $P/$N.MainActivity --ei detail -3 >/dev/null; shot 83_takip; check "aliskanlik takipte" "$(ui)" "✓ Yaptı"
-adb shell am start -S -W -n $P/$N.MainActivity >/dev/null; sleep 2; shot 84_ana; check "ana ekranda aliskanlik" "$(ui)" "Alışkanlık 1 / 1"
+adb shell am start -S -W -n $P/$N.MainActivity >/dev/null; sleep 2; shot 84_ana; check "menude dort sayfa" "$(ui)" "Kitaplık.*Notlar.*Takip"
 adb shell wm size 720x1280; adb shell wm density 320; sleep 2; adb shell am start -S -W -n $P/$N.MainActivity >/dev/null; sleep 2; shot 85_kucuk; adb shell wm size 1080x2340; adb shell wm density 480; sleep 2; adb shell am start -S -W -n $P/$N.MainActivity >/dev/null; sleep 2; shot 86_360dp
 check "360dp ekranda kaymiyor" "$(ui | grep -o 'class="android.widget.ScrollView"[^>]*scrollable="[a-z]*"')" 'scrollable="false"'; adb shell wm size reset; adb shell wm density reset; sleep 2
+# Nadir kelimeler, kitaplik, okuyucu, okuma daveti, notlar
+adb shell am force-stop $P; adb shell date 010309002027.00; sleep 1; adb shell am start -W -n $P/$N.MainActivity >/dev/null; sleep 2; adb shell input keyevent HOME
+fire 18; check "nadir kelime tam ekran" "$(topact)" ReminderActivity; shot 90_nadir; sleep 1; tap; tap; shot 91_nadir3; tap; tap; tap; sleep 1; gone "nadir kelimeler 5 dokunusta kapaniyor"
+adb shell am start -W -n $P/$N.MainActivity >/dev/null; sleep 1; check "nadir kelime sayildi" "$(ui)" "Bugün 1 bilgi"; adb shell input keyevent HOME
+fire 20; check "okuma daveti" "$(ui)" "Buradan oku.*Kendi kitabımı okudum.*Bugün değil"; shot 92_davet
+tapon "Buradan oku"; sleep 2; check "kitap secilmemisse kitaplik acilir" "$(ui)" "Edebiyat\|Kendi kitabımı okudum"; shot 93_kitaplik
+adb shell input swipe 540 1900 540 500 300; shot 94_kitaplik_alt
+tapon "Kürk Mantolu Madonna"; sleep 1; check "kitap bolumleri" "$(ui)" "Okumaya başla"; shot 95_bolumler
+tapon "Okumaya başla"; sleep 3; shot 96_okuyucu; check "geri sayim" "$(ui)" "0*9:5"
+tapon "A+"; tapon "A+"; adb shell input swipe 540 1900 540 500 300; adb shell input swipe 540 1900 540 500 300; sleep 1; shot 97_okuyucu_buyuk; Y1=$(ui | grep -o 'class="android.widget.TextView"[^>]*bounds="[^"]*"' | md5sum)
+tapon "Not"; sleep 1; adb shell input text "Guzel%sbir%ssayfa"; sleep 1; shot 98_not_yaz; tapon "Kaydet"; tapon "KAYDET"
+adb shell input keyevent HOME; sleep 1; adb shell am force-stop $P; adb shell am start -W -n $P/$N.MainActivity >/dev/null; sleep 2; tapon "Kitaplık"; check "kaldigi yer" "$(ui)" "Devam et"; shot 99_devam; tapon "Devam et"; sleep 2; shot 99b_kaldigi_yer
+Y2=$(ui | grep -o 'class="android.widget.TextView"[^>]*bounds="[^"]*"' | md5sum); check "ayni satirdan devam" "$Y2" "${Y1%% *}"
+# Sureyi 9 dk 50 sn yapip bitisi gor
+adb shell am force-stop $P; adb shell "run-as $P sed -i 's/name=\"readSec\" value=\"[0-9]*\"/name=\"readSec\" value=\"585\"/' shared_prefs/app.xml"
+adb shell am start -W -n $P/$N.MainActivity >/dev/null; sleep 2; tapon "Kitaplık"; tapon "Devam et"; sleep 20; check "10 dakika dolunca okundu" "$(ui)" "✓ Okundu"; shot 9a_okundu
+tapon "‹"; tapon "Notlar"; check "not kayitli" "$(ui)" "Guzel bir sayfa"; shot 9b_notlar
+tapon "Takip"; shot 9c_takip; check "kitap takipte" "$(ui)" "Kitap.*✓ Okudu"
+adb shell input keyevent HOME; fire 20; gone "okunduysa kitap sorulmuyor"
+tapon_nutuk() { adb shell am start -S -W -n $P/$N.MainActivity --ei detail -8 >/dev/null; sleep 2; for i in 1 2; do adb shell input swipe 540 1900 540 400 300; done; sleep 1; tapon "Nutuk"; sleep 3; }
+tapon_nutuk; shot 9d_nutuk; check "402 bolumlu kitap aciliyor" "$(ui)" "Okumaya başla"
 # 30 gunluk icerik: 10, 16, 29, 30. gunler ve basa donus
 day() { adb shell am force-stop $P; adb shell date $1; sleep 1; adb shell am start -W -n $P/$N.MainActivity >/dev/null; sleep 2; }
 day 010407002027.00; check "10. gun" "$(ui)" "Pray, Near"; adb shell input keyevent HOME; fire 2; shot 60_gun10_kelime

@@ -13,12 +13,21 @@ import java.time.ZoneId;
 
 /** Gunluk 10 bilgi (5 tur x 2, slot = tur * 2 + 0/1) ve 5 "Okudun mu?" sorusu (slot 10-14). */
 final class Slots {
-    static final int AYET = 0, WORDS = 1, HADIS = 2, SOZ = 3, TAVSIYE = 4, QURAN = 5, ASK = 6, HABIT = 7;
-    static final int FIRST_ASK = 10, FIRST_HABIT = 15, COUNT = 18, RETRY = 100;
-    static final String[] NAMES = {"Ayet", "5 İngilizce kelime", "Hadis", "Söz", "Tavsiye", "Kur'an"};
-    private static final int[] DEFAULTS = {480, 1020, 600, 1110, 720, 1200, 810, 1260, 900, 1320, 540, 750, 960, 1140, 1290, 1080, 1080, 1080};
+    static final int AYET = 0, WORDS = 1, HADIS = 2, SOZ = 3, TAVSIYE = 4, QURAN = 5, ASK = 6, HABIT = 7, RARE = 8, BOOK = 9;
+    static final int FIRST_ASK = 10, FIRST_HABIT = 15, RARE_SLOT = 18, BOOK_SLOT = 20, COUNT = 21, RETRY = 100;
+    private static final int[] DEFAULTS = {480, 1020, 600, 1110, 720, 1200, 810, 1260, 900, 1320, 540, 750, 960, 1140, 1290, 1080, 1080, 1080, 660, 1170, 1230};
 
-    static int type(int slot) { return slot >= FIRST_HABIT ? HABIT : slot >= FIRST_ASK ? ASK : slot / 2; }
+    static int type(int slot) {
+        if (slot >= BOOK_SLOT) return BOOK;
+        if (slot >= RARE_SLOT) return RARE;
+        return slot >= FIRST_HABIT ? HABIT : slot >= FIRST_ASK ? ASK : slot / 2;
+    }
+
+    /** Ekrana gelip okunan bilgi mi? (Soru, aliskanlik ya da kitap daveti degil.) */
+    static boolean info(int type) { return type < QURAN || type == RARE; }
+
+    /** Bir turun gun icindeki ilk vakti. */
+    static int first(int type) { return type == QURAN ? FIRST_ASK : type == RARE ? RARE_SLOT : type == BOOK ? BOOK_SLOT : type * 2; }
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("app", Context.MODE_PRIVATE); }
 
@@ -46,7 +55,7 @@ final class Slots {
     }
 
     static void schedule(Context c, int slot) {
-        if (slot >= FIRST_HABIT && Habits.name(c, slot - FIRST_HABIT) == null) {
+        if (type(slot) == HABIT && Habits.name(c, slot - FIRST_HABIT) == null) {
             c.getSystemService(AlarmManager.class).cancel(pending(c, slot, slot));
             return;
         }
@@ -89,7 +98,10 @@ final class Slots {
 
     private static long today() { return LocalDate.now().toEpochDay(); }
 
-    private static String key(int slot) { return slot >= FIRST_HABIT ? "wait" + slot : slot >= FIRST_ASK ? "ask" : "unread"; }
+    private static String key(int slot) {
+        int t = type(slot);
+        return t == HABIT ? "wait" + slot : t == ASK ? "ask" : t == BOOK ? "book" : "unread";
+    }
 
     static void setUnread(Context c, int slot) {
         String k = key(slot);
@@ -104,6 +116,7 @@ final class Slots {
             String k = key(FIRST_HABIT + i);
             if (p.getLong(k + "Day", -1) == today() && Habits.name(c, i) != null && !Habits.done(c, i)) return FIRST_HABIT + i;
         }
+        if (p.getLong("bookDay", -1) == today() && p.contains("book") && !Tracker.isRead(c, BOOK)) return BOOK_SLOT;
         if (p.getLong("askDay", -1) == today() && p.contains("ask") && Tracker.toAsk(c) >= 0) return p.getInt("ask", -1);
         return -1;
     }
