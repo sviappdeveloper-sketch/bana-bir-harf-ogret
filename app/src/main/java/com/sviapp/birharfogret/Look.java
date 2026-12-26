@@ -54,7 +54,9 @@ final class Look {
     }
 
     static TextView arabicText(Context c, String s, float sp, int color) {
-        TextView t = text(c, s, sp, color, false);
+        // Durak isaretleri onceki kelimenin ustunde durur; aradaki bosluk onlari satir disina itiyor.
+        TextView t = text(c, s.replaceAll(" (?=[\\u06D6-\\u06DC])", ""), sp, color, false);
+        t.setPadding(0, dp(c, 10), 0, 0);
         t.setTypeface(arabic(c));
         t.setTextDirection(View.TEXT_DIRECTION_RTL);
         t.setTextLocale(new java.util.Locale("ar"));

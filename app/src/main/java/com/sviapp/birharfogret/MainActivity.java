@@ -243,8 +243,8 @@ public class MainActivity extends Activity {
             for (int k = 0; k < vs.length(); k++)
                 ar.append(k == 0 ? "" : " ").append(vs.optJSONArray(k).optString(1)).append('\u00A0').append(Quran.end(vs.optJSONArray(k).optInt(0)));
             TextView t = Look.arabicText(this, ar.toString(), 28, INK);
-            t.setLineSpacing(0, 1.2f);
-            col.addView(t, Look.wide(this, 12));
+            t.setLineSpacing(0, 1.3f);
+            col.addView(t, Look.wide(this, 4));
         }
         line(col, 28);
         col.addView(Look.text(this, "Meal", 18, NAVY, true), Look.wide(this, 24));

@@ -46,7 +46,7 @@ adb shell date 122616592026.45; sleep 25
 check "17.00 alarmi kilitli ekranda aciliyor" "$(topact)" ReminderActivity
 check "ekran uyaniyor" "$(adb shell dumpsys power | grep mWakefulness=)" Awake; shot 30_kilitli
 # Ertesi gun: yeni icerik
-adb shell date 122709002026.00; sleep 1
+adb shell am force-stop $P; adb shell date 122709002026.00; sleep 1
 adb shell am start -S -W -n $P/$N.MainActivity >/dev/null; shot 31_yeni_gun
 adb shell uiautomator dump /sdcard/u.xml >/dev/null
 check "gun donunce yeni icerik" "$(adb shell cat /sdcard/u.xml)" "Easy, Difficult"
@@ -69,7 +69,7 @@ check "bilgiden sonra soru geri geliyor" "$(ui)" "ayetini okudun mu"; sleep 1; a
 adb shell am start -W -n $P/$N.MainActivity >/dev/null; shot 42_ana_isaretli; check "ana ekranda 2 okundu" "$(ui)" "bugün 2 / 6"
 adb shell am start -S -W -n $P/$N.MainActivity --ei detail 5 >/dev/null; shot 43_kuran
 for i in 1 2 3; do adb shell input swipe 500 2000 500 500 200; done; shot 44_kuran_alt; check "bugun okundu yazisi" "$(ui)" "Sonraki sayfa"
-adb shell date 010209002027.00; sleep 1
+adb shell am force-stop $P; adb shell date 010209002027.00; sleep 1
 adb shell am start -S -W -n $P/$N.MainActivity --ei detail 5 >/dev/null; shot 45_kuran_s2; check "ertesi gun 2. sayfa" "$(ui)" "2. sayfa"
 for i in 1 2 3 4 5 6 7 8; do adb shell input swipe 500 2000 500 500 200; done; sleep 1; ui > shots/ui.xml
 B=$(grep -o 'text="Okudum"[^>]*bounds="[^"]*"' shots/ui.xml | grep -o '\[[0-9,]*\]\[[0-9,]*\]' | tr -c '0-9\n' ' '); set -- $B
