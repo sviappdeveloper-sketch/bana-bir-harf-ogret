@@ -91,7 +91,7 @@ def text(title, verse):
     return out
 
 
-TAIL = re.compile(r"(Dış Bağlantılar|Kaynak(ça)?:|Public domain|Bu (eser|metin|çalışma|belge|sayfa)\b.*(kamu mal|telif|kaynak|Vikikaynak|lisans)|.*(kamu malıdır|koruma süresi|telif (hak|bilgi))|Vikikaynak)", re.I)
+TAIL = re.compile(r"(Dış Bağlantılar|Kaynak(ça)?:|Telif durumu|Public domain|Bu (eser|metin|çalışma|belge|sayfa)\b.*(kamu mal|telif|kaynak|Vikikaynak|lisans)|.*(kamu malıdır|koruma süresi|telif (hak|bilgi))|Vikikaynak)", re.I)
 
 
 def tidy(paras):
@@ -100,6 +100,7 @@ def tidy(paras):
     for i, p in enumerate(paras):
         if TAIL.match(p) and (i > len(paras) * .5 or len(paras) < 6):
             break
+        p = re.sub(r"^Simdiye kadar", "Şimdiye kadar", p)  # kaynaktaki dizgi hatasi
         p = re.sub(r"\[düzenle\]|\{\{[^}]*\}?\}?|https?:\S+", "", p).strip()
         if re.search(r"\w", p):
             out.append(p)
@@ -113,9 +114,8 @@ def verses(paras):
         best = None
         for k in range(1, 6):
             m = re.compile(rf"(?<!\S){n + k}(?=\s)").search(t, at + 1)
-            if m:
+            if m and (best is None or m.start() < best[0]):
                 best = (m.start(), n + k)
-                break
         if not best:
             break
         at, n = best

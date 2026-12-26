@@ -122,6 +122,7 @@ public class MainActivity extends Activity {
         if (tab()) {
             LinearLayout all = Look.column(this);
             all.addView(content, Look.lp(LayoutParams.MATCH_PARENT, 0, 1));
+            line(all, 0);
             all.addView(tabs());
             f.addView(all);
         } else f.addView(content);
@@ -160,6 +161,7 @@ public class MainActivity extends Activity {
             t.setLineSpacing(0, 1);
             t.setMaxLines(1);
             t.setPadding(0, dp(3), 0, 0);
+            t.setGravity(Gravity.CENTER);
             one.addView(t);
             one.setSelected(on);
             pressable(one, v -> { if (page != target) open(target); });
