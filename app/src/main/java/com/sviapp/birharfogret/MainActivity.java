@@ -26,7 +26,7 @@ import org.json.JSONObject;
 /** Bugunun bes bilgisi, detaylari ve ayarlar. Gecmis ve gelecek gun yoktur. */
 public class MainActivity extends Activity {
     private static final int HOME = -1, SETUP = -2;
-    private static final int INK = 0xFF1B1B24, SOFT = 0xFF55555F, PAPER = 0xFFFFFFFF;
+    private static final int NAVY = 0xFF16245C, INK = 0xFF1B1B24, SOFT = 0xFF5C5C68, LINE = 0xFFE3E4EA, PAPER = 0xFFFFFFFF;
     private int page = HOME, top, bottom;
     private long shownDay;
 
@@ -70,152 +70,163 @@ public class MainActivity extends Activity {
 
     private void render() {
         shownDay = LocalDate.now().toEpochDay();
-        View v = page == HOME ? home() : page == SETUP ? underBar(setup(), PAPER) : underBar(detail(page), Look.BG[page]);
+        View v = underBar(page == HOME ? home() : page == SETUP ? setup() : detail(page));
         setContentView(v);
-        Look.edgeToEdge(this, v, page == SETUP || page == HOME, (t, b) -> { if (t != top || b != bottom) { top = t; bottom = b; v.post(this::render); } });
+        Look.edgeToEdge(this, v, true, (t, b) -> { if (t != top || b != bottom) { top = t; bottom = b; v.post(this::render); } });
     }
 
     /** Kayan icerik saatin altindan gecmesin diye durum cubugunun arkasina renk koyar. */
-    private View underBar(View content, int color) {
+    private View underBar(View content) {
         android.widget.FrameLayout f = new android.widget.FrameLayout(this);
         f.addView(content);
         View strip = new View(this);
-        strip.setBackgroundColor(color);
+        strip.setBackgroundColor(PAPER);
         f.addView(strip, new android.widget.FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, top));
         return f;
     }
 
-    // --- Ana ekran: ekrani bastan sona dolduran bes renk bandi ---
+    // --- Ana ekran: sade liste ---
+
+    private LinearLayout page(ScrollView sc) {
+        sc.setBackgroundColor(PAPER);
+        LinearLayout col = Look.column(this);
+        col.setPadding(dp(24), top + dp(8), dp(24), bottom + dp(40));
+        sc.addView(col);
+        return col;
+    }
+
+    private void line(LinearLayout to, int topDp) {
+        View v = new View(this);
+        v.setBackgroundColor(LINE);
+        LinearLayout.LayoutParams p = Look.lp(LayoutParams.MATCH_PARENT, Math.max(1, dp(1)), 0);
+        p.topMargin = dp(topDp);
+        to.addView(v, p);
+    }
+
+    private void pressable(View v, View.OnClickListener l) {
+        android.util.TypedValue t = new android.util.TypedValue();
+        getTheme().resolveAttribute(android.R.attr.selectableItemBackground, t, true);
+        v.setBackgroundResource(t.resourceId);
+        v.setFocusable(true);
+        v.setOnClickListener(l);
+    }
 
     private View home() {
-        int m = LayoutParams.MATCH_PARENT, w = LayoutParams.WRAP_CONTENT;
-        LinearLayout col = Look.column(this);
-        col.setBackgroundColor(Look.BG[Slots.TAVSIYE]);
+        int w = LayoutParams.WRAP_CONTENT;
+        ScrollView sc = new ScrollView(this);
+        LinearLayout col = page(sc);
 
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        head.setBackgroundColor(Look.FG[Slots.WORDS]);
-        head.setPadding(dp(24), top + dp(14), dp(12), dp(14));
         LinearLayout names = Look.column(this);
-        names.addView(Look.text(this, "Bana Bir Harf Öğret", 22, Look.BG[Slots.WORDS], true));
-        names.addView(Look.text(this, LocalDate.now().format(DateTimeFormatter.ofPattern("d MMMM EEEE", new Locale("tr"))), 15, Look.BG[Slots.WORDS], false));
+        names.addView(Look.text(this, "Bana Bir Harf Öğret", 20, NAVY, true));
+        names.addView(Look.text(this, LocalDate.now().format(DateTimeFormatter.ofPattern("d MMMM EEEE", new Locale("tr"))), 15, SOFT, false));
         head.addView(names, Look.lp(0, w, 1));
-        int missing = missing();
-        TextView set = Look.button(this, missing > 0 ? missing + " izin eksik" : "Ayarlar", missing > 0 ? Look.BG[Slots.WORDS] : 0,
-                missing > 0 ? Look.FG[Slots.WORDS] : Look.BG[Slots.WORDS]);
-        set.setTextSize(15);
-        set.setMinHeight(dp(48));
-        set.setOnClickListener(v -> open(SETUP));
-        head.addView(set, Look.lp(w, w, 0));
-        col.addView(head, Look.lp(m, w, 0));
+        android.widget.ImageView gear = new android.widget.ImageView(this);
+        gear.setImageResource(R.drawable.ic_gear);
+        gear.setScaleType(android.widget.ImageView.ScaleType.CENTER);
+        gear.setContentDescription("Ayarlar");
+        pressable(gear, v -> open(SETUP));
+        LinearLayout.LayoutParams gp = Look.lp(dp(48), dp(48), 0);
+        gp.rightMargin = -dp(12);
+        head.addView(gear, gp);
+        col.addView(head, Look.wide(this, 8));
 
+        if (missing() > 0) {
+            TextView t = Look.text(this, "Hatırlatmalar için " + missing() + " izin eksik. Açmak için dokun.", 16, NAVY, true);
+            t.setGravity(Gravity.CENTER_VERTICAL);
+            t.setMinHeight(dp(48));
+            pressable(t, v -> open(SETUP));
+            col.addView(t, Look.wide(this, 12));
+        }
+
+        String[] names5 = {"Ayet", "Kelimeler", "Hadis", "Söz", "Tavsiye"};
         for (int t = 0; t < 5; t++) {
             final int type = t;
-            LinearLayout band = Look.column(this);
-            band.setGravity(Gravity.CENTER_VERTICAL);
-            band.setBackgroundColor(Look.BG[t]);
-            band.setPadding(dp(24), dp(10), dp(24), dp(10) + (t == 4 ? bottom : 0));
-            LinearLayout line = new LinearLayout(this);
-            line.addView(Look.text(this, Slots.NAMES[t], 15, Look.FG[t], true), Look.lp(0, w, 1));
-            line.addView(Look.text(this, Slots.label(this, t * 2) + " ve " + Slots.label(this, t * 2 + 1), 15, Look.FG[t], false));
-            band.addView(line, Look.lp(m, w, 0));
-            TextView s = Look.text(this, Notifier.summary(this, t), 20, Look.FG[t], true);
-            s.setMaxLines(3);
+            if (t == 0) { View gap = new View(this); col.addView(gap, Look.lp(1, dp(16), 0)); } else line(col, 0);
+            LinearLayout row = Look.column(this);
+            row.setPadding(0, dp(18), 0, dp(18));
+            row.addView(Look.text(this, names5[t], 18, NAVY, true));
+            TextView s = Look.text(this, Notifier.summary(this, t), 16, SOFT, false);
+            s.setSingleLine(true);
             s.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            band.addView(s, Look.wide(this, 4));
-            band.setClickable(true);
-            band.setFocusable(true);
-            band.setOnClickListener(v -> open(type));
-            col.addView(band, Look.lp(m, 0, 1));
+            row.addView(s, Look.wide(this, 4));
+            pressable(row, v -> open(type));
+            col.addView(row);
         }
-        return col;
+        return sc;
     }
 
     // --- Detay ---
 
     private View detail(int type) {
         JSONObject day = Content.today(this);
-        int bg = Look.BG[type], fg = Look.FG[type];
         ScrollView sc = new ScrollView(this);
-        sc.setFillViewport(true);
-        sc.setBackgroundColor(PAPER);
-        LinearLayout col = Look.column(this);
-        LinearLayout hero = Look.column(this);
-        hero.setBackgroundColor(bg);
-        hero.setPadding(dp(24), top + dp(8), dp(24), dp(28));
-        hero.addView(back(fg));
-        LinearLayout body = Look.column(this);
-        body.setPadding(dp(24), dp(8), dp(24), bottom + dp(40));
+        LinearLayout col = page(sc);
+        col.addView(back());
 
         if (type == Slots.WORDS) {
-            hero.addView(Look.text(this, "Bugünün 5 kelimesi", 30, fg, true), Look.wide(this, 8));
+            col.addView(Look.text(this, "Kelimeler", 26, NAVY, true), Look.wide(this, 8));
             JSONArray ws = day.optJSONArray("words");
-            for (int i = 0; i < ws.length(); i++) body.addView(wordCard(ws.optJSONObject(i), Look.PAIRS[i]), Look.wide(this, 20));
-        } else {
-            String key = new String[]{"ayet", "", "hadis", "soz", "tavsiye"}[type];
-            JSONObject o = day.optJSONObject(key);
-            String title = o.optString("title");
-            hero.addView(Look.text(this, title.isEmpty() ? Notifier.title(type) : title, 30, fg, true), Look.wide(this, 8));
-            if (o.has("arabic")) hero.addView(Look.arabicText(this, o.optString("arabic"), 28, fg), Look.wide(this, 16));
-            hero.addView(Look.text(this, o.optString("text"), 20, fg, false), Look.wide(this, 16));
-            if (o.has("ref")) hero.addView(Look.text(this, o.optString("ref"), 15, fg, true), Look.wide(this, 12));
-            if (type == Slots.AYET) {
-                section(body, "Tefsir", bg, paras(o, "tefsir"));
-                section(body, "Üzerinde düşün", bg, o.optString("dusun"));
-                section(body, "Kaynaklar", bg, o.optString("source"));
-            } else if (type == Slots.HADIS) {
-                section(body, "Yorum", bg, paras(o, "yorum"));
-                section(body, "Bugün uygula", bg, o.optString("uygula"));
-            } else if (type == Slots.SOZ) {
-                section(body, "Anlamı", bg, o.optString("anlam"));
-                section(body, "Bugün için", bg, o.optString("hayat"));
-            } else {
-                section(body, "Ön hazırlık", bg, list(o, "hazirlik", false));
-                section(body, "Adım adım", bg, list(o, "adimlar", true));
-                section(body, "Neden işe yarar", bg, o.optString("neden"));
-                section(body, "Küçük bir ipucu", bg, o.optString("ipucu"));
+            for (int i = 0; i < ws.length(); i++) {
+                if (i > 0) line(col, 20);
+                word(col, ws.optJSONObject(i));
             }
+            return sc;
         }
-        col.addView(hero);
-        col.addView(body);
-        sc.addView(col);
+        JSONObject o = day.optJSONObject(new String[]{"ayet", "", "hadis", "soz", "tavsiye"}[type]);
+        String title = o.optString("title");
+        col.addView(Look.text(this, title.isEmpty() ? Notifier.title(type) : title, 26, NAVY, true), Look.wide(this, 8));
+        if (o.has("arabic")) col.addView(Look.arabicText(this, o.optString("arabic"), 27, INK), Look.wide(this, 16));
+        TextView main = Look.text(this, o.optString("text"), 20, INK, false);
+        main.setLineSpacing(0, 1.3f);
+        col.addView(main, Look.wide(this, 16));
+        if (o.has("ref")) col.addView(Look.text(this, o.optString("ref"), 15, SOFT, false), Look.wide(this, 8));
+        line(col, 24);
+        if (type == Slots.AYET) {
+            section(col, "Tefsir", paras(o, "tefsir"));
+            section(col, "Üzerinde düşün", o.optString("dusun"));
+            section(col, "Kaynaklar", o.optString("source"));
+        } else if (type == Slots.HADIS) {
+            section(col, "Yorum", paras(o, "yorum"));
+            section(col, "Bugün uygula", o.optString("uygula"));
+        } else if (type == Slots.SOZ) {
+            section(col, "Anlamı", o.optString("anlam"));
+            section(col, "Bugün için", o.optString("hayat"));
+        } else {
+            section(col, "Ön hazırlık", list(o, "hazirlik", false));
+            section(col, "Adım adım", list(o, "adimlar", true));
+            section(col, "Neden işe yarar", o.optString("neden"));
+            section(col, "Küçük bir ipucu", o.optString("ipucu"));
+        }
         return sc;
     }
 
-    private View back(int color) {
-        TextView b = Look.text(this, "‹ Bugün", 17, color, true);
+    private View back() {
+        TextView b = Look.text(this, "‹ Bugün", 17, NAVY, true);
         b.setGravity(Gravity.CENTER_VERTICAL);
         b.setMinHeight(dp(48));
         b.setMinWidth(dp(96));
-        b.setOnClickListener(v -> open(HOME));
+        pressable(b, v -> open(HOME));
         b.setLayoutParams(Look.lp(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, 0));
         return b;
     }
 
-    private View wordCard(JSONObject w, int[] pair) {
-        LinearLayout card = Look.column(this);
-        LinearLayout up = Look.column(this), down = Look.column(this);
-        up.setBackgroundColor(pair[0]);
-        up.setPadding(dp(20), dp(16), dp(20), dp(14));
-        up.addView(Look.text(this, w.optString("en"), 30, pair[1], true));
-        up.addView(Look.text(this, "okunuşu: " + w.optString("oku") + "  (" + w.optString("tur") + ")", 16, pair[1], false));
-        down.setBackgroundColor(pair[1]);
-        down.setPadding(dp(20), dp(12), dp(20), dp(14));
-        down.addView(Look.text(this, w.optString("tr"), 24, pair[0], true));
-        card.addView(up);
-        card.addView(down);
+    private void word(LinearLayout to, JSONObject w) {
+        to.addView(Look.text(this, w.optString("en"), 24, NAVY, true), Look.wide(this, 20));
+        to.addView(Look.text(this, w.optString("tr"), 19, INK, false), Look.wide(this, 2));
+        to.addView(Look.text(this, "okunuşu: " + w.optString("oku") + " (" + w.optString("tur") + ")", 15, SOFT, false), Look.wide(this, 2));
         JSONArray s = w.optJSONArray("s");
         for (int i = 0; i < s.length(); i++) {
-            card.addView(Look.text(this, s.optJSONObject(i).optString("en"), 18, INK, true), Look.wide(this, 14));
-            card.addView(Look.text(this, s.optJSONObject(i).optString("tr"), 17, SOFT, false), Look.wide(this, 2));
+            to.addView(Look.text(this, s.optJSONObject(i).optString("en"), 17, INK, true), Look.wide(this, 14));
+            to.addView(Look.text(this, s.optJSONObject(i).optString("tr"), 16, SOFT, false), Look.wide(this, 2));
         }
-        return card;
     }
 
-    private void section(LinearLayout to, String title, int color, String text) {
-        to.addView(Look.text(this, title, 20, color, true), Look.wide(this, 24));
-        TextView t = Look.text(this, text, 18, INK, false);
-        t.setLineSpacing(0, 1.3f);
+    private void section(LinearLayout to, String title, String text) {
+        to.addView(Look.text(this, title, 18, NAVY, true), Look.wide(this, 24));
+        TextView t = Look.text(this, text, 17, INK, false);
+        t.setLineSpacing(0, 1.35f);
         to.addView(t, Look.wide(this, 8));
     }
 
@@ -243,13 +254,11 @@ public class MainActivity extends Activity {
     private int missing() { return (okNotify() ? 0 : 1) + (okFull() ? 0 : 1) + (okOverlay() ? 0 : 1) + (okExact() ? 0 : 1); }
 
     private View setup() {
-        int ink = Look.BG[Slots.WORDS], sun = Look.FG[Slots.WORDS];
+        int ink = NAVY;
         ScrollView sc = new ScrollView(this);
-        sc.setBackgroundColor(PAPER);
-        LinearLayout col = Look.column(this);
-        col.setPadding(dp(24), top + dp(8), dp(24), bottom + dp(40));
-        col.addView(back(ink));
-        col.addView(Look.text(this, "Ayarlar", 30, ink, true), Look.wide(this, 8));
+        LinearLayout col = page(sc);
+        col.addView(back());
+        col.addView(Look.text(this, "Ayarlar", 26, ink, true), Look.wide(this, 8));
 
         col.addView(Look.text(this, "Tam ekran için izinler", 20, ink, true), Look.wide(this, 24));
         Uri pkg = Uri.parse("package:" + getPackageName());
@@ -280,14 +289,16 @@ public class MainActivity extends Activity {
         col.addView(Look.text(this, "Seçtiğin bilgi 10 saniye sonra gelir. Bu sürede ekranı kilitleyebilir ya da başka bir uygulamaya geçebilirsin.", 16, SOFT, false), Look.wide(this, 4));
         for (int t = 0; t < 5; t++) {
             final int slot = t * 2;
-            TextView b = Look.button(this, Slots.NAMES[t], Look.BG[t], Look.FG[t]);
-            b.setOnClickListener(v -> {
+            if (t > 0) line(col, 0);
+            TextView b = Look.text(this, Slots.NAMES[t], 17, NAVY, true);
+            b.setGravity(Gravity.CENTER_VERTICAL);
+            b.setMinHeight(dp(52));
+            pressable(b, v -> {
                 Slots.test(this, slot);
                 android.widget.Toast.makeText(this, "10 saniye sonra gelecek", android.widget.Toast.LENGTH_SHORT).show();
             });
-            col.addView(b, Look.wide(this, 10));
+            col.addView(b, Look.wide(this, t == 0 ? 8 : 0));
         }
-        sc.addView(col);
         return sc;
     }
 
@@ -299,11 +310,11 @@ public class MainActivity extends Activity {
         txt.addView(Look.text(this, why, 15, SOFT, false));
         row.addView(txt, Look.lp(0, LayoutParams.WRAP_CONTENT, 1));
         if (ok) {
-            TextView t = Look.text(this, "Açık", 16, Look.BG[Slots.AYET], true);
+            TextView t = Look.text(this, "Açık", 16, SOFT, false);
             t.setPadding(dp(20), 0, dp(8), 0);
             row.addView(t);
         } else {
-            TextView b = Look.button(this, "Aç", Look.BG[Slots.WORDS], Look.FG[Slots.WORDS]);
+            TextView b = Look.button(this, "Aç", NAVY, PAPER);
             b.setTextSize(16);
             b.setMinHeight(dp(48));
             b.setContentDescription(name + " iznini aç");

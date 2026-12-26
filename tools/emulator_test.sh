@@ -24,18 +24,21 @@ for t in 0 2 3 4 1; do
   fire $((t*2)); check "acikken tam ekran tur $t" "$(topact)" ReminderActivity; shot 2${t}_bildirim
   adb shell input keyevent BACK; sleep 1; check "geri tusu kapatmiyor tur $t" "$(topact)" ReminderActivity
 done
-adb shell input swipe 900 800 150 800 120; shot 25_kelime2
-for i in 1 2 3; do adb shell input swipe 900 800 150 800 120; sleep 1; done; shot 26_kelime5
+tap() { adb shell input tap 540 1500; sleep 1; }
+tap; check "dokununca sonraki kelime, ekran acik" "$(topact)" ReminderActivity; shot 25_kelime2
 adb shell input keyevent HOME; sleep 2
 check "cikinca bildirim duruyor" "$(adb shell dumpsys notification --noredact | grep "pkg=$P" | head -1)" "$P"
 adb shell date 122616062026.10; adb shell am broadcast -a android.intent.action.TIME_SET -n $P/$N.BootReceiver >/dev/null; sleep 8
 check "okunmayan 5 dk sonra geri geliyor" "$(topact)" ReminderActivity
-# Okudum
-adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb shell cat /sdcard/u.xml > shots/ui.xml
-B=$(grep -o 'text="Okudum"[^>]*bounds="[^"]*"' shots/ui.xml | grep -o '\[[0-9,]*\]\[[0-9,]*\]' | tr -c '0-9\n' ' ')
-[ -n "$B" ] && { set -- $B; adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); sleep 2; }
-case "$(topact)" in *ReminderActivity*) echo "HATA Okudum kapatmadi" >> $LOG; FAIL=1;; *) echo "OK   Okudum kapatiyor" >> $LOG;; esac
-[ -z "$(adb shell dumpsys notification --noredact | grep "NotificationRecord.*pkg=$P")" ] && echo "OK   Okudum bildirimi kaldiriyor" >> $LOG || { echo "HATA bildirim kaldi" >> $LOG; FAIL=1; }
+# Kalan dokunuslar: 5. kelimeye kadar acik, sonra kapanir
+sleep 1; adb shell uiautomator dump /sdcard/u.xml >/dev/null; check "kaldigi kelimede" "$(adb shell cat /sdcard/u.xml)" 'text="Read"'
+sleep 1; tap; tap; tap; shot 26_kelime5
+check "5. kelime ekranda" "$(topact)" ReminderActivity
+tap; sleep 1
+case "$(topact)" in *ReminderActivity*) echo "HATA son dokunus kapatmadi" >> $LOG; FAIL=1;; *) echo "OK   son dokunus kapatiyor" >> $LOG;; esac
+fire 4; tap; sleep 1
+case "$(topact)" in *ReminderActivity*) echo "HATA hadis dokununca kapanmadi" >> $LOG; FAIL=1;; *) echo "OK   hadis tek dokunusla kapaniyor" >> $LOG;; esac
+[ -z "$(adb shell dumpsys notification --noredact | grep "NotificationRecord.*pkg=$P")" ] && echo "OK   okununca bildirimi kaldiriyor" >> $LOG || { echo "HATA bildirim kaldi" >> $LOG; FAIL=1; }
 # Gercek alarm: 17.00 ayet tekrari, ekran kapaliyken
 adb shell input keyevent SLEEP; sleep 1
 adb shell date 122616592026.45; sleep 25
