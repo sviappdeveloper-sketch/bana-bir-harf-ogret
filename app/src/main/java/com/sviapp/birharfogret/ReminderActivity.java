@@ -89,7 +89,7 @@ public class ReminderActivity extends Activity {
         t.setMaxLines(s.contains(" ") ? 2 : 1);
         t.setLineSpacing(0, 1);
         t.setPadding(Look.dp(this, 24), 0, Look.dp(this, 24), 0);
-        Look.autoSize(t, 28, 96);
+        Look.autoSize(t, 20, 96, getResources().getDisplayMetrics().widthPixels - Look.dp(this, 48));
         return t;
     }
 
@@ -101,7 +101,7 @@ public class ReminderActivity extends Activity {
         col.setPadding(side, top + Look.dp(this, 24), side, bottom + Look.dp(this, 24));
         TextView t = Look.text(this, o.optString("text"), 34, fg, true);
         t.setGravity(Gravity.CENTER_VERTICAL);
-        Look.autoSize(t, 16, 46);
+        Look.autoSize(t, 14, 46, getResources().getDisplayMetrics().widthPixels - 2 * side);
         col.addView(t, Look.lp(LayoutParams.MATCH_PARENT, 0, 1));
         String ref = o.optString("ref");
         if (!ref.isEmpty()) col.addView(Look.text(this, ref, 17, fg, false), Look.wide(this, 16));

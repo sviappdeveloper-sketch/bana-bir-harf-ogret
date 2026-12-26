@@ -8,6 +8,7 @@ check() { if echo "$2" | grep -q "$3"; then echo "OK   $1" >> $LOG; else echo "H
 fire() { adb shell am broadcast -n $P/$N.AlarmReceiver --ei slot $1 >/dev/null; sleep 4; }
 adb root; sleep 3; adb wait-for-device
 adb shell settings put global auto_time 0
+adb shell settings put global hide_error_dialogs 1
 adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null; adb shell setprop persist.sys.timezone Europe/Istanbul
 adb shell date 122616002026.00; sleep 1
 adb install -r app/build/outputs/apk/debug/app-debug.apk
@@ -49,6 +50,8 @@ adb shell date 122709002026.00; sleep 1
 adb shell am start -S -W -n $P/$N.MainActivity >/dev/null; shot 31_yeni_gun
 adb shell uiautomator dump /sdcard/u.xml >/dev/null
 check "gun donunce yeni icerik" "$(adb shell cat /sdcard/u.xml)" "Easy, Difficult"
+adb shell date 123009002026.00; sleep 1; fire 2; shot 32_gun5_1; tap; tap; shot 33_gun5_3; tap; tap; shot 34_gun5_5
+adb shell am start -S -W -n $P/$N.MainActivity >/dev/null; adb shell date 122809002026.00; tap; fire 6; shot 35_gun3_soz
 adb logcat -d -b crash > shots/crash.txt
 grep -q $N shots/crash.txt && { echo "HATA cokme var" >> $LOG; FAIL=1; } || echo "OK   cokme yok" >> $LOG
 cat $LOG; exit $FAIL
