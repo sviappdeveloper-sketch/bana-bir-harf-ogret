@@ -6,7 +6,7 @@ SIRA YOK Kur'an/Mâide Suresi
 SIRA YOK Kur'an/Nisâ Suresi
 SIRA YOK Kur'an/Saf Suresi
 sure 114 eksik []
-TAMAM meal: 144 bölüm, 784361 harf
+TAMAM meal: 144 bölüm, 784360 harf
 TAMAM mevlid: 7 bölüm, 10114 harf
 YOK Bana seni gerek seni: missingtitle
 KISA yunus: Bana seni gerek seni
@@ -20,4 +20,4 @@ TAMAM seyfettin1: 23 bölüm, 219075 harf
 TAMAM seyfettin2: 26 bölüm, 182866 harf
 BOLUM BOS Nutuk/19. bölüm
 TAMAM nutuk: 402 bölüm, 1447120 harf
-TAMAM hasim: 55 bölüm, 61444 harf
+TAMAM hasim: 55 bölüm, 61431 harf
