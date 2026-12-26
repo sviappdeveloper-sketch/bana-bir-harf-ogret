@@ -18,8 +18,7 @@ adb shell appops set $P SYSTEM_ALERT_WINDOW allow
 adb shell appops set $P SCHEDULE_EXACT_ALARM allow
 adb shell am start -W -n $P/$N.MainActivity >/dev/null; shot 02_ana
 for t in 0 1 2 3 4; do adb shell am start -S -W -n $P/$N.MainActivity --ei detail $t >/dev/null; shot 1${t}_detay; done
-adb shell am start -S -W -n $P/$N.MainActivity --ei detail -2 >/dev/null; shot 15_ayarlar
-adb shell input swipe 500 1900 500 300 200; shot 16_ayarlar_alt
+for d in 2 4 5 6 7; do adb shell am start -S -W -n $P/$N.MainActivity --ei detail -$d >/dev/null; shot 7${d}_ayar; done
 adb shell input keyevent HOME; sleep 1
 for t in 0 2 3 4 1; do
   fire $((t*2)); check "acikken tam ekran tur $t" "$(topact)" ReminderActivity; shot 2${t}_bildirim
@@ -76,6 +75,18 @@ B=$(grep -o 'text="Okudum"[^>]*bounds="[^"]*"' shots/ui.xml | grep -o '\[[0-9,]*
 [ -n "$4" ] && adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); sleep 1; check "uygulamada Okudum sayiliyor" "$(ui)" "Bugün 1 bilgi"
 adb shell am start -S -W -n $P/$N.MainActivity --ei detail -3 >/dev/null; shot 46_takip; ui > shots/ui.xml
 check "takip bugun" "$(cat shots/ui.xml)" "✓ Okudu"; check "takip dun: cevapsiz okumadi" "$(cat shots/ui.xml)" "Okumadı: Kur"
+# Aliskanlik ekle, saatinde sor, takibe isle
+tapon() { ui > shots/ui.xml; set -- $(grep -o "text=\"$1\"[^>]*bounds=\"[^\"]*\"" shots/ui.xml | head -1 | grep -o '\[[0-9,]*\]\[[0-9,]*\]' | tr -c '0-9\n' ' '); [ -n "$4" ] && adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); sleep 1; }
+adb shell am start -S -W -n $P/$N.MainActivity >/dev/null; sleep 2; ui > shots/ui.xml
+check "ana ekran kaymiyor" "$(grep -o 'class="android.widget.ScrollView"[^>]*scrollable="[a-z]*"' shots/ui.xml)" 'scrollable="false"'
+tapon "Alışkanlık ekle"; tapon "Alışkanlık ekle"; adb shell input tap 540 960; sleep 1; adb shell input text "Su%sic"; sleep 1; shot 80_form; tapon "Kaydet"
+adb shell am start -S -W -n $P/$N.MainActivity --ei detail -7 >/dev/null; shot 81_aliskanlik; check "aliskanlik eklendi" "$(ui)" "Su ic"
+adb shell am force-stop $P; adb shell date 010217592027.20; sleep 1; adb shell am start -W -n $P/$N.MainActivity >/dev/null; sleep 2; adb shell input keyevent HOME; sleep 50; check "aliskanlik saatinde soruyor" "$(ui)" "Yapmadım"; shot 82_aliskanlik_soru
+adb shell input tap 540 1500; sleep 2; gone "Yaptim kapatiyor"
+adb shell am start -S -W -n $P/$N.MainActivity --ei detail -3 >/dev/null; shot 83_takip; check "aliskanlik takipte" "$(ui)" "✓ Yaptı"
+adb shell am start -S -W -n $P/$N.MainActivity >/dev/null; sleep 2; shot 84_ana; check "ana ekranda aliskanlik" "$(ui)" "Alışkanlık 1 / 1"
+adb shell wm size 720x1280; adb shell wm density 320; sleep 2; adb shell am start -S -W -n $P/$N.MainActivity >/dev/null; sleep 2; shot 85_kucuk; adb shell wm size 1080x2340; adb shell wm density 480; sleep 2; adb shell am start -S -W -n $P/$N.MainActivity >/dev/null; sleep 2; shot 86_360dp
+check "360dp ekranda kaymiyor" "$(ui | grep -o 'class="android.widget.ScrollView"[^>]*scrollable="[a-z]*"')" 'scrollable="false"'; adb shell wm size reset; adb shell wm density reset; sleep 2
 # 30 gunluk icerik: 10, 16, 29, 30. gunler ve basa donus
 day() { adb shell am force-stop $P; adb shell date $1; sleep 1; adb shell am start -W -n $P/$N.MainActivity >/dev/null; sleep 2; }
 day 010407002027.00; check "10. gun" "$(ui)" "Pray, Near"; adb shell input keyevent HOME; fire 2; shot 60_gun10_kelime
@@ -85,7 +96,7 @@ adb shell am start -S -W -n $P/$N.MainActivity --ei detail 2 >/dev/null; shot 63
 day 012307002027.00; adb shell am start -S -W -n $P/$N.MainActivity --ei detail 4 >/dev/null; shot 64_gun29_tavsiye
 day 012407002027.00; check "30. gun" "$(ui)" "Study, Book"
 day 012507002027.00; check "31. gun basa doner" "$(ui)" "Knowledge, Read"
-adb shell am force-stop $P; adb shell am start -n $P/$N.MainActivity >/dev/null; sleep 0.9; adb exec-out screencap -p > shots/50_acilis.png; sleep 2; check "acilis kapaniyor" "$(ui)" "Takibi"
+adb shell am force-stop $P; adb shell am start -n $P/$N.MainActivity >/dev/null; sleep 0.9; adb exec-out screencap -p > shots/50_acilis.png; sleep 2; check "acilis kapaniyor" "$(ui)" "Takip"
 adb shell input keyevent HOME; sleep 1; adb shell input swipe 540 2000 540 400 200; sleep 2; adb exec-out screencap -p > shots/51_simge.png; adb shell input keyevent HOME
 adb logcat -d -b crash > shots/crash.txt
 grep -q $N shots/crash.txt && { echo "HATA cokme var" >> $LOG; FAIL=1; } || echo "OK   cokme yok" >> $LOG

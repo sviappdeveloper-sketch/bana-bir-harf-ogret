@@ -13,12 +13,12 @@ import java.time.ZoneId;
 
 /** Gunluk 10 bilgi (5 tur x 2, slot = tur * 2 + 0/1) ve 5 "Okudun mu?" sorusu (slot 10-14). */
 final class Slots {
-    static final int AYET = 0, WORDS = 1, HADIS = 2, SOZ = 3, TAVSIYE = 4, QURAN = 5, ASK = 6;
-    static final int COUNT = 15, FIRST_ASK = 10, RETRY = 100;
+    static final int AYET = 0, WORDS = 1, HADIS = 2, SOZ = 3, TAVSIYE = 4, QURAN = 5, ASK = 6, HABIT = 7;
+    static final int FIRST_ASK = 10, FIRST_HABIT = 15, COUNT = 18, RETRY = 100;
     static final String[] NAMES = {"Ayet", "5 İngilizce kelime", "Hadis", "Söz", "Tavsiye", "Kur'an"};
-    private static final int[] DEFAULTS = {480, 1020, 600, 1110, 720, 1200, 810, 1260, 900, 1320, 540, 750, 960, 1140, 1290};
+    private static final int[] DEFAULTS = {480, 1020, 600, 1110, 720, 1200, 810, 1260, 900, 1320, 540, 750, 960, 1140, 1290, 1080, 1080, 1080};
 
-    static int type(int slot) { return slot >= FIRST_ASK ? ASK : slot / 2; }
+    static int type(int slot) { return slot >= FIRST_HABIT ? HABIT : slot >= FIRST_ASK ? ASK : slot / 2; }
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("app", Context.MODE_PRIVATE); }
 
@@ -46,6 +46,10 @@ final class Slots {
     }
 
     static void schedule(Context c, int slot) {
+        if (slot >= FIRST_HABIT && Habits.name(c, slot - FIRST_HABIT) == null) {
+            c.getSystemService(AlarmManager.class).cancel(pending(c, slot, slot));
+            return;
+        }
         int m = minutes(c, slot);
         LocalDateTime now = LocalDateTime.now();
         LocalDateTime at = LocalDateTime.of(LocalDate.now(), LocalTime.of(m / 60, m % 60));
@@ -85,8 +89,10 @@ final class Slots {
 
     private static long today() { return LocalDate.now().toEpochDay(); }
 
+    private static String key(int slot) { return slot >= FIRST_HABIT ? "wait" + slot : slot >= FIRST_ASK ? "ask" : "unread"; }
+
     static void setUnread(Context c, int slot) {
-        String k = slot >= FIRST_ASK ? "ask" : "unread";
+        String k = key(slot);
         prefs(c).edit().putInt(k, slot).putLong(k + "Day", today()).commit();
     }
 
@@ -94,13 +100,17 @@ final class Slots {
     static int unread(Context c) {
         SharedPreferences p = prefs(c);
         if (p.getLong("unreadDay", -1) == today() && p.contains("unread")) return p.getInt("unread", -1);
+        for (int i = 0; i < Habits.MAX; i++) {
+            String k = key(FIRST_HABIT + i);
+            if (p.getLong(k + "Day", -1) == today() && Habits.name(c, i) != null && !Habits.done(c, i)) return FIRST_HABIT + i;
+        }
         if (p.getLong("askDay", -1) == today() && p.contains("ask") && Tracker.toAsk(c) >= 0) return p.getInt("ask", -1);
         return -1;
     }
 
     /** Ekrandaki bekleyeni kapatir; baska bekleyen yoksa bildirimi de kaldirir. */
     static void clear(Context c, int slot) {
-        String k = slot >= FIRST_ASK ? "ask" : "unread";
+        String k = key(slot);
         prefs(c).edit().remove(k).remove(k + "Day").commit();
         if (unread(c) < 0) { cancelRetry(c); Notifier.cancel(c); }
     }

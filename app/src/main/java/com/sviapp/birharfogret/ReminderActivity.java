@@ -42,8 +42,9 @@ public class ReminderActivity extends Activity {
     }
 
     private void show(int next) {
+        boolean same = slot == next;
         slot = next;
-        if (Slots.type(next) == type && type != Slots.ASK) return;
+        if (Slots.type(next) == type && (same && type != Slots.ASK || type < Slots.ASK)) return;
         type = Slots.type(next);
         word = 0;
         readyAt = SystemClock.elapsedRealtime() + OPEN_GUARD;
@@ -55,7 +56,7 @@ public class ReminderActivity extends Activity {
         super.onResume();
         int u = Slots.unread(this);
         if (u < 0) { finishAndRemoveTask(); return; } // uygulama icinden okunmus
-        if (Slots.type(u) != type || type == Slots.ASK) show(u);
+        if (u != slot || type == Slots.ASK) show(u);
         readyAt = SystemClock.elapsedRealtime() + OPEN_GUARD;
         root.postDelayed(() -> { if (Slots.unread(this) >= 0) Notifier.post(this, Slots.unread(this), true); }, 300);
     }
@@ -71,15 +72,15 @@ public class ReminderActivity extends Activity {
         long now = SystemClock.elapsedRealtime();
         if (now < readyAt) return; // ekran yeni acildi, yanlislikla dokunmus olabilir
         readyAt = now + TAP_GUARD;
-        if (type == Slots.ASK) return; // soruda yalnizca cevaplar calisir
+        if (type >= Slots.ASK) return; // soruda yalnizca cevaplar calisir
         if (type == Slots.WORDS && word < 4) { word++; render(); return; }
         Tracker.markRead(this, type);
         close();
     }
 
-    private void answer(int asked, boolean read) {
+    private void answer(Runnable save) {
         if (SystemClock.elapsedRealtime() < readyAt) return;
-        if (read) Tracker.markRead(this, asked);
+        save.run();
         close();
     }
 
@@ -91,25 +92,34 @@ public class ReminderActivity extends Activity {
     }
 
     private View askView() {
-        int asked = Math.max(0, Tracker.toAsk(this));
-        int bg = asked == Slots.QURAN ? Look.BG[Slots.AYET] : Look.BG[asked], fg = asked == Slots.QURAN ? Look.FG[Slots.AYET] : Look.FG[asked];
-        int fill = LayoutParams.MATCH_PARENT;
+        if (type == Slots.HABIT) {
+            int i = slot - Slots.FIRST_HABIT;
+            return question(Habits.name(this, i), ElifView.GREEN, ElifView.GOLD, "Yaptım", "Yapmadım",
+                    () -> Habits.mark(this, i, true), () -> Habits.mark(this, i, false));
+        }
+        int asked = Math.max(0, Tracker.toAsk(this)), look = asked == Slots.QURAN ? Slots.AYET : asked;
+        return question(Notifier.question(asked), Look.BG[look], Look.FG[look], "Okudum", "Henüz değil",
+                () -> Tracker.markRead(this, asked), () -> { });
+    }
+
+    private View question(String text, int bg, int fg, String yesText, String noText, Runnable onYes, Runnable onNo) {
+        int fill = LayoutParams.MATCH_PARENT, width = getResources().getDisplayMetrics().widthPixels - Look.dp(this, 48);
         root.setBackgroundColor(bg);
         LinearLayout col = Look.column(this);
-        TextView q = half(Notifier.question(asked), bg, fg);
-        q.setMaxLines(4);
-        Look.autoSize(q, 20, 52, getResources().getDisplayMetrics().widthPixels - Look.dp(this, 48));
+        TextView q = half(text == null ? "" : text, bg, fg);
+        q.setMaxLines(5);
+        Look.autoSize(q, 20, 56, width);
         q.setPadding(q.getPaddingLeft(), top, q.getPaddingRight(), 0);
-        TextView yes = half("Okudum", fg, bg);
-        TextView no = half("Henüz değil", bg, fg);
+        TextView yes = half(yesText, fg, bg);
+        TextView no = half(noText, bg, fg);
         no.setMaxLines(1);
         no.setPadding(no.getPaddingLeft(), 0, no.getPaddingRight(), bottom);
         for (TextView t : new TextView[]{yes, no}) {
-            Look.autoSize(t, 20, 40, getResources().getDisplayMetrics().widthPixels - Look.dp(this, 48));
+            Look.autoSize(t, 20, 40, width);
             t.setFocusable(true);
         }
-        yes.setOnClickListener(v -> answer(asked, true));
-        no.setOnClickListener(v -> answer(asked, false));
+        yes.setOnClickListener(v -> answer(onYes));
+        no.setOnClickListener(v -> answer(onNo));
         col.addView(q, Look.lp(fill, 0, 2));
         col.addView(yes, Look.lp(fill, 0, 1));
         col.addView(no, Look.lp(fill, 0, 1));
@@ -118,7 +128,7 @@ public class ReminderActivity extends Activity {
 
     private void render() {
         root.removeAllViews();
-        root.addView(type == Slots.ASK ? askView() : type == Slots.WORDS ? wordView() : textView());
+        root.addView(type >= Slots.ASK ? askView() : type == Slots.WORDS ? wordView() : textView());
     }
 
     private View wordView() {

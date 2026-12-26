@@ -25,12 +25,14 @@ import org.json.JSONObject;
 
 /** Bugunun bes bilgisi, detaylari ve ayarlar. Gecmis ve gelecek gun yoktur. */
 public class MainActivity extends Activity {
-    private static final int HOME = -1, SETUP = -2, TRACK = -3;
+    private static final int HOME = -1, SETUP = -2, TRACK = -3, PERMS = -4, TIMES = -5, TEST = -6, HABITS = -7;
     private static final int GREEN = ElifView.GREEN, GOLD = ElifView.GOLD, MIST = 0xFFC8E3DB;
-    private static final int INK = 0xFF17211E, SOFT = 0xFF50625D, LINE = 0xFFDDE6E3, PAPER = 0xFFFFFFFF;
+    private static final int INK = 0xFF17211E, SOFT = 0xFF50625D, LINE = 0xFFDDE6E3, TINT = 0xFFE6F1ED, PAPER = 0xFFFFFFFF;
     private static final String[] SHORT = {"Ayet", "Kelimeler", "Hadis", "Söz", "Tavsiye", "Kur'an"};
     /** Tur sirasiyla satir harfleri. */
     private static final String[] HARF = {"\u0622", "Aa", "\u062D", "S", "T", "\u0642"};
+    /** Duzenlenen aliskanligin sirasi; -1 ise liste gorunur. */
+    private int editing = -1, editMinutes;
     private boolean opening;
     private int shownCount = -1;
     private int page = HOME, top, bottom;
@@ -57,7 +59,7 @@ public class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         if (shownDay != LocalDate.now().toEpochDay()) { page = HOME; render(); }
-        else if (page < 0) render();
+        else if (page < 0 && editing < 0) render();
         App.reading = true;
         int u = Slots.unread(this);
         if (u >= 0 && u < Slots.FIRST_ASK && !getIntent().hasExtra("detail")) startActivity(Notifier.screen(this, u));
@@ -73,11 +75,20 @@ public class MainActivity extends Activity {
     }
 
     @SuppressWarnings("deprecation") @Override public void onBackPressed() {
-        if (page == HOME) super.onBackPressed(); else open(HOME);
+        if (page == HOME) super.onBackPressed(); else goBack();
+    }
+
+    /** Ayarlarin alt sayfalari Ayarlar'a, digerleri ana ekrana doner. */
+    private int parent() { return page == PERMS || page == TIMES || page == TEST ? SETUP : HOME; }
+
+    private void goBack() {
+        if (editing >= 0) { open(HABITS); return; }
+        open(parent());
     }
 
     private void open(int p) {
         page = p;
+        editing = -1;
         render();
     }
 
@@ -86,7 +97,7 @@ public class MainActivity extends Activity {
     private void render() {
         shownDay = LocalDate.now().toEpochDay();
         if (page >= 0 && page < Slots.QURAN && !Tracker.isRead(this, page)) Tracker.markRead(this, page); // detayi acan okumustur
-        View v = underBar(page == HOME ? home() : page == SETUP ? setup() : page == TRACK ? track() : page == Slots.QURAN ? quran() : detail(page));
+        View v = underBar(page == HOME ? home() : page == SETUP ? setup() : page == PERMS ? perms() : page == TIMES ? times() : page == TEST ? test() : page == HABITS ? habits() : page == TRACK ? track() : page == Slots.QURAN ? quran() : detail(page));
         OpeningView cover = findViewById(android.R.id.custom);
         if (cover != null) ((android.view.ViewGroup) cover.getParent()).removeView(cover);
         setContentView(v);
@@ -164,11 +175,28 @@ public class MainActivity extends Activity {
         v.setOnClickListener(l);
     }
 
+    /**
+     * Ana ekran tek ekrana sigar ve kaymaz: satirlar sabit, ustteki Elif kalan yere gore boyutlanir.
+     * Yalnizca cok buyuk yazi boyutunda ya da cok kisa ekranda sigmazsa kaydirma devreye girer.
+     */
     private View home() {
         int w = LayoutParams.WRAP_CONTENT, count = Tracker.countToday(this);
+        android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
+        float scale = Math.max(1, dm.scaledDensity / dm.density);
+        int screen = Math.max(getWindow().getDecorView().getHeight(), 0);
+        if (screen == 0) screen = Build.VERSION.SDK_INT >= 30 ? getWindowManager().getCurrentWindowMetrics().getBounds().height() : dm.heightPixels;
+        boolean warn = missing() > 0;
+        int fixed = top + bottom + dp(8 + 48 + 8) + dp(10 + 10 + 52 + 14) + (warn ? dp(56) : 0);
+        int row = Math.round(dp(62) * scale), least = Math.round(dp(52) * scale), hero = screen - fixed - 6 * row;
+        if (hero < dp(170)) { row = Math.max(least, (screen - fixed - dp(170)) / 6); hero = screen - fixed - 6 * row; }
+        hero = Math.max(dp(120), hero);
+        if (hero > dp(270)) { row = Math.min(dp(74), row + (hero - dp(270)) / 6); hero = screen - fixed - 6 * row; }
+
         ScrollView sc = new ScrollView(this);
+        sc.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        sc.setVerticalScrollBarEnabled(false);
         LinearLayout head = Look.column(this);
-        head.setPadding(dp(24), top + dp(8), dp(12), dp(12));
+        head.setPadding(dp(24), top + dp(8), dp(12), dp(8));
 
         LinearLayout bar = new LinearLayout(this);
         bar.setGravity(Gravity.CENTER_VERTICAL);
@@ -179,73 +207,191 @@ public class MainActivity extends Activity {
         gear.setContentDescription("Ayarlar");
         pressable(gear, v -> open(SETUP));
         bar.addView(gear, Look.lp(dp(48), dp(48), 0));
-        head.addView(bar);
+        head.addView(bar, Look.lp(LayoutParams.MATCH_PARENT, dp(48), 0));
 
-        LinearLayout hero = new LinearLayout(this);
-        hero.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout top = new LinearLayout(this);
+        top.setGravity(Gravity.CENTER_VERTICAL);
         ElifView elif = new ElifView(this);
         elif.setContentDescription("Elif, altıda " + count + " dolu");
         elif.show(shownCount < 0 ? -1 : shownCount / 6f, count / 6f);
         shownCount = count;
-        hero.addView(elif, Look.lp(dp(96), dp(264), 0));
+        top.addView(elif, Look.lp(Math.round(hero * .37f), LayoutParams.MATCH_PARENT, 0));
         LinearLayout says = Look.column(this);
-        says.addView(Look.text(this, LocalDate.now().format(DateTimeFormatter.ofPattern("d MMMM EEEE", new Locale("tr"))), 16, MIST, false));
-        says.addView(Look.text(this, count == 0 ? "Bugün henüz okumadın" : count == 6 ? "Bugün hepsini okudun" : "Bugün " + count + " bilgi okudun", 28, PAPER, true), Look.wide(this, 8));
+        boolean tight = hero < dp(190);
+        says.addView(Look.text(this, LocalDate.now().format(DateTimeFormatter.ofPattern("d MMMM EEEE", new Locale("tr"))), 15, MIST, false));
+        says.addView(Look.text(this, count == 0 ? "Bugün henüz okumadın" : count == 6 ? "Bugün hepsini okudun" : "Bugün " + count + " bilgi okudun", tight ? 23 : 28, PAPER, true), Look.wide(this, tight ? 2 : 8));
         says.addView(Look.text(this, count == 6 ? "Elif tamamlandı. Yarın yeniden başlayacak."
-                : count == 0 ? "6 bilgi okuyunca Elif tamamlanacak." : (6 - count) + " bilgi daha okuyunca Elif tamamlanacak.", 17, GOLD, false), Look.wide(this, 10));
+                : count == 0 ? "6 bilgi okuyunca Elif tamamlanacak." : (6 - count) + " bilgi daha okuyunca Elif tamamlanacak.", tight ? 15 : 17, GOLD, false), Look.wide(this, tight ? 4 : 10));
         LinearLayout.LayoutParams sp = Look.lp(0, w, 1);
         sp.leftMargin = dp(20);
         sp.rightMargin = dp(12);
-        hero.addView(says, sp);
-        head.addView(hero, Look.wide(this, 4));
+        top.addView(says, sp);
+        head.addView(top, Look.lp(LayoutParams.MATCH_PARENT, hero, 0));
 
         LinearLayout col = sheet(sc, head);
-        col.setPadding(dp(24), dp(12), dp(24), bottom + dp(16));
-        if (missing() > 0) {
+        col.setPadding(dp(24), dp(10), dp(24), bottom + dp(14));
+        if (warn) {
             TextView t = Look.button(this, "Hatırlatmalar için " + missing() + " izin eksik, aç", GOLD, GREEN);
             t.setTextSize(16);
-            t.setOnClickListener(v -> open(SETUP));
-            col.addView(t, Look.wide(this, 8));
+            t.setMinHeight(0);
+            t.setPadding(dp(12), 0, dp(12), 0);
+            t.setOnClickListener(v -> open(PERMS));
+            LinearLayout.LayoutParams wp = Look.lp(LayoutParams.MATCH_PARENT, dp(48), 0);
+            wp.bottomMargin = dp(8);
+            col.addView(t, wp);
         }
         for (int type : Tracker.ORDER) {
-            LinearLayout row = new LinearLayout(this);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setMinimumHeight(dp(64));
-            TextView harf = Look.text(this, HARF[type], 28, GREEN, true);
+            LinearLayout line = new LinearLayout(this);
+            line.setGravity(Gravity.CENTER_VERTICAL);
+            TextView harf = Look.text(this, HARF[type], 27, GREEN, true);
             harf.setGravity(Gravity.CENTER);
             harf.setLineSpacing(0, 1);
-            harf.setPadding(0, dp(4), 0, dp(10));
+            harf.setPadding(0, dp(2), 0, dp(8));
             harf.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            row.addView(harf, Look.lp(dp(44), w, 0));
+            line.addView(harf, Look.lp(dp(44), w, 0));
             LinearLayout txt = Look.column(this);
-            txt.addView(Look.text(this, SHORT[type], 17, GREEN, true));
-            TextView s = Look.text(this, Notifier.summary(this, type), 15, SOFT, false);
-            s.setSingleLine(true);
-            s.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            txt.addView(s);
+            TextView name = Look.text(this, SHORT[type], 17, GREEN, true), sum = Look.text(this, Notifier.summary(this, type), 15, SOFT, false);
+            name.setLineSpacing(0, 1);
+            sum.setLineSpacing(0, 1);
+            sum.setSingleLine(true);
+            sum.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            txt.addView(name);
+            txt.addView(sum, Look.wide(this, 2));
             LinearLayout.LayoutParams tp = Look.lp(0, w, 1);
             tp.leftMargin = dp(14);
-            row.addView(txt, tp);
+            line.addView(txt, tp);
             if (Tracker.isRead(this, type)) {
-                TextView tick = Look.text(this, "✓", 16, GREEN, true);
-                tick.setGravity(Gravity.CENTER);
-                tick.setLineSpacing(0, 1);
-                tick.setContentDescription("okundu");
-                android.graphics.drawable.GradientDrawable o = new android.graphics.drawable.GradientDrawable();
-                o.setShape(android.graphics.drawable.GradientDrawable.OVAL);
-                o.setColor(GOLD);
-                tick.setBackground(o);
                 LinearLayout.LayoutParams kp = Look.lp(dp(28), dp(28), 0);
                 kp.leftMargin = dp(12);
-                row.addView(tick, kp);
+                line.addView(tick("okundu"), kp);
             }
-            pressable(row, v -> open(type));
-            col.addView(row);
+            pressable(line, v -> open(type));
+            col.addView(line, Look.lp(LayoutParams.MATCH_PARENT, row, 0));
         }
-        TextView track = Look.button(this, "Takibi gör", GREEN, PAPER);
-        track.setTextSize(17);
-        track.setOnClickListener(v -> open(TRACK));
-        col.addView(track, Look.wide(this, 8));
+        LinearLayout foot = new LinearLayout(this);
+        int habits = Habits.count(this);
+        TextView left = Look.button(this, habits == 0 ? "Alışkanlık ekle" : "Alışkanlık " + Habits.doneToday(this) + " / " + habits, TINT, GREEN);
+        TextView right = Look.button(this, "Takip", GREEN, PAPER);
+        for (TextView t : new TextView[]{left, right}) {
+            t.setTextSize(16);
+            t.setMinHeight(0);
+            t.setPadding(dp(8), 0, dp(8), 0);
+            t.setMaxLines(1);
+        }
+        left.setOnClickListener(v -> open(HABITS));
+        right.setOnClickListener(v -> open(TRACK));
+        foot.addView(left, Look.lp(0, dp(52), 1));
+        LinearLayout.LayoutParams rp = Look.lp(0, dp(52), 1);
+        rp.leftMargin = dp(12);
+        foot.addView(right, rp);
+        col.addView(foot, Look.wide(this, 10));
+        return sc;
+    }
+
+    private TextView tick(String says) {
+        TextView t = Look.text(this, "✓", 16, GREEN, true);
+        t.setGravity(Gravity.CENTER);
+        t.setLineSpacing(0, 1);
+        t.setContentDescription(says);
+        android.graphics.drawable.GradientDrawable o = new android.graphics.drawable.GradientDrawable();
+        o.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        o.setColor(GOLD);
+        t.setBackground(o);
+        return t;
+    }
+
+    // --- Aliskanliklar ---
+
+    private View habits() {
+        ScrollView sc = new ScrollView(this);
+        if (editing >= 0) return habitForm(sc);
+        int n = Habits.count(this);
+        LinearLayout col = page(sc, "Alışkanlıklar", n == 0 ? "En fazla 3 alışkanlık ekleyebilirsin" : "Bugün " + n + " alışkanlığın " + Habits.doneToday(this) + " tanesi yapıldı", null);
+        boolean first = true;
+        for (int i = 0; i < Habits.MAX; i++) {
+            final int at = i;
+            if (Habits.name(this, i) == null) continue;
+            if (!first) line(col, 12);
+            boolean done = Habits.done(this, i);
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout txt = Look.column(this);
+            txt.addView(Look.text(this, Habits.name(this, i), 19, GREEN, true));
+            txt.addView(Look.text(this, "Her gün " + Slots.label(this, Slots.FIRST_HABIT + i), 15, SOFT, false));
+            row.addView(txt, Look.lp(0, LayoutParams.WRAP_CONTENT, 1));
+            TextView mark = Look.button(this, done ? "✓ Yaptım" : "Yaptım", done ? GOLD : TINT, GREEN);
+            mark.setTextSize(16);
+            mark.setMinHeight(dp(48));
+            mark.setContentDescription(Habits.name(this, i) + (done ? ", yapıldı. Geri almak için dokun" : ", yaptım olarak işaretle"));
+            mark.setOnClickListener(v -> {
+                Habits.mark(this, at, !done);
+                if (!done) Slots.clear(this, Slots.FIRST_HABIT + at);
+                render();
+            });
+            row.addView(mark);
+            col.addView(row, Look.wide(this, first ? 4 : 12));
+            LinearLayout acts = new LinearLayout(this);
+            TextView edit = Look.text(this, "Düzenle", 16, GREEN, true), del = Look.text(this, "Sil", 16, SOFT, true);
+            for (TextView t : new TextView[]{edit, del}) {
+                t.setGravity(Gravity.CENTER_VERTICAL);
+                t.setMinHeight(dp(48));
+                t.setMinWidth(dp(64));
+                t.setPadding(0, 0, dp(24), 0);
+                acts.addView(t);
+            }
+            pressable(edit, v -> { editing = at; editMinutes = Slots.minutes(this, Slots.FIRST_HABIT + at); render(); });
+            pressable(del, v -> new android.app.AlertDialog.Builder(this)
+                    .setMessage("“" + Habits.name(this, at) + "” silinsin mi? Takip kaydı da silinir.")
+                    .setPositiveButton("Sil", (d, x) -> { Habits.delete(this, at); render(); })
+                    .setNegativeButton("Vazgeç", null).show());
+            col.addView(acts);
+            first = false;
+        }
+        if (n == 0) col.addView(Look.text(this, "Örneğin “Su iç”, “20 dakika yürü” ya da “Annemi ara”. Seçtiğin saatte tam ekran sorarız: Yaptın mı?", 17, INK, false), Look.wide(this, 4));
+        if (n < Habits.MAX) {
+            TextView add = Look.button(this, "Alışkanlık ekle", GREEN, PAPER);
+            add.setOnClickListener(v -> { editing = Habits.free(this); editMinutes = 18 * 60; render(); });
+            col.addView(add, Look.wide(this, 24));
+        } else col.addView(Look.text(this, "En fazla 3 alışkanlık eklenebilir. Yenisi için birini sil.", 15, SOFT, false), Look.wide(this, 20));
+        return sc;
+    }
+
+    private View habitForm(ScrollView sc) {
+        final int at = editing;
+        String old = Habits.name(this, at);
+        LinearLayout col = page(sc, old == null ? "Yeni alışkanlık" : "Alışkanlığı düzenle", null, null);
+        TextView label = Look.text(this, "Adı", 17, GREEN, true);
+        col.addView(label, Look.wide(this, 4));
+        android.widget.EditText name = new android.widget.EditText(this);
+        name.setId(android.R.id.edit);
+        label.setLabelFor(android.R.id.edit);
+        name.setText(old);
+        name.setHint("Su iç");
+        name.setTypeface(Look.font(this, false));
+        name.setTextSize(19);
+        name.setTextColor(INK);
+        name.setHintTextColor(0xFF6B7B76);
+        name.setSingleLine(true);
+        name.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        name.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(40)});
+        name.setMinHeight(dp(56));
+        col.addView(name, Look.wide(this, 4));
+        LinearLayout when = new LinearLayout(this);
+        when.setGravity(Gravity.CENTER_VERTICAL);
+        when.addView(Look.text(this, "Hatırlatma saati", 17, GREEN, true), Look.lp(0, LayoutParams.WRAP_CONTENT, 1));
+        TextView time = chip(clock(editMinutes));
+        time.setOnClickListener(v -> new TimePickerDialog(this, (p, h, m) -> { editMinutes = h * 60 + m; time.setText(clock(editMinutes)); }, editMinutes / 60, editMinutes % 60, true).show());
+        when.addView(time);
+        col.addView(when, Look.wide(this, 20));
+        TextView save = Look.button(this, "Kaydet", GREEN, PAPER);
+        save.setOnClickListener(v -> {
+            String n = name.getText().toString().trim();
+            if (n.isEmpty()) { name.setError("Alışkanlığın adını yaz"); name.requestFocus(); return; }
+            Habits.save(this, at, n, editMinutes);
+            getSystemService(android.view.inputmethod.InputMethodManager.class).hideSoftInputFromWindow(name.getWindowToken(), 0);
+            open(HABITS);
+        });
+        col.addView(save, Look.wide(this, 28));
         return sc;
     }
 
@@ -270,6 +416,17 @@ public class MainActivity extends Activity {
             row.addView(Look.text(this, read ? "✓ Okudu" : Tracker.due(this, t) ? "Okumadı" : "Vakti gelmedi", 17, read ? GREEN : SOFT, read));
             col.addView(row);
         }
+        for (int i = 0; i < Habits.MAX; i++) {
+            if (Habits.name(this, i) == null) continue;
+            boolean done = Habits.done(this, i);
+            int now = java.time.LocalTime.now().getHour() * 60 + java.time.LocalTime.now().getMinute();
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setMinimumHeight(dp(44));
+            row.addView(Look.text(this, Habits.name(this, i), 17, INK, false), Look.lp(0, LayoutParams.WRAP_CONTENT, 1));
+            row.addView(Look.text(this, done ? "✓ Yaptı" : now >= Slots.minutes(this, Slots.FIRST_HABIT + i) ? "Yapmadı" : "Vakti gelmedi", 17, done ? GREEN : SOFT, done));
+            col.addView(row);
+        }
         for (long d = today - 1; d >= first; d--) {
             line(col, 16);
             col.addView(Look.text(this, LocalDate.ofEpochDay(d).format(DateTimeFormatter.ofPattern("d MMMM EEEE", new Locale("tr"))), 18, GREEN, true), Look.wide(this, 16));
@@ -280,8 +437,16 @@ public class MainActivity extends Activity {
             }
             if (yes.length() > 0) col.addView(Look.text(this, "✓ Okudu: " + yes, 16, INK, false), Look.wide(this, 6));
             if (no.length() > 0) col.addView(Look.text(this, "Okumadı: " + no, 16, SOFT, false), Look.wide(this, 4));
+            StringBuilder did = new StringBuilder(), didNot = new StringBuilder();
+            for (int i = 0; i < Habits.MAX; i++) {
+                if (!Habits.existed(this, i, d)) continue;
+                StringBuilder to = Habits.done(this, i, d) ? did : didNot;
+                to.append(to.length() == 0 ? "" : ", ").append(Habits.name(this, i));
+            }
+            if (did.length() > 0) col.addView(Look.text(this, "✓ Yaptı: " + did, 16, INK, false), Look.wide(this, 4));
+            if (didNot.length() > 0) col.addView(Look.text(this, "Yapmadı: " + didNot, 16, SOFT, false), Look.wide(this, 4));
         }
-        col.addView(Look.text(this, "Cevaplanmayanlar okumadı sayılır.", 15, SOFT, false), Look.wide(this, 28));
+        col.addView(Look.text(this, "Cevaplanmayanlar okumadı ya da yapmadı sayılır.", 15, SOFT, false), Look.wide(this, 28));
         return sc;
     }
 
@@ -383,11 +548,11 @@ public class MainActivity extends Activity {
     }
 
     private View back() {
-        TextView b = Look.text(this, "‹ Bugün", 17, GOLD, true);
+        TextView b = Look.text(this, editing >= 0 ? "‹ Alışkanlıklar" : parent() == SETUP ? "‹ Ayarlar" : "‹ Bugün", 17, GOLD, true);
         b.setGravity(Gravity.CENTER_VERTICAL);
         b.setMinHeight(dp(48));
         b.setMinWidth(dp(96));
-        pressable(b, v -> open(HOME));
+        pressable(b, v -> goBack());
         b.setLayoutParams(Look.lp(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, 0));
         return b;
     }
@@ -434,61 +599,111 @@ public class MainActivity extends Activity {
     private int missing() { return (okNotify() ? 0 : 1) + (okFull() ? 0 : 1) + (okOverlay() ? 0 : 1) + (okExact() ? 0 : 1); }
 
     private View setup() {
-        int ink = GREEN;
         ScrollView sc = new ScrollView(this);
-        LinearLayout col = page(sc, "Ayarlar", "İzinler, saatler ve deneme", null);
+        LinearLayout col = page(sc, "Ayarlar", null, null);
+        int miss = missing(), n = Habits.count(this);
+        menu(col, "İzinler", miss == 0 ? "Hepsi açık" : miss + " izin eksik", PERMS, true);
+        menu(col, "Saatler", "Bilgilerin ve soruların saatleri", TIMES, false);
+        menu(col, "Alışkanlıklar", n == 0 ? "Henüz eklenmedi" : n + " / 3 eklendi", HABITS, false);
+        menu(col, "Hatırlatmayı dene", "Tam ekran nasıl göründüğüne bak", TEST, false);
+        return sc;
+    }
 
-        col.addView(Look.text(this, "Tam ekran için izinler", 20, ink, true), Look.wide(this, 4));
+    private void menu(LinearLayout to, String name, String sub, int target, boolean first) {
+        if (!first) line(to, 0);
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(dp(80));
+        LinearLayout txt = Look.column(this);
+        txt.addView(Look.text(this, name, 19, GREEN, true));
+        txt.addView(Look.text(this, sub, 15, SOFT, false));
+        row.addView(txt, Look.lp(0, LayoutParams.WRAP_CONTENT, 1));
+        TextView go = Look.text(this, "›", 26, GREEN, false);
+        go.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        row.addView(go);
+        pressable(row, v -> open(target));
+        to.addView(row);
+    }
+
+    private View perms() {
+        ScrollView sc = new ScrollView(this);
+        LinearLayout col = page(sc, "İzinler", "Hatırlatmaların ekranı kaplaması için", null);
         Uri pkg = Uri.parse("package:" + getPackageName());
-        perm(col, "Bildirim gönderme", "Bilgilerin vaktinde gelmesi için.", okNotify(), v -> {
+        perm(col, "Bildirim", "Bilgiler vaktinde gelsin", okNotify(), v -> {
             if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
             else startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName()));
         });
-        perm(col, "Diğer uygulamaların üzerinde gösterme", "Telefonu kullanırken de ekranı kaplaması için.", okOverlay(),
+        line(col, 14);
+        perm(col, "Üstte gösterme", "Telefonu kullanırken de açılsın", okOverlay(),
                 v -> startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, pkg)));
-        if (Build.VERSION.SDK_INT >= 34) perm(col, "Tam ekran bildirim", "Ekran kilitliyken açılması için.", okFull(),
-                v -> startActivity(new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, pkg)));
-        if (Build.VERSION.SDK_INT >= 31) perm(col, "Tam saatinde çalışma", "Seçtiğin dakikada gelmesi için.", okExact(),
-                v -> startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, pkg)));
-        if (!getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(getPackageName()))
-            perm(col, "Pil kısıtlaması (isteğe bağlı)", "Bildirimler gecikirse listeden bu uygulamayı kısıtlamasız yap.", false,
+        if (Build.VERSION.SDK_INT >= 34) {
+            line(col, 14);
+            perm(col, "Tam ekran", "Ekran kilitliyken açılsın", okFull(),
+                    v -> startActivity(new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, pkg)));
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            line(col, 14);
+            perm(col, "Tam saatinde", "Seçtiğin dakikada gelsin", okExact(),
+                    v -> startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, pkg)));
+        }
+        line(col, 14);
+        perm(col, "Pil kısıtlaması", "Gecikme olursa listeden kısıtlamasız yap", getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(getPackageName()),
                 v -> startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)));
+        return sc;
+    }
 
-        col.addView(Look.text(this, "Saatler", 20, ink, true), Look.wide(this, 36));
+    private View times() {
+        ScrollView sc = new ScrollView(this);
+        LinearLayout col = page(sc, "Saatler", "Değiştirmek için saate dokun", null);
+        LinearLayout head = new LinearLayout(this);
+        head.addView(Look.text(this, "Bilgiler", 18, GREEN, true), Look.lp(0, LayoutParams.WRAP_CONTENT, 1));
+        for (String h : new String[]{"İlk", "Tekrar"}) {
+            TextView t = Look.text(this, h, 15, SOFT, false);
+            t.setGravity(Gravity.CENTER);
+            LinearLayout.LayoutParams p = Look.lp(dp(80), LayoutParams.WRAP_CONTENT, 0);
+            p.leftMargin = dp(8);
+            head.addView(t, p);
+        }
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        col.addView(head);
         for (int t = 0; t < 5; t++) {
             LinearLayout row = new LinearLayout(this);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.addView(Look.text(this, Slots.NAMES[t], 17, INK, false), Look.lp(0, LayoutParams.WRAP_CONTENT, 1));
-            for (int r = 0; r < 2; r++) row.addView(time(t * 2 + r, ink), Look.lp(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, 0));
-            col.addView(row, Look.wide(this, 4));
+            row.addView(Look.text(this, SHORT[t], 17, INK, false), Look.lp(0, LayoutParams.WRAP_CONTENT, 1));
+            for (int r = 0; r < 2; r++) {
+                LinearLayout.LayoutParams p = Look.lp(dp(80), dp(48), 0);
+                p.leftMargin = dp(8);
+                row.addView(time(t * 2 + r), p);
+            }
+            col.addView(row, Look.wide(this, 8));
         }
-
-        col.addView(Look.text(this, "“Okudun mu?” soruları", 17, INK, true), Look.wide(this, 20));
-        for (int i = Slots.FIRST_ASK; i < Slots.COUNT; i++) {
-            LinearLayout row = new LinearLayout(this);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.addView(Look.text(this, (i - Slots.FIRST_ASK + 1) + ". soru", 17, INK, false), Look.lp(0, LayoutParams.WRAP_CONTENT, 1));
-            row.addView(time(i, ink), Look.lp(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, 0));
-            col.addView(row, Look.wide(this, 4));
+        line(col, 20);
+        col.addView(Look.text(this, "“Okudun mu?” soruları", 18, GREEN, true), Look.wide(this, 16));
+        LinearLayout row = new LinearLayout(this);
+        for (int i = Slots.FIRST_ASK; i < Slots.FIRST_HABIT; i++) {
+            LinearLayout.LayoutParams p = Look.lp(0, dp(48), 1);
+            if (i > Slots.FIRST_ASK) p.leftMargin = dp(6);
+            row.addView(time(i), p);
         }
+        col.addView(row, Look.wide(this, 10));
+        return sc;
+    }
 
-        col.addView(Look.text(this, "Şimdi dene", 20, ink, true), Look.wide(this, 36));
-        col.addView(Look.text(this, "Seçtiğin bilgi 10 saniye sonra gelir. Bu sürede ekranı kilitleyebilir ya da başka bir uygulamaya geçebilirsin.", 16, SOFT, false), Look.wide(this, 4));
+    private View test() {
+        ScrollView sc = new ScrollView(this);
+        LinearLayout col = page(sc, "Hatırlatmayı dene", "Dokunduktan 10 saniye sonra gelir", null);
         for (int t = 0; t < 6; t++) {
             final int slot = t * 2; // 5 * 2 = ilk soru
             if (t > 0) line(col, 0);
-            TextView b = Look.text(this, t == 5 ? "Okudun mu? sorusu" : Slots.NAMES[t], 17, GREEN, true);
+            TextView b = Look.text(this, t == 5 ? "“Okudun mu?” sorusu" : SHORT[t], 18, GREEN, true);
             b.setGravity(Gravity.CENTER_VERTICAL);
-            b.setMinHeight(dp(52));
+            b.setMinHeight(dp(60));
             pressable(b, v -> {
-                if (slot >= Slots.FIRST_ASK && Tracker.toAsk(this) < 0) {
-                    android.widget.Toast.makeText(this, "Bugün hepsi okundu, sorulacak bir şey yok", android.widget.Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                Slots.test(this, slot);
-                android.widget.Toast.makeText(this, "10 saniye sonra gelecek", android.widget.Toast.LENGTH_SHORT).show();
+                boolean none = slot >= Slots.FIRST_ASK && Tracker.toAsk(this) < 0;
+                if (!none) Slots.test(this, slot);
+                android.widget.Toast.makeText(this, none ? "Bugün hepsi okundu, sorulacak bir şey yok" : "10 saniye sonra gelecek", android.widget.Toast.LENGTH_SHORT).show();
             });
-            col.addView(b, Look.wide(this, t == 0 ? 8 : 0));
+            col.addView(b);
         }
         return sc;
     }
@@ -502,7 +717,7 @@ public class MainActivity extends Activity {
         row.addView(txt, Look.lp(0, LayoutParams.WRAP_CONTENT, 1));
         if (ok) {
             TextView t = Look.text(this, "Açık", 16, SOFT, false);
-            t.setPadding(dp(20), 0, dp(8), 0);
+            t.setPadding(dp(20), 0, 0, 0);
             row.addView(t);
         } else {
             TextView b = Look.button(this, "Aç", GREEN, PAPER);
@@ -517,10 +732,20 @@ public class MainActivity extends Activity {
         to.addView(row, Look.wide(this, 14));
     }
 
-    private View time(int slot, int ink) {
-        TextView t = Look.button(this, Slots.label(this, slot), 0, ink);
-        t.setPadding(dp(12), 0, dp(12), 0);
+    private static String clock(int m) { return String.format(Locale.ROOT, "%02d.%02d", m / 60, m % 60); }
+
+    private TextView chip(String s) {
+        TextView t = Look.button(this, s, TINT, GREEN);
+        t.setTextSize(16);
         t.setMinHeight(dp(48));
+        t.setMaxLines(1);
+        t.setPadding(dp(4), 0, dp(4), 0);
+        t.setMinWidth(dp(58));
+        return t;
+    }
+
+    private View time(int slot) {
+        TextView t = chip(Slots.label(this, slot));
         t.setOnClickListener(v -> {
             int m = Slots.minutes(this, slot);
             new TimePickerDialog(this, (p, h, mi) -> { Slots.setMinutes(this, slot, h * 60 + mi); t.setText(Slots.label(this, slot)); }, m / 60, m % 60, true).show();

@@ -51,12 +51,12 @@ final class Notifier {
         PendingIntent gone = PendingIntent.getBroadcast(c, 200,
                 new Intent(c, AlarmReceiver.class).putExtra("reposted", true), f);
         int type = Slots.type(slot);
-        boolean ask = type == Slots.ASK;
-        String text = ask ? "Cevaplamak için dokun." : summary(c, type);
+        boolean ask = type >= Slots.ASK;
+        String text = type == Slots.HABIT ? "Bugün yaptın mı?" : ask ? "Cevaplamak için dokun." : summary(c, type);
         Notification.Builder b = new Notification.Builder(c, quiet ? CH_QUIET : CH)
                 .setSmallIcon(R.drawable.ic_b)
                 .setColor(ElifView.GREEN)
-                .setContentTitle(ask ? question(Tracker.toAsk(c)) : title(type))
+                .setContentTitle(type == Slots.HABIT ? Habits.name(c, slot - Slots.FIRST_HABIT) : ask ? question(Tracker.toAsk(c)) : title(type))
                 .setContentText(text)
                 .setStyle(new Notification.BigTextStyle().bigText(text))
                 .setCategory(Notification.CATEGORY_REMINDER)
