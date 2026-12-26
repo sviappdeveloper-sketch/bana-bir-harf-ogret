@@ -130,8 +130,8 @@ public class MainActivity extends Activity {
     private LinearLayout page(ScrollView sc, String title, String sub, String harf) {
         android.widget.FrameLayout head = new android.widget.FrameLayout(this);
         if (harf != null) {
-            TextView big = Look.text(this, harf, 120, ElifView.DIM, true);
-            big.setIncludeFontPadding(false);
+            TextView big = Look.text(this, harf, 100, ElifView.DIM, true);
+            big.setPadding(0, 0, 0, dp(20)); // Arapca harflerin alt ucu satirin disina tasar
             big.setLineSpacing(0, 1);
             big.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             android.widget.FrameLayout.LayoutParams p = new android.widget.FrameLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.END | Gravity.CENTER_VERTICAL);
@@ -213,7 +213,8 @@ public class MainActivity extends Activity {
             row.setMinimumHeight(dp(64));
             TextView harf = Look.text(this, HARF[type], 28, GREEN, true);
             harf.setGravity(Gravity.CENTER);
-            harf.setIncludeFontPadding(false);
+            harf.setLineSpacing(0, 1);
+            harf.setPadding(0, dp(4), 0, dp(10));
             harf.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             row.addView(harf, Look.lp(dp(44), w, 0));
             LinearLayout txt = Look.column(this);
