@@ -31,6 +31,7 @@ final class Books {
     }
 
     static JSONObject info(Context c, String id) {
+        if (Pdfs.is(id)) return Pdfs.info(c, id);
         JSONArray a = all(c);
         for (int i = 0; i < a.length(); i++) if (a.optJSONObject(i).optString("id").equals(id)) return a.optJSONObject(i);
         return null;
@@ -58,7 +59,14 @@ final class Books {
         return id == null || info(c, id) == null ? null : id;
     }
 
+    /** Kalinan bolumun ya da sayfanin adi. */
+    static String placeName(Context c, String id) {
+        int at = Math.max(0, Math.min(chapter(c, id), info(c, id).optInt("chapters") - 1));
+        return Pdfs.is(id) ? "Sayfa " + (at + 1) : chapters(c, id).optJSONObject(at).optString("t");
+    }
+
     static Intent reader(Context c, String id, int chapter) {
+        if (Pdfs.is(id)) return new Intent(c, PdfActivity.class).putExtra("book", id).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         return new Intent(c, ReaderActivity.class).putExtra("book", id).putExtra("chapter", chapter).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
     }
 

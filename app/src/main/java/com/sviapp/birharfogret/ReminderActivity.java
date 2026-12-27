@@ -17,7 +17,7 @@ import org.json.JSONObject;
 /** Ekrani kaplayan bilgi. Dokununca siradaki kelimeye gecer, sonuncuda kapanir. */
 public class ReminderActivity extends Activity {
     private static final long OPEN_GUARD = 1000, TAP_GUARD = 250;
-    private int slot, type, word, top, bottom;
+    private int slot, type, set, word, top, bottom;
     private long readyAt;
     private FrameLayout root;
 
@@ -31,6 +31,7 @@ public class ReminderActivity extends Activity {
         if (b != null) word = b.getInt("word");
         slot = getIntent().getIntExtra("slot", 0);
         type = Slots.type(slot);
+        set = Slots.set(slot);
         render();
         Look.edgeToEdge(this, root, false, (t, bo) -> { if (t != top || bo != bottom) { top = t; bottom = bo; render(); } });
     }
@@ -44,8 +45,9 @@ public class ReminderActivity extends Activity {
     private void show(int next) {
         boolean same = slot == next;
         slot = next;
-        if (Slots.type(next) == type && (same && type != Slots.ASK || Slots.info(type))) return;
+        if (Slots.type(next) == type && Slots.set(next) == set && (same && type != Slots.ASK || Slots.info(type))) return;
         type = Slots.type(next);
+        set = Slots.set(next);
         word = 0;
         readyAt = SystemClock.elapsedRealtime() + OPEN_GUARD;
         render();
@@ -77,7 +79,7 @@ public class ReminderActivity extends Activity {
         readyAt = now + TAP_GUARD;
         if (!Slots.info(type)) return; // soruda yalnizca cevaplar calisir
         if (cards() && word < 4) { word++; render(); return; }
-        Tracker.markRead(this, type);
+        Tracker.markPart(this, type, set);
         close();
     }
 
@@ -104,7 +106,7 @@ public class ReminderActivity extends Activity {
                 new String[]{"Buradan oku", "Kendi kitabımı okudum", "Bugün değil"},
                 new Runnable[]{this::readHere, () -> Tracker.markRead(this, Slots.BOOK), () -> { }});
         int asked = Math.max(0, Tracker.toAsk(this)), look = Look.of(asked);
-        return question(Notifier.question(asked), Look.BG[look], Look.FG[look], "Okudum", "Henüz değil",
+        return question(Notifier.question(this, asked), Look.BG[look], Look.FG[look], "Okudum", "Henüz değil",
                 () -> Tracker.markRead(this, asked), () -> { });
     }
 
@@ -155,7 +157,7 @@ public class ReminderActivity extends Activity {
     }
 
     private View wordView() {
-        JSONObject w = Content.today(this).optJSONArray(type == Slots.RARE ? "rare" : "words").optJSONObject(word);
+        JSONObject w = Content.today(this, set).optJSONArray(type == Slots.RARE ? "rare" : "words").optJSONObject(word);
         int[] pair = Look.PAIRS[type == Slots.RARE ? (word + 2) % 5 : word];
         int a = pair[0], b = pair[1];
         LinearLayout col = Look.column(this);
@@ -193,7 +195,7 @@ public class ReminderActivity extends Activity {
     }
 
     private View textView() {
-        JSONObject o = Content.today(this).optJSONObject(new String[]{"ayet", "", "hadis", "soz", "tavsiye"}[type]);
+        JSONObject o = Content.today(this, set).optJSONObject(new String[]{"ayet", "", "hadis", "soz", "tavsiye"}[type]);
         int fg = Look.FG[type], side = Look.dp(this, 28);
         root.setBackgroundColor(Look.BG[type]);
         LinearLayout col = Look.column(this);

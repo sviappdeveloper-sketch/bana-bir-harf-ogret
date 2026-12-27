@@ -17,6 +17,7 @@ public class AlarmReceiver extends BroadcastReceiver {
             if (slot < 0) { Notifier.cancel(c); return; }
         } else {
             Slots.schedule(c, slot);
+            if (!Slots.active(c, slot)) return;
             if (Slots.type(slot) == Slots.ASK && Tracker.toAsk(c) < 0) return; // hepsi okunmus, sorma
             if (Slots.type(slot) == Slots.HABIT && (Habits.name(c, slot - Slots.FIRST_HABIT) == null || Habits.done(c, slot - Slots.FIRST_HABIT))) return;
             if (Slots.type(slot) == Slots.BOOK && Tracker.isRead(c, Slots.BOOK)) return;

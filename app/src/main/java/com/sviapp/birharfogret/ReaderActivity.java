@@ -1,35 +1,23 @@
 package com.sviapp.birharfogret;
 
-import android.app.Activity;
-import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.SystemClock;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup.LayoutParams;
-import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import java.time.LocalDate;
-import java.util.Locale;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 /** Kitap sayfasi. Gunun 10 dakikasi dolana kadar ustte geri sayar, dolunca "Kitap" okundu sayilir. */
-public class ReaderActivity extends Activity {
-    static final int GOAL = 10 * 60;
-    private static final int GREEN = ElifView.GREEN, GOLD = ElifView.GOLD, INK = 0xFF17211E, PAPER = 0xFFFFFFFF;
-    private final Handler clock = new Handler(Looper.getMainLooper());
+public class ReaderActivity extends TimedActivity {
+    private static final int INK = 0xFF17211E, PAPER = 0xFFFFFFFF;
     private String book;
     private int chapter, top, bottom;
     private float place;
-    private long ticked;
     private ScrollView scroll;
-    private TextView timer;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -52,58 +40,9 @@ public class ReaderActivity extends Activity {
         render();
     }
 
-    @Override protected void onResume() {
-        super.onResume();
-        App.reading = true;
-        ticked = SystemClock.elapsedRealtime();
-        clock.post(tick);
-    }
-
-    @Override protected void onPause() {
-        super.onPause();
-        App.reading = false;
-        clock.removeCallbacks(tick);
-        keep();
-    }
-
-    // --- Geri sayim ---
-
-    private SharedPreferences prefs() { return Slots.prefs(this); }
-
-    private int spent() { return prefs().getLong("readDay", -1) == LocalDate.now().toEpochDay() ? prefs().getInt("readSec", 0) : 0; }
-
-    private final Runnable tick = new Runnable() {
-        @Override public void run() {
-            long now = SystemClock.elapsedRealtime();
-            int sec = (int) ((now - ticked) / 1000);
-            if (sec > 0 && !Tracker.isRead(ReaderActivity.this, Slots.BOOK)) {
-                ticked += sec * 1000L;
-                int total = spent() + sec;
-                prefs().edit().putLong("readDay", LocalDate.now().toEpochDay()).putInt("readSec", total).apply();
-                if (total >= GOAL) finishGoal();
-            }
-            showTime();
-            clock.postDelayed(this, 1000);
-        }
-    };
-
-    private void finishGoal() {
-        Tracker.markRead(this, Slots.BOOK);
-        Slots.clear(this, Slots.BOOK_SLOT);
-        android.widget.Toast.makeText(this, "10 dakika doldu. Bugün okudun, istersen devam et.", android.widget.Toast.LENGTH_LONG).show();
-    }
-
-    private void showTime() {
-        boolean done = Tracker.isRead(this, Slots.BOOK);
-        int left = Math.max(0, GOAL - spent());
-        timer.setText(done ? "✓ Okundu" : String.format(Locale.ROOT, "%02d:%02d", left / 60, left % 60));
-        if (done) getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        else getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-    }
-
     // --- Yer ---
 
-    private void keep() {
+    @Override void keep() {
         if (scroll == null) return;
         int range = scroll.getChildAt(0).getHeight() - scroll.getHeight();
         if (scroll.getHeight() > 0) place = range > 0 ? Math.min(1, scroll.getScrollY() / (float) range) : 0;
@@ -119,25 +58,12 @@ public class ReaderActivity extends Activity {
 
     // --- Gorunum ---
 
-    private int dp(float v) { return Look.dp(this, v); }
-
     private float size() { return prefs().getFloat("readerSize", 19); }
 
     private void resize(float by) {
         keep();
         prefs().edit().putFloat("readerSize", Math.max(15, Math.min(32, size() + by))).apply();
         render();
-    }
-
-    private TextView tool(String s, String says, View.OnClickListener l) {
-        TextView t = Look.text(this, s, 17, PAPER, true);
-        t.setGravity(Gravity.CENTER);
-        t.setMinWidth(dp(48));
-        t.setMinHeight(dp(48));
-        t.setContentDescription(says);
-        t.setFocusable(true);
-        t.setOnClickListener(l);
-        return t;
     }
 
     private void render() {
@@ -149,19 +75,10 @@ public class ReaderActivity extends Activity {
 
         LinearLayout root = Look.column(this);
         root.setBackgroundColor(PAPER);
-        LinearLayout bar = new LinearLayout(this);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setBackgroundColor(GREEN);
-        bar.setPadding(dp(8), top + dp(4), dp(8), dp(4));
-        bar.addView(tool("‹", "Kapat", v -> finish()));
-        timer = Look.text(this, "", 18, GOLD, true);
-        timer.setFontFeatureSettings("tnum");
-        timer.setGravity(Gravity.CENTER_VERTICAL);
-        bar.addView(timer, Look.lp(0, LayoutParams.WRAP_CONTENT, 1));
+        LinearLayout bar = bar(top);
         bar.addView(tool("A−", "Yazıyı küçült", v -> resize(-2)));
         bar.addView(tool("A+", "Yazıyı büyüt", v -> resize(2)));
-        bar.addView(tool("Not", "Not al", v -> Notes.edit(this, null, title + ", " + part,
-                () -> android.widget.Toast.makeText(this, "Notlara eklendi", android.widget.Toast.LENGTH_SHORT).show())));
+        bar.addView(noteTool(title + ", " + part));
         root.addView(bar);
 
         scroll = new ScrollView(this);

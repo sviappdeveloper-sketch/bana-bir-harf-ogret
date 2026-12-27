@@ -11,7 +11,10 @@ import org.json.JSONObject;
 final class Content {
     private static JSONArray days;
 
-    static synchronized JSONObject today(Context c) {
+    static JSONObject today(Context c) { return today(c, 0); }
+
+    /** Bugunun k. takimi (gunluk miktar 2 ya da 3 katsa 0'dan buyuk olur). */
+    static synchronized JSONObject today(Context c, int k) {
         try {
             if (days == null) {
                 InputStream in = c.getAssets().open("content.json");
@@ -21,14 +24,20 @@ final class Content {
                 in.close();
                 days = new JSONObject(out.toString("UTF-8")).getJSONArray("days");
             }
-            return days.getJSONObject(indexFor(LocalDate.now().toEpochDay(), Slots.startDay(c), days.length()));
+            return days.getJSONObject(Math.floorMod(position(c) + k, days.length()));
         } catch (Exception e) {
             throw new IllegalStateException(e);
         }
     }
 
-    static int indexFor(long today, long start, int count) {
-        return (int) Math.floorMod(today - start, (long) count);
+    /** Icerikteki yer: her gun, o gunku miktar kadar ilerler. */
+    static synchronized int position(Context c) {
+        android.content.SharedPreferences p = Slots.prefs(c);
+        long today = LocalDate.now().toEpochDay(), day = p.getLong("posDay", -1);
+        if (day == today) return p.getInt("pos", 0);
+        int pos = day < 0 ? (int) (today - Slots.startDay(c)) : p.getInt("pos", 0) + (int) (today - day) * Slots.level(c);
+        p.edit().putInt("pos", pos).putLong("posDay", today).putInt("lvl" + today, Slots.level(c)).commit();
+        return pos;
     }
 
     private Content() {}

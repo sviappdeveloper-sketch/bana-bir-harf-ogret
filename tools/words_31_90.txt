@@ -1,0 +1,300 @@
+Station|steyşın|isim|İstasyon|The station is near the river.|İstasyon nehrin yakınında.
+Allow|ılau|fiil|İzin vermek|Smoking is not allowed.|Sigara içmeye izin verilmez.
+Friendly|frendli|sıfat|Cana yakın|Our neighbours are friendly.|Komşularımız cana yakın.
+Boat|bout|isim|Tekne|The boat is small.|Tekne küçük.
+Wind|vind|isim|Rüzgâr|The wind is very strong.|Rüzgâr çok sert.
+Forbid|fırbid|fiil|Yasaklamak|The law forbids it.|Kanun bunu yasaklıyor.
+Brave|breyv|sıfat|Cesur|The brave girl saved the cat.|Cesur kız kediyi kurtardı.
+Hard|hard|sıfat|Zor, sert|The bed is too hard.|Yatak çok sert.
+Feed|fiid|fiil|Beslemek|She feeds the birds every day.|Her gün kuşları besler.
+Break|breyk|fiil|Kırmak|Don't break the glass.|Bardağı kırma.
+Summer|samır|isim|Yaz|We swim every summer.|Her yaz yüzeriz.
+Horse|hors|isim|At|The horse is drinking water.|At su içiyor.
+Knife|nayf|isim|Bıçak|Be careful with the knife.|Bıçağa dikkat et.
+Airport|erport|isim|Havalimanı|We arrived at the airport early.|Havalimanına erken vardık.
+Spring|spring|isim|İlkbahar|Flowers open in spring.|Çiçekler ilkbaharda açar.
+Danger|deyncır|isim|Tehlike|There is no danger here.|Burada tehlike yok.
+Use|yuuz|fiil|Kullanmak|May I use your phone?|Telefonunu kullanabilir miyim?
+Expensive|ikspensiv|sıfat|Pahalı|That car is too expensive.|O araba çok pahalı.
+Market|markıt|isim|Pazar, çarşı|I buy fruit at the market.|Meyveyi pazardan alırım.
+Breakfast|brekfıst|isim|Kahvaltı|I never skip breakfast.|Kahvaltıyı asla atlamam.
+Solve|salv|fiil|Çözmek|We solved it together.|Birlikte çözdük.
+Rice|rays|isim|Pirinç, pilav|We had rice and beans.|Pilav ve fasulye yedik.
+Sheep|şiip|isim|Koyun|The sheep are on the hill.|Koyunlar tepede.
+Medicine|medisın|isim|İlaç|Take this medicine after dinner.|Bu ilacı akşam yemeğinden sonra al.
+Age|eyc|isim|Yaş|We are the same age.|Aynı yaştayız.
+Write|rayt|fiil|Yazmak|Write your name here.|Adını buraya yaz.
+Grass|gres|isim|Çimen|Don't walk on the grass.|Çimlere basmayın.
+Forget|fırget|fiil|Unutmak|Don't forget your keys.|Anahtarlarını unutma.
+Spend|spend|fiil|Harcamak|Don't spend all your time online.|Bütün vaktini internette harcama.
+Kitchen|kiçın|isim|Mutfak|She is in the kitchen.|O mutfakta.
+Find|faynd|fiil|Bulmak|I can't find my glasses.|Gözlüğümü bulamıyorum.
+Pure|pyuır|sıfat|Saf, temiz|The mountain air is pure.|Dağ havası temizdir.
+Goal|goul|isim|Hedef|Set a small goal.|Küçük bir hedef koy.
+History|histıri|isim|Tarih|I like history books.|Tarih kitaplarını severim.
+Afraid|ıfreyd|sıfat|Korkmuş|She is afraid of dogs.|Köpeklerden korkar.
+Month|mant|isim|Ay (takvim)|I start work next month.|Gelecek ay işe başlıyorum.
+Sentence|sentıns|isim|Cümle|Read this sentence aloud.|Bu cümleyi yüksek sesle oku.
+Thought|tot|isim|Düşünce|That is a kind thought.|Bu nazik bir düşünce.
+Busy|bizi|sıfat|Meşgul|I am busy this morning.|Bu sabah meşgulüm.
+Leave|liiv|fiil|Ayrılmak, bırakmak|We leave early tomorrow.|Yarın erken ayrılıyoruz.
+Field|fiild|isim|Tarla, alan|The farmer is in the field.|Çiftçi tarlada.
+Moment|moumınt|isim|An|Enjoy this moment.|Bu anın tadını çıkar.
+Weather|vedır|isim|Hava durumu|The weather is nice today.|Hava bugün güzel.
+Mountain|mauntın|isim|Dağ|The mountain is covered with snow.|Dağ karla kaplı.
+Test|test|isim|Sınav|The test was easy.|Sınav kolaydı.
+Fire|fayır|isim|Ateş, yangın|We sat around the fire.|Ateşin etrafında oturduk.
+Follow|falou|fiil|Takip etmek|Follow me, please.|Beni takip edin lütfen.
+Moon|muun|isim|Ay (gök)|The moon is full tonight.|Bu gece dolunay var.
+Salt|solt|isim|Tuz|Add a little salt.|Biraz tuz ekle.
+Letter box|ledır baks|isim|Posta kutusu|Check the letter box.|Posta kutusuna bak.
+Buy|bay|fiil|Satın almak|I want to buy a book.|Bir kitap satın almak istiyorum.
+Author|otır|isim|Yazar|Who is the author of this book?|Bu kitabın yazarı kim?
+Love|lav|fiil|Sevmek|I love my family.|Ailemi seviyorum.
+Poem|poım|isim|Şiir|He read us a poem.|Bize bir şiir okudu.
+Story|stori|isim|Hikâye|Tell me a story.|Bana bir hikâye anlat.
+Half|hef|isim|Yarım|Half of the class is here.|Sınıfın yarısı burada.
+Ear|iır|isim|Kulak|My ear hurts.|Kulağım ağrıyor.
+Animal|enimıl|isim|Hayvan|Which animal do you like?|Hangi hayvanı seversin?
+Safe|seyf|sıfat|Güvenli|You are safe here.|Burada güvendesin.
+Leaf|liif|isim|Yaprak|A yellow leaf fell down.|Sarı bir yaprak düştü.
+Fix|fiks|fiil|Tamir etmek|Can you fix my bike?|Bisikletimi tamir edebilir misin?
+Village|vilıc|isim|Köy|My grandfather lives in a village.|Dedem köyde yaşıyor.
+Invite|invayt|fiil|Davet etmek|She invited me to dinner.|Beni yemeğe davet etti.
+Machine|mışiin|isim|Makine|This machine makes coffee.|Bu makine kahve yapıyor.
+Must|mast|yardımcı fiil|Zorunda olmak|You must wear a seat belt.|Emniyet kemeri takmak zorundasın.
+Hour|auır|isim|Saat (süre)|I waited half an hour.|Yarım saat bekledim.
+Beach|biiç|isim|Sahil|The beach is empty in winter.|Sahil kışın boştur.
+Child|çayld|isim|Çocuk|Every child is special.|Her çocuk özeldir.
+Past|pest|isim|Geçmiş|We learn from the past.|Geçmişten ders alırız.
+Key|kii|isim|Anahtar|Where is the key?|Anahtar nerede?
+Cheap|çiip|sıfat|Ucuz|This shop is cheap.|Bu dükkân ucuz.
+Offer|ofır|fiil|Teklif etmek|He offered me his seat.|Bana yerini teklif etti.
+Tired|tayırd|sıfat|Yorgun|I am tired after work.|İşten sonra yorgunum.
+Narrow|nerou|sıfat|Dar|The street is narrow.|Sokak dar.
+Sad|sed|sıfat|Üzgün|Why are you sad?|Neden üzgünsün?
+Straight|streyt|zarf|Düz|Go straight for two minutes.|İki dakika düz git.
+Apple|epıl|isim|Elma|This apple is sweet.|Bu elma tatlı.
+Candle|kendıl|isim|Mum|Light a candle.|Bir mum yak.
+Tool|tuul|isim|Alet|Keep your tools clean.|Aletlerini temiz tut.
+Lazy|leyzi|sıfat|Tembel|I feel lazy on Sundays.|Pazarları tembelleşirim.
+Between|bitviin|edat|Arasında|Sit between us.|Aramıza otur.
+Bicycle|baysikıl|isim|Bisiklet|He goes to school by bicycle.|Okula bisikletle gider.
+Lesson|lesın|isim|Ders|The lesson starts at nine.|Ders dokuzda başlıyor.
+Bag|beg|isim|Çanta|My bag is under the table.|Çantam masanın altında.
+Journey|cörni|isim|Yolculuk|It was a long journey.|Uzun bir yolculuktu.
+Ready|redi|sıfat|Hazır|Dinner is ready.|Yemek hazır.
+Dream|driim|isim|Rüya, hayal|I had a strange dream.|Garip bir rüya gördüm.
+Pull|pul|fiil|Çekmek|Pull the rope.|İpi çek.
+News|nyuuz|isim|Haber|I have good news.|İyi bir haberim var.
+Rule|ruul|isim|Kural|Learn the rules first.|Önce kuralları öğren.
+Noise|noyz|isim|Gürültü|What is that noise?|O gürültü ne?
+Coat|kout|isim|Palto|Hang your coat here.|Paltonu buraya as.
+Clock|klak|isim|Duvar saati|The clock has stopped.|Saat durmuş.
+Create|krieyt|fiil|Oluşturmak, ortaya çıkarmak|She creates beautiful things.|Güzel şeyler ortaya çıkarır.
+Celebrate|selıbreyt|fiil|Kutlamak|We celebrate together.|Birlikte kutlarız.
+Doctor|daktır|isim|Doktor|You should see a doctor.|Bir doktora görünmelisin.
+Sun|san|isim|Güneş|The sun rises in the east.|Güneş doğudan doğar.
+Accept|iksept|fiil|Kabul etmek|I accept your apology.|Özrünü kabul ediyorum.
+Push|puş|fiil|İtmek|Push the door.|Kapıyı it.
+Heavy|hevi|sıfat|Ağır|This box is heavy.|Bu kutu ağır.
+Country|kantri|isim|Ülke|Which country are you from?|Hangi ülkedensin?
+Sister|sistır|isim|Kız kardeş|My sister is a nurse.|Kız kardeşim hemşire.
+Distance|distıns|isim|Uzaklık|What is the distance to the city?|Şehre uzaklık ne kadar?
+Feel|fiil|fiil|Hissetmek|I feel better now.|Şimdi daha iyi hissediyorum.
+Colour|kalır|isim|Renk|What colour is your car?|Araban ne renk?
+Milk|milk|isim|Süt|The milk is fresh.|Süt taze.
+Soul|soul|isim|Ruh|Music is good for the soul.|Müzik ruha iyi gelir.
+Pass|pes|fiil|Geçmek|She passed the exam.|Sınavı geçti.
+Path|pet|isim|Patika, yol|This path goes to the lake.|Bu patika göle gider.
+Newspaper|nyuuzpeypır|isim|Gazete|My father reads the newspaper.|Babam gazete okur.
+Quiet|kuayıt|sıfat|Sessiz|The library is quiet.|Kütüphane sessiz.
+Hand|hend|isim|El|Give me your hand.|Elini ver.
+Nurse|nörs|isim|Hemşire|The nurse was very kind.|Hemşire çok nazikti.
+King|king|isim|Kral|The king built this castle.|Bu kaleyi kral yaptırdı.
+Left|left|isim|Sol|Turn left at the corner.|Köşeden sola dön.
+Carry|keri|fiil|Taşımak|He carried the bags.|Çantaları taşıdı.
+Taste|teyst|fiil|Tadına bakmak|Taste the soup first.|Önce çorbanın tadına bak.
+Memory|memıri|isim|Hafıza, anı|I have good memories of school.|Okuldan güzel anılarım var.
+Cloud|klaud|isim|Bulut|There is not a cloud in the sky.|Gökyüzünde tek bulut yok.
+Thirsty|törsti|sıfat|Susamış|The children are thirsty.|Çocuklar susadı.
+Call|kol|fiil|Aramak, çağırmak|Call me when you arrive.|Varınca beni ara.
+Climb|klaym|fiil|Tırmanmak|We climbed the hill.|Tepeye tırmandık.
+Empty|empti|sıfat|Boş|The bottle is empty.|Şişe boş.
+Map|mep|isim|Harita|Can you show me on the map?|Haritada gösterebilir misin?
+Nature|neyçır|isim|Doğa|We must protect nature.|Doğayı korumalıyız.
+Island|aylınd|isim|Ada|We took a boat to the island.|Adaya tekneyle gittik.
+Careful|kerfıl|sıfat|Dikkatli|Be careful on the stairs.|Merdivende dikkatli ol.
+Pay|pey|fiil|Ödemek|Can I pay by card?|Kartla ödeyebilir miyim?
+Holiday|halidey|isim|Tatil, bayram|Where did you go on holiday?|Tatilde nereye gittin?
+Mean|miin|fiil|Anlamına gelmek|What do you mean?|Ne demek istiyorsun?
+Flag|fleg|isim|Bayrak|The flag is red and white.|Bayrak kırmızı beyazdır.
+Example|igzempıl|isim|Örnek|Give me an example.|Bana bir örnek ver.
+Often|ofın|zarf|Sık sık|We often eat together.|Sık sık birlikte yeriz.
+Send|send|fiil|Göndermek|Send me a message.|Bana mesaj gönder.
+Picture|pikçır|isim|Resim|This picture is very old.|Bu resim çok eski.
+Develop|dıvelıp|fiil|Geliştirmek|He develops mobile apps.|Mobil uygulama geliştirir.
+Eye|ay|isim|Göz|Close your eyes.|Gözlerini kapat.
+Same|seym|sıfat|Aynı|We go to the same school.|Aynı okula gidiyoruz.
+Ticket|tikıt|isim|Bilet|I lost my ticket.|Biletimi kaybettim.
+Useful|yuusfıl|sıfat|Faydalı|That was useful advice.|Faydalı bir öğüttü.
+New|nyuu|sıfat|Yeni|I need a new phone.|Yeni bir telefona ihtiyacım var.
+Worry|vöri|fiil|Endişelenmek|Don't worry about it.|Bunun için endişelenme.
+Sleep|sliip|fiil|Uyumak|I sleep eight hours.|Sekiz saat uyurum.
+Year|yiır|isim|Yıl|Happy new year!|Yeni yılın kutlu olsun!
+Cry|kray|fiil|Ağlamak|The baby is crying.|Bebek ağlıyor.
+Wear|ver|fiil|Giymek|I wear a hat in summer.|Yazın şapka takarım.
+Message|mesıc|isim|Mesaj|There is a message for you.|Sana bir mesaj var.
+Shy|şay|sıfat|Utangaç|He is shy with new people.|Yeni insanlara karşı utangaçtır.
+Try|tray|fiil|Denemek|Try one more time.|Bir kez daha dene.
+Sit|sit|fiil|Oturmak|Sit down, please.|Oturun lütfen.
+Driver|drayvır|isim|Şoför|The driver was careful.|Şoför dikkatliydi.
+Wood|vud|isim|Tahta, odun|The table is made of wood.|Masa tahtadan yapılmış.
+Culture|kalçır|isim|Kültür|Food is part of our culture.|Yemek kültürümüzün parçasıdır.
+Win|vin|fiil|Kazanmak|We won the match.|Maçı kazandık.
+Library|laybreri|isim|Kütüphane|I study at the library.|Kütüphanede çalışırım.
+Future|fyuuçır|isim|Gelecek|Think about your future.|Geleceğini düşün.
+Never|nevır|zarf|Asla|Never give up.|Asla vazgeçme.
+Earth|ört|isim|Dünya, toprak|The Earth goes around the Sun.|Dünya Güneş'in etrafında döner.
+Possible|pasıbıl|sıfat|Mümkün|Is it possible to change it?|Bunu değiştirmek mümkün mü?
+Fruit|fruut|isim|Meyve|Eat fruit every day.|Her gün meyve ye.
+Lamp|lemp|isim|Lamba|Turn off the lamp.|Lambayı kapat.
+Dark|dark|sıfat|Karanlık|It gets dark early in winter.|Kışın hava erken kararır.
+Behind|bihaynd|edat|Arkasında|The garden is behind the house.|Bahçe evin arkasında.
+Ugly|agli|sıfat|Çirkin|It is an ugly building.|Çirkin bir bina.
+Glass|gles|isim|Cam, bardak|A glass of water, please.|Bir bardak su lütfen.
+Bridge|bric|isim|Köprü|We crossed the bridge on foot.|Köprüyü yürüyerek geçtik.
+Sick|sik|sıfat|Hasta|He is sick today.|Bugün hasta.
+Museum|myuuziım|isim|Müze|The museum is free on Sundays.|Müze pazarları ücretsiz.
+Freedom|friidım|isim|Özgürlük|Freedom is precious.|Özgürlük değerlidir.
+Sing|sing|fiil|Şarkı söylemek|They sing very well.|Çok güzel şarkı söylüyorlar.
+Move|muuv|fiil|Hareket etmek, taşınmak|We moved last year.|Geçen yıl taşındık.
+Snow|snou|isim|Kar|Children play in the snow.|Çocuklar karda oynuyor.
+Enjoy|incoy|fiil|Keyif almak|Enjoy your meal!|Afiyet olsun!
+Imagine|imecin|fiil|Hayal etmek|Imagine a world without war.|Savaşsız bir dünya hayal et.
+Discover|diskavır|fiil|Keşfetmek|We discovered a small beach.|Küçük bir sahil keşfettik.
+Law|lo|isim|Kanun|Everyone must obey the law.|Herkes kanuna uymalı.
+Bee|bii|isim|Arı|The bee is on the flower.|Arı çiçeğin üstünde.
+Practice|prektis|isim|Alıştırma|Practice makes you better.|Alıştırma seni geliştirir.
+Lose|luuz|fiil|Kaybetmek|Don't lose your ticket.|Biletini kaybetme.
+War|vor|isim|Savaş|The war ended in 1945.|Savaş 1945'te bitti.
+Sell|sel|fiil|Satmak|They sell fresh milk.|Taze süt satıyorlar.
+Fail|feyl|fiil|Başarısız olmak|It is okay to fail sometimes.|Bazen başarısız olmak normaldir.
+Permission|pırmişın|isim|İzin|Ask for permission first.|Önce izin iste.
+Warm|vorm|sıfat|Ilık, sıcak|Wear a warm coat.|Sıcak tutan bir palto giy.
+Paint|peynt|fiil|Boyamak|We painted the door green.|Kapıyı yeşile boyadık.
+Soon|suun|zarf|Yakında|I will see you soon.|Yakında görüşürüz.
+Slow|slou|sıfat|Yavaş|The internet is slow today.|İnternet bugün yavaş.
+Stone|stoun|isim|Taş|He sat on a stone.|Bir taşın üstüne oturdu.
+Season|siizın|isim|Mevsim|Spring is my favourite season.|En sevdiğim mevsim ilkbahar.
+Fall|fol|fiil|Düşmek|Don't fall on the ice.|Buzda düşme.
+City|siti|isim|Şehir|Istanbul is a big city.|İstanbul büyük bir şehir.
+Save|seyv|fiil|Biriktirmek, kurtarmak|I save money for a trip.|Gezi için para biriktiriyorum.
+Old|ould|sıfat|Eski, yaşlı|This is an old photo.|Bu eski bir fotoğraf.
+Title|taytıl|isim|Başlık|I forgot the title.|Başlığını unuttum.
+Different|difrınt|sıfat|Farklı|We are different but equal.|Farklıyız ama eşitiz.
+Winter|vintır|isim|Kış|Winter is cold here.|Burada kış soğuktur.
+Body|badi|isim|Vücut|Water is good for the body.|Su vücuda iyi gelir.
+Show|şou|fiil|Göstermek|Show me the way.|Bana yolu göster.
+Corner|kornır|isim|Köşe|The bank is on the corner.|Banka köşede.
+Lead|liid|fiil|Yönetmek, öncülük etmek|She leads a small team.|Küçük bir ekibi yönetiyor.
+Count|kaunt|fiil|Saymak|Count to ten slowly.|Yavaşça ona kadar say.
+Fast|fest|sıfat|Hızlı|He is a fast runner.|O hızlı bir koşucudur.
+Chance|çens|isim|Şans, fırsat|Give me one more chance.|Bana bir şans daha ver.
+Sugar|şugır|isim|Şeker|No sugar in my tea, please.|Çayıma şeker koymayın lütfen.
+Minute|minıt|isim|Dakika|Wait a minute, please.|Bir dakika bekleyin lütfen.
+Polite|pılayt|sıfat|Kibar|Be polite to everyone.|Herkese karşı kibar ol.
+Sea|sii|isim|Deniz|The sea is blue today.|Deniz bugün mavi.
+Full|ful|sıfat|Dolu|The bus was full.|Otobüs doluydu.
+Exercise|eksırsayz|isim|Egzersiz|Exercise is good for the heart.|Egzersiz kalbe iyi gelir.
+Problem|prablım|isim|Sorun|Every problem has a solution.|Her sorunun bir çözümü vardır.
+Thankful|tenkfıl|sıfat|Şükran dolu|I am thankful for my family.|Ailem için şükran doluyum.
+Wish|viş|isim|Dilek|Make a wish.|Bir dilek tut.
+Throw|trou|fiil|Atmak|Throw the ball to me.|Topu bana at.
+Stay|stey|fiil|Kalmak|Stay with us tonight.|Bu gece bizde kal.
+Young|yang|sıfat|Genç|The teacher is very young.|Öğretmen çok genç.
+Lake|leyk|isim|Göl|The lake is frozen.|Göl donmuş.
+Hold|hould|fiil|Tutmak|Hold my hand.|Elimi tut.
+Health|helt|isim|Sağlık|Health comes first.|Önce sağlık gelir.
+Bring|bring|fiil|Getirmek|Bring your umbrella.|Şemsiyeni getir.
+Window|vindou|isim|Pencere|Please open the window.|Lütfen pencereyi aç.
+Visit|vizit|fiil|Ziyaret etmek|We visit our grandmother on Sundays.|Pazarları büyükannemizi ziyaret ederiz.
+Farmer|farmır|isim|Çiftçi|The farmer wakes up early.|Çiftçi erken kalkar.
+Hot|hat|sıfat|Sıcak|The tea is very hot.|Çay çok sıcak.
+Early bird|örli börd|deyim|Erken kalkan kişi|My mother is an early bird.|Annem erken kalkan biridir.
+Table|teybıl|isim|Masa|The keys are on the table.|Anahtarlar masanın üstünde.
+Plate|pleyt|isim|Tabak|Put the plate on the table.|Tabağı masaya koy.
+Shadow|şedou|isim|Gölge|The tree gives a long shadow.|Ağacın uzun bir gölgesi var.
+Energy|enırci|isim|Enerji|Breakfast gives me energy.|Kahvaltı bana enerji verir.
+Soldier|solcır|isim|Asker|His son is a soldier.|Oğlu asker.
+Language|lengvıc|isim|Dil|Which languages do you speak?|Hangi dilleri konuşuyorsun?
+Notice|noutis|fiil|Fark etmek|Did you notice the change?|Değişikliği fark ettin mi?
+Run|ran|fiil|Koşmak|I run in the park.|Parkta koşarım.
+Tea|tii|isim|Çay|Would you like some tea?|Biraz çay ister misin?
+Castle|kesıl|isim|Kale|The castle is on a hill.|Kale bir tepenin üstünde.
+Explain|ikspleyn|fiil|Açıklamak|Can you explain it again?|Tekrar açıklayabilir misin?
+Shop|şap|isim|Dükkân|The shop closes at eight.|Dükkân sekizde kapanıyor.
+Important|importınt|sıfat|Önemli|Sleep is important.|Uyku önemlidir.
+Cold|kould|sıfat|Soğuk|My hands are cold.|Ellerim soğuk.
+Job|cab|isim|İş, meslek|She found a new job.|Yeni bir iş buldu.
+Refuse|rifyuuz|fiil|Reddetmek|She refused the money.|Parayı reddetti.
+Hurry|höri|fiil|Acele etmek|Hurry, the train is leaving!|Acele et, tren kalkıyor!
+Protect|prıtekt|fiil|Korumak|Trees protect the soil.|Ağaçlar toprağı korur.
+Border|bordır|isim|Sınır|They live near the border.|Sınıra yakın yaşıyorlar.
+Blessing|blesing|isim|Nimet, bereket|Rain is a blessing.|Yağmur bir nimettir.
+Mirror|mirır|isim|Ayna|She looked in the mirror.|Aynaya baktı.
+Pocket|pakıt|isim|Cep|My phone is in my pocket.|Telefonum cebimde.
+Draw|dro|fiil|Çizmek|Draw a circle.|Bir daire çiz.
+Hospital|haspitıl|isim|Hastane|The hospital is close.|Hastane yakın.
+Customer|kastımır|isim|Müşteri|The customer is waiting.|Müşteri bekliyor.
+Jump|camp|fiil|Zıplamak|The cat jumped on the wall.|Kedi duvarın üstüne zıpladı.
+Arrive|ırayv|fiil|Varmak|The bus arrives at six.|Otobüs altıda varıyor.
+Hide|hayd|fiil|Saklamak|The cat hides under the bed.|Kedi yatağın altına saklanır.
+Voice|voys|isim|Ses (insan)|She has a soft voice.|Yumuşak bir sesi var.
+Meet|miit|fiil|Tanışmak, buluşmak|Nice to meet you.|Tanıştığımıza memnun oldum.
+Rest|rest|fiil|Dinlenmek|You need to rest.|Dinlenmen gerek.
+Flower|flauır|isim|Çiçek|I bought flowers for my mother.|Anneme çiçek aldım.
+Team|tiim|isim|Takım|Our team is strong.|Takımımız güçlü.
+Street|striit|isim|Cadde, sokak|The street is quiet tonight.|Sokak bu gece sessiz.
+Beautiful|byuutifıl|sıfat|Güzel|What a beautiful garden!|Ne güzel bir bahçe!
+Always|olveyz|zarf|Her zaman|She always tells the truth.|Her zaman doğruyu söyler.
+Uncle|ankıl|isim|Amca, dayı|My uncle lives in Ankara.|Amcam Ankara'da yaşıyor.
+Evening|iivning|isim|Akşam|We walk in the evening.|Akşamları yürürüz.
+Laugh|lef|fiil|Gülmek|He always makes me laugh.|Beni hep güldürür.
+Guest|gest|isim|Misafir|We have guests tonight.|Bu akşam misafirimiz var.
+Wide|vayd|sıfat|Geniş|The river is wide here.|Nehir burada geniş.
+Shoe|şuu|isim|Ayakkabı|My shoes are wet.|Ayakkabılarım ıslak.
+Late|leyt|sıfat|Geç|Sorry, I am late.|Kusura bakma, geciktim.
+Finish|finiş|fiil|Bitirmek|Finish your homework first.|Önce ödevini bitir.
+Egg|eg|isim|Yumurta|I eat an egg every morning.|Her sabah bir yumurta yerim.
+Lonely|lounli|sıfat|Yalnız|He felt lonely in the new city.|Yeni şehirde kendini yalnız hissetti.
+Page|peyc|isim|Sayfa|Turn to the next page.|Sonraki sayfaya geç.
+School|skuul|isim|Okul|My school is near my house.|Okulum evime yakın.
+Hungry|hangri|sıfat|Aç|Are you hungry?|Aç mısın?
+Cook|kuk|fiil|Yemek pişirmek|My father cooks on Fridays.|Babam cumaları yemek yapar.
+Tradition|trıdişın|isim|Gelenek|It is an old tradition.|Bu eski bir gelenek.
+Price|prays|isim|Fiyat|What is the price of this?|Bunun fiyatı ne?
+Loud|laud|sıfat|Yüksek sesli|The music is too loud.|Müziğin sesi çok yüksek.
+Meeting|miiting|isim|Toplantı|The meeting is at ten.|Toplantı saat onda.
+Sometimes|samtaymz|zarf|Bazen|Sometimes I walk to work.|Bazen işe yürürüm.
+Ice|ays|isim|Buz|There is ice on the road.|Yolda buz var.
+Receive|risiiv|fiil|Almak|I received your letter.|Mektubunu aldım.
+Accident|eksidınt|isim|Kaza|He had a small accident.|Küçük bir kaza geçirdi.
+Miss|mis|fiil|Özlemek, kaçırmak|I miss my old friends.|Eski arkadaşlarımı özlüyorum.
+Chair|çer|isim|Sandalye|This chair is comfortable.|Bu sandalye rahat.
+Honey|hani|isim|Bal|This honey is from Rize.|Bu bal Rize'den.
+Forest|forıst|isim|Orman|We walked through the forest.|Ormanın içinden yürüdük.
+Complete|kımpliit|fiil|Tamamlamak|Complete the sentence.|Cümleyi tamamla.
+Week|viik|isim|Hafta|I read one book a week.|Haftada bir kitap okurum.
+Correct|kırekt|sıfat|Doğru|Your answer is correct.|Cevabın doğru.
+Welcome|velkım|ünlem|Hoş geldin|Welcome to our home.|Evimize hoş geldin.
+Skill|skil|isim|Beceri|Cooking is a useful skill.|Yemek yapmak faydalı bir beceridir.
+Fish|fiş|isim|Balık|We had fish for dinner.|Akşam yemeğinde balık yedik.
+Office|ofis|isim|Ofis|He works in an office.|Bir ofiste çalışıyor.
+Autumn|otım|isim|Sonbahar|Leaves fall in autumn.|Yapraklar sonbaharda dökülür.
+Wrong|rong|sıfat|Yanlış|I took the wrong bus.|Yanlış otobüse bindim.
+Join|coyn|fiil|Katılmak|Would you like to join us?|Bize katılmak ister misin?
+Travel|trevıl|fiil|Seyahat etmek|I love to travel by train.|Trenle seyahat etmeyi severim.
+Catch|keç|fiil|Yakalamak|He caught the ball.|Topu yakaladı.
+Game|geym|isim|Oyun|Let's play a game.|Haydi bir oyun oynayalım.
+Number|nambır|isim|Sayı, numara|What is your phone number?|Telefon numaran ne?

@@ -52,11 +52,11 @@ final class Notifier {
                 new Intent(c, AlarmReceiver.class).putExtra("reposted", true), f);
         int type = Slots.type(slot);
         boolean ask = !Slots.info(type);
-        String text = type == Slots.BOOK ? "İstersen buradan oku." : type == Slots.HABIT ? "Bugün yaptın mı?" : ask ? "Cevaplamak için dokun." : summary(c, type);
+        String text = type == Slots.BOOK ? "İstersen buradan oku." : type == Slots.HABIT ? "Bugün yaptın mı?" : ask ? "Cevaplamak için dokun." : summary(c, type, Slots.set(slot));
         Notification.Builder b = new Notification.Builder(c, quiet ? CH_QUIET : CH)
                 .setSmallIcon(R.drawable.ic_b)
                 .setColor(ElifView.GREEN)
-                .setContentTitle(type == Slots.BOOK ? "10 dakika kitap oku" : type == Slots.HABIT ? Habits.name(c, slot - Slots.FIRST_HABIT) : ask ? question(Tracker.toAsk(c)) : title(type))
+                .setContentTitle(type == Slots.BOOK ? "10 dakika kitap oku" : type == Slots.HABIT ? Habits.name(c, slot - Slots.FIRST_HABIT) : ask ? question(c, Tracker.toAsk(c)) : title(type))
                 .setContentText(text)
                 .setStyle(new Notification.BigTextStyle().bigText(text))
                 .setCategory(Notification.CATEGORY_REMINDER)
@@ -71,15 +71,16 @@ final class Notifier {
 
     static void cancel(Context c) { c.getSystemService(NotificationManager.class).cancel(ID); }
 
-    static String question(int type) {
+    static String question(Context c, int type) {
+        int n = Slots.level(c);
         switch (type) {
-            case Slots.QURAN: return "Bugün Kur'an okudun mu?";
+            case Slots.QURAN: return n > 1 ? "Bugün " + n + " sayfa Kur'an okudun mu?" : "Bugün Kur'an okudun mu?";
             case Slots.RARE: return "Bugünün nadir kelimelerini okudun mu?";
-            case Slots.AYET: return "Bugünün ayetini okudun mu?";
+            case Slots.AYET: return n > 1 ? "Bugünün ayetlerini okudun mu?" : "Bugünün ayetini okudun mu?";
             case Slots.WORDS: return "Bugünün kelimelerini okudun mu?";
-            case Slots.HADIS: return "Bugünün hadisini okudun mu?";
-            case Slots.SOZ: return "Bugünün sözünü okudun mu?";
-            default: return "Bugünün tavsiyesini okudun mu?";
+            case Slots.HADIS: return n > 1 ? "Bugünün hadislerini okudun mu?" : "Bugünün hadisini okudun mu?";
+            case Slots.SOZ: return n > 1 ? "Bugünün sözlerini okudun mu?" : "Bugünün sözünü okudun mu?";
+            default: return n > 1 ? "Bugünün tavsiyelerini okudun mu?" : "Bugünün tavsiyesini okudun mu?";
         }
     }
 
@@ -88,9 +89,9 @@ final class Notifier {
         return type == Slots.WORDS ? "Bugünün 5 kelimesi" : "Günün " + new String[]{"ayeti", "", "hadisi", "sözü", "tavsiyesi"}[type];
     }
 
-    static String summary(Context c, int type) {
-        if (type == Slots.QURAN) return Quran.label(c, Tracker.page(c));
-        JSONObject d = Content.today(c);
+    static String summary(Context c, int type, int k) {
+        if (type == Slots.QURAN) return Quran.label(c, Tracker.pageNow(c));
+        JSONObject d = Content.today(c, k);
         switch (type) {
             case Slots.AYET: return d.optJSONObject("ayet").optString("text");
             case Slots.HADIS: return d.optJSONObject("hadis").optString("text");

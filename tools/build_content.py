@@ -27,9 +27,9 @@ def hadis(c, no, start, end, text, ref, yorum, uygula):
     t = re.sub("[\u200e\u200f\"]", "", hd[c][no])
     t = re.sub(r"\s+", " ", t)
     # Hareke sirasi kaynaktan kaynaga degisir: harekesiz ara, harekeli kes.
-    bare = lambda x: re.sub("[\u064b-\u0652\u0670]", "", x)
+    bare = lambda x: re.sub("[\u064b-\u0652\u0670]", "", x).translate(str.maketrans("أإآى", "اااي"))
     pos = [k for k, ch in enumerate(t) if bare(ch)]
-    b = "".join(t[k] for k in pos)
+    b = bare(t)
     i0 = b.index(bare(start))
     j0 = b.index(bare(end), i0) + len(bare(end))
     i, j = pos[i0], pos[j0] if j0 < len(pos) else len(t)
@@ -234,15 +234,18 @@ days = [
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "days_08_30.py"), encoding="utf-8").read())
 days += more
-assert len(days) == 30 and all(len(d["words"]) == 5 for d in days)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "days_31_90.py"), encoding="utf-8").read())
+assert len(AY) == len(HD) == len(SZ) == len(TV) == 60, (len(AY), len(HD), len(SZ), len(TV))
+assert len(days) == 90 and all(len(d["words"]) == 5 for d in days)
 allw = [x["en"].lower() for d in days for x in d["words"]]
-assert len(set(allw)) == 150, [x for x in set(allw) if allw.count(x) > 1]
+assert len(set(allw)) == 450, [x for x in set(allw) if allw.count(x) > 1]
 for key in ("ayet", "hadis"):
     refs = [d[key]["ref"] for d in days]
-    assert len(set(refs)) == 30, refs
-assert len({d["soz"]["text"] for d in days}) == len({d["tavsiye"]["title"] for d in days}) == 30
+    assert len(set(refs)) == 90, [r for r in refs if refs.count(r) > 1]
+assert len({d["soz"]["text"] for d in days}) == len({d["tavsiye"]["title"] for d in days}) == 90
 rare = [l.split("|") for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rare_words.txt"), encoding="utf-8").read().strip().split("\n")]
-assert len({r[0] for r in rare}) == 150 and all(len(r) == 3 for r in rare)
+rare += extra("rare_31_90.txt")
+assert len({r[0] for r in rare}) == 450 and all(len(r) == 3 for r in rare)
 for i, d in enumerate(days):
     d["rare"] = [dict(en=a, tr=b, s=[dict(en=c, tr="")]) for a, b, c in rare[i * 5:i * 5 + 5]]
 json.dump(dict(days=days), open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

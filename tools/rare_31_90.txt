@@ -1,0 +1,300 @@
+Mütalaa|Dikkatle okuma, görüş|Her akşam iki saat mütalaa ederdi.
+Destur|İzin|Destur isteyip içeri girdi.
+Gurbet|Yabancı yer|Yıllarca gurbette çalıştı.
+Mukayese|Karşılaştırma|İki eseri mukayese etti.
+Mekruh|Hoş görülmeyen|İsraf mekruh sayılır.
+İstisna|Kural dışı olan|Bu kuralın istisnası yok.
+Metruk|Terk edilmiş|Metruk bir ev buldular.
+Muteber|Güvenilir, saygın|Muteber bir kaynaktan öğrendi.
+Akis|Yansıma|Ayın akisi suya düştü.
+İştiyak|Güçlü özlem|Bayramı iştiyakla bekledi.
+Hudut|Sınır|Sabrın da bir hududu var.
+Mülahaza|Düşünme, düşünce|Mülahazalarını yazıyla bildirdi.
+Hulus|İçtenlik, saflık|Hulus ile yapılan iş güzeldir.
+Keşmekeş|Karışıklık|Trafik keşmekeşinden kurtulduk.
+Amade|Hazır|Her türlü yardıma amadeyiz.
+Muzip|Şakacı|Muzip bir gülüşü vardı.
+Hüner|Ustalık|El işinde büyük hüneri var.
+İlave|Ekleme|Çorbaya biraz su ilave et.
+İkaz|Uyarı|Son ikazı dinlemedi.
+Hürmet|Saygı|Büyüklerine hürmet ederdi.
+İrtibat|Bağlantı|Ailesiyle irtibatı kesmedi.
+Mücadele|Uğraşma, savaşım|Hastalıkla mücadele etti.
+Haşmet|Görkem|Dağların haşmeti büyüleyiciydi.
+İdame|Sürdürme|Hayatını köyde idame ettirdi.
+İane|Yardım, bağış|Okul için iane toplandı.
+Meşru|Yasaya, hakka uygun|Bu onun meşru hakkıdır.
+Beis|Sakınca|Burada oturmamda bir beis var mı?
+Muvakkat|Geçici|Muvakkat bir çözüm buldular.
+İzdiham|Kalabalık, yığılma|Kapıda izdiham yaşandı.
+Murat|İstek, dilek|Allah muradını versin.
+Gayya|İçinden çıkılmaz yer|Borçları gayya kuyusuna döndü.
+Cesamet|Büyüklük, irilik|Çınarın cesameti herkesi şaşırtır.
+İstikrar|Kararlılık, denge|Başarının sırrı istikrardır.
+Fıtrat|Yaratılış|İyilik onun fıtratında var.
+İptidai|İlkel, ilk|İptidai aletlerle çalıştılar.
+Himaye|Koruma|Yetim çocukları himayesine aldı.
+Mevhum|Var sanılan, gerçekte olmayan|Mevhum bir korkuya kapıldı.
+Mükrim|İkram eden, konuksever|Mükrim ev sahibi bizi aç bırakmadı.
+Mahsul|Ürün|Bu yıl mahsul bol.
+Ezeli|Başlangıcı olmayan|İki takımın ezelî rekabeti sürüyor.
+Muavenet|Yardım|Komşular muavenet etti.
+Fahri|Karşılıksız yapılan, onursal|Kütüphanede fahri olarak çalışıyor.
+Bidayet|Başlangıç|İşin bidayetinde herkes hevesliydi.
+Mabet|Tapınak, ibadet yeri|Eski bir mabedin kalıntıları bulundu.
+Melul|Üzgün, boynu bükük|Melul melul yüzüne baktı.
+Dirayet|Beceri ve kavrayış|İşi dirayetle yönetti.
+Hâdise|Olay|Hâdise dün gece yaşandı.
+Memba|Kaynak|Dağdaki membadan su içtik.
+Maada|Başka, dışında|Bundan maada bir isteğim yok.
+İntizam|Düzen|Odasındaki intizam dikkat çekti.
+Derman|Çare, güç|Derdine derman arıyor.
+İstiklal|Bağımsızlık|İstiklal uğruna savaştılar.
+Baki|Sürekli, kalan|Dostluğumuz bakidir.
+Haysiyet|Onur|Haysiyetine düşkün bir insandı.
+Hüküm|Karar, yargı|Dinlemeden hüküm verme.
+Meşakkatli|Zorlu|Meşakkatli bir yolculuktu.
+Mamur|Bayındır|Mamur bir kasabaya vardık.
+Kerim|Cömert, ulu|Kerim bir gönlü vardı.
+İhsan|Bağış, iyilik|İhsanı bol bir insandı.
+Medyun|Borçlu|Size şükran medyunuyum.
+Mesnet|Dayanak|İddiasının mesnedi yok.
+Evvelemirde|İlk olarak|Evvelemirde kapıyı onaralım.
+Habaset|Kötülük|Bu işte bir habaset sezdi.
+Cemil|Güzel|Bu cemil davranışı unutulmaz.
+Elan|Hâlâ, şu anda|Eski dükkân elan açık.
+Müsavi|Eşit|Paylar müsavi dağıtıldı.
+Hicran|Ayrılık acısı|Mektubu hicran doluydu.
+Buhran|Bunalım|Ülke büyük bir buhran geçirdi.
+Muasır|Çağdaş|Muasır dünyayı yakından izledi.
+Hasıl|Ortaya çıkan|Konuşmadan bir anlaşma hasıl oldu.
+Gufran|Bağışlama|Ramazan gufran ayıdır.
+Havi|İçeren|Üç bölümü havi bir kitaptır.
+İstihsal|Üretim|Bu ovada pamuk istihsal edilir.
+Istırap|Acı|Istırabını sessizce çekti.
+Enfes|Çok güzel|Enfes bir çorba içtik.
+Muvafık|Uygun|Bu saat bana muvafıktır.
+Mefkûre|Ülkü|Bir mefkûre uğruna yaşadı.
+Belagat|Güzel ve etkili söz söyleme|Belagatiyle salonu susturdu.
+Hüsran|Beklediğini bulamama acısı|Maç hüsranla bitti.
+İstirham|Rica|Bir istirhamım var.
+Münzevi|İnsanlardan uzak yaşayan|Dağ evinde münzevi yaşadı.
+Maruzat|Sunulan istek|Bir maruzatım var efendim.
+Mümbit|Verimli|Mümbit topraklarda yetişti.
+İskân|Yerleştirme|Göçmenler köye iskân edildi.
+Müracaat|Başvuru|Belediyeye müracaat etti.
+Mütevazı|Alçakgönüllü|Mütevazı bir evde yaşadılar.
+Maarif|Eğitim işleri|Maarif için ömrünü verdi.
+Münferit|Tek başına, ayrı|Bu münferit bir olaydır.
+Merhamet|Acıma|Merhameti yüzünden okunurdu.
+İfrat|Aşırılık|Yemekte ifrattan kaçındı.
+İmtiyaz|Ayrıcalık|Kimseye imtiyaz tanınmadı.
+Gaile|Dert, sıkıntılı iş|Taşınma gailesi bitti.
+Füsun|Büyü|Gecenin füsununa kapıldı.
+İstikamet|Yön, doğruluk|Aynı istikamette yürüdüler.
+Hamaset|Yiğitlik|Hamaset dolu bir şiir okudu.
+Mürekkep|Birleşmiş, yazı boyası|Heyet beş kişiden mürekkepti.
+Mevzu|Konu|Mevzuyu değiştirdi.
+Fuzuli|Gereksiz|Fuzuli harcamaları kestiler.
+Islah|Düzeltme, iyileştirme|Dere yatağı ıslah edildi.
+Kubbe|Yarım küre biçimli örtü|Caminin kubbesi yenilendi.
+İnkişaf|Gelişme|Çocuğun yeteneği kısa sürede inkişaf etti.
+Hâlis|Katışıksız, saf|Hâlis zeytinyağı aldık.
+Huşu|Saygı dolu iç sessizlik|Namazını huşu içinde kıldı.
+İbret|Olaydan çıkarılan ders|Bu olaydan ibret aldı.
+Kâmil|Olgun, eksiksiz|Kâmil insan az konuşur.
+Mağrur|Kendini beğenmiş, gururlu|Mağrur bir tavırla geçti.
+Muallim|Öğretmen|Köyün ilk muallimiydi.
+Halel|Zarar, bozulma|Dostluğumuza halel gelmesin.
+Hüzün|İç kapanıklığı, keder|Sonbahar insana hüzün verir.
+Mutedil|Ilımlı|Mutedil bir iklimi var.
+Manidar|Anlamlı|Manidar bir bakış attı.
+Lafügüzaf|Boş söz|Bu anlattıkların lafügüzaf.
+Meleke|Alışkanlıkla kazanılan yatkınlık|Yazdıkça meleke kazandı.
+İkamet|Oturma|Üsküdar'da ikamet ediyor.
+Muhal|Olamaz, imkânsız|Bir günde bitirmek muhaldir.
+Eser|Ortaya konan ürün, iz|Yorgunluktan eser kalmadı.
+Bahis|Konu|O bahsi hiç açmadı.
+Cefa|Sıkıntı, eziyet|Çok cefa çekti ama yılmadı.
+Derkenar|Sayfa kenarına yazılan not|Dedemin kitabı derkenarlarla dolu.
+Katre|Damla|Bir katre su yetti.
+Acul|Aceleci|Acul davranıp yanlış karar verdi.
+İsabet|Yerinde olma, denk gelme|Erken çıkmakla isabet ettin.
+İnsaf|Acıma ve hakça davranma|İnsafı olan böyle söylemez.
+Mehabet|Büyüklük ve saygı uyandırma|Caminin mehabeti etkileyiciydi.
+Hazin|Üzüntü veren|Hazin bir hikâye anlattı.
+İrfan|Bilme, derin anlayış|İlim ve irfan sahibi biriydi.
+Emsal|Benzer, örnek|Bu eserin emsali yok.
+Atıf|Gönderme, yöneltme|Yazısında eski bir kitaba atıf yaptı.
+İhtiras|Aşırı istek|İhtirası gözünü kör etti.
+Müşkül|Güç, zor|Beni müşkül durumda bıraktı.
+Mustarip|Sıkıntı çeken|Uykusuzluktan mustaripti.
+Bigâne|İlgisiz, yabancı|Olan bitene bigâne kalamadı.
+Cüret|Cesaret, ataklık|Buna cüret edecek kimse yoktu.
+Mücerret|Soyut|Mücerret bir konuyu kolay anlattı.
+Mazbut|Düzenli, derli toplu|Mazbut bir hayat sürdü.
+Asude|Sakin, dingin|Asude bir koyda denize girdik.
+Âlicenap|Cömert ve onurlu|Âlicenap komşumuz herkese yardım eder.
+Faraza|Diyelim ki|Faraza yağmur yağdı, ne yapacağız?
+Dehliz|Dar ve uzun geçit|Kalenin altında bir dehliz var.
+Fikriyat|Düşünceler bütünü|Dönemin fikriyatını inceledi.
+Cazip|Çekici|Teklif oldukça cazipti.
+Hasret|Özlem|Yıllar süren hasret bitti.
+Müşterek|Ortak|Müşterek bir karar aldılar.
+İçtimai|Toplumsal|İçtimai hayat hızla değişti.
+Kadim|Eski, başlangıcı eskiye giden|Mardin kadim bir şehirdir.
+Behre|Pay, nasip|Musikiden behresi olan bir aileydi.
+Erbap|Bir işin ustası|Ahşap işinin erbabıydı.
+Muğlak|Anlaşılması güç|Muğlak bir cevap verdi.
+Azade|Serbest, kurtulmuş|Dertten azade bir gün geçirdik.
+Kesafet|Yoğunluk|Sisin kesafeti yolu kapattı.
+Ezcümle|Kısacası, örneğin|Ezcümle, işin çoğu bitti.
+Keder|Üzüntü|Kederini içine attı.
+Menfaat|Çıkar, yarar|Menfaat için dost olmadı.
+Hitam|Son|Toplantı saat beşte hitam buldu.
+Mukaddime|Ön söz, giriş|Kitabın mukaddimesini okudu.
+Müspet|Olumlu|Müspet bir cevap aldı.
+Muhakeme|Akıl yürütme, yargılama|Muhakemesi kuvvetli biriydi.
+Atıl|İşlemeyen, tembel|Atıl duran makineyi çalıştırdılar.
+İfa|Yerine getirme|Görevini eksiksiz ifa etti.
+Mükedder|Kederli|Mükedder bir hâlde eve döndü.
+Fevri|Düşünmeden yapılan|Fevri bir karar verdi.
+Gark|Batma, boğulma|Oda ışığa gark oldu.
+Masun|Korunmuş|Eser yangından masun kaldı.
+Güruh|Topluluk (küçümseyerek)|Bağıran bir güruh yaklaştı.
+Mani|Engel|Bir mani çıkmazsa geliriz.
+Hulya|Tatlı hayal|Denize bakıp hulyalara daldı.
+Müessir|Etkili|Müessir bir konuşma yaptı.
+Ekseriyet|Çoğunluk|Karar ekseriyetle alındı.
+Kavi|Güçlü|Kavi bir duvar ördüler.
+Hodbin|Bencil|Hodbin insan yalnız kalır.
+Minval|Biçim, yol|Günler bu minval üzere geçti.
+Müsamaha|Hoş görme|Küçük hatalara müsamaha gösterdi.
+Maksat|Amaç|Maksadımız kimseyi kırmak değil.
+Hatırşinas|Hatır bilen|Hatırşinas insan bayramda büyüklerini arar.
+Münasip|Uygun|Münasip bir zamanda konuşalım.
+Mahal|Yer|Buna mahal vermeyelim.
+Memnuniyet|Sevinç, hoşnutluk|Sizi görmek memnuniyet verdi.
+Muhteva|İçerik|Kitabın muhtevası zengin.
+Ehil|Usta, yetkin|İşi ehline vermek gerekir.
+Hususi|Özel|Hususi bir mesele konuştular.
+Mahrem|Gizli, özel|Mahrem konuları açmadı.
+Mutlak|Kesin, sınırsız|Mutlak bir sessizlik vardı.
+Muamma|Bilmece, anlaşılmaz şey|Ortadan kayboluşu hâlâ muamma.
+Halavet|Tatlılık|Sesindeki halavet hepimizi susturdu.
+Muhteşem|Görkemli|Muhteşem bir tören yapıldı.
+İzhar|Gösterme|Sevgisini izhar etmekten çekinmedi.
+İlham|Esin|Şiirin ilhamını denizden aldı.
+İndî|Kişisel görüşe dayanan|Bu indî bir yorumdur.
+İffet|Namus, ahlak temizliği|İffet ve edep öğütlerdi.
+İtina|Özen|Fidanları itinayla dikti.
+Haslet|Yaratılıştan gelen iyi özellik|Dürüstlük onun güzel hasletidir.
+Mahdut|Sınırlı|Vaktimiz mahduttur.
+Arif|Bilgili ve sezgili|Arif olan sözün gerisini anlar.
+İcra|Yapma, yerine getirme|Eseri ustalıkla icra etti.
+İntiba|İzlenim|İlk intibaı çok iyiydi.
+Mürüvvet|İyilikseverlik, evlat sevinci|Çocuklarının mürüvvetini gördü.
+Muhafaza|Koruma|Fotoğrafları özenle muhafaza etti.
+Hezeyan|Saçmalama, sayıklama|Ateşten hezeyana başladı.
+Kasıt|Bilerek yapma|Sözünde kasıt yoktu.
+Minnet|İyiliğe karşı borçluluk duygusu|Size minnet duyuyorum.
+Ameliye|İşlem|Bu uzun bir ameliyedir.
+İltimas|Kayırma|İşe iltimasla girmedi.
+Muharrir|Yazar|Gazetenin genç muharriri oldu.
+Fasıla|Ara, kesinti|Yağmur fasılasız yağdı.
+Kudret|Güç|Kudreti yettiğince yardım etti.
+Celbetmek|Çekmek|Vitrindeki halı dikkatimi celbetti.
+Matem|Yas|Bütün köy mateme büründü.
+Mukaddes|Kutsal|Vatan mukaddestir.
+İkmal|Tamamlama|Eksikleri ikmal ettiler.
+Fazilet|Erdem|Doğruluk büyük bir fazilettir.
+Aşina|Tanıdık, bildik|Bu ses bana aşina geldi.
+Arbede|Kavga, gürültülü kargaşa|Pazar yerinde arbede çıktı.
+Kelam-ı kibar|Büyüklerin özlü sözü|Bu bir kelam-ı kibardır.
+İnsicam|Tutarlılık|Yazının insicamı bozulmuş.
+Musibet|Ansızın gelen felaket|Bir musibet bin nasihatten yeğdir.
+Cehdetmek|Çok çalışmak|Okumak için cehdetti.
+Mihnet|Sıkıntı|Çok mihnet çekti.
+Kanaat|Yetinme, düşünce|Kanaat tükenmez bir hazinedir.
+Bedihî|Apaçık|Suyun önemi bedihîdir.
+Mihrak|Odak|Bütün ilginin mihrakıydı.
+İstihza|Alay|Sesinde bir istihza vardı.
+Dirlik|Huzur, geçim|Evde dirlik düzen vardı.
+Hengâme|Gürültü, patırtı|Bayram hengâmesi bitti.
+Badire|Tehlikeli, zor durum|Büyük bir badire atlattılar.
+Muntazam|Düzenli|Muntazam bir el yazısı vardı.
+Mezcetmek|Birbirine katmak|Eskiyle yeniyi mezcetti.
+İhtiyat|İleriyi düşünerek davranma|İhtiyatı elden bırakma.
+İcabet|Çağrıya uyma|Davete icabet etti.
+İltica|Sığınma|Fırtınada bir mağaraya iltica ettiler.
+Mesut|Mutlu|Mesut bir yuva kurdular.
+İcazet|İzin, onay|Hocasından icazet aldı.
+Ahval|Durumlar, hâller|Köyün ahvalini sordu.
+İhtilaf|Anlaşmazlık|Aralarındaki ihtilaf çözüldü.
+Bühtan|Asılsız suçlama|Bu söylenen düpedüz bühtandır.
+Basiret|Gerçeği görme gücü|Basiretli bir yönetici önceden önlem alır.
+Menzil|Varılacak yer|Akşam olmadan menzile ulaştılar.
+Muhtelif|Çeşitli|Muhtelif renklerde ipler aldı.
+Güzergâh|Yol, geçilecek yer|Otobüsün güzergâhı değişti.
+Efdal|Daha üstün, daha iyi|Gizli yapılan iyilik efdaldir.
+Medeniyet|Uygarlık|Bu topraklarda nice medeniyet kuruldu.
+Meram|İstek, anlatılmak istenen|Meramını iki cümleyle anlattı.
+Dûçar|Uğramış, tutulmuş|Ağır bir derde dûçar oldu.
+İmar|Bayındır duruma getirme|Şehri yeniden imar ettiler.
+Liyakat|Uygunluk, yeterlik|Görev liyakate göre verilmeli.
+Bihaber|Habersiz|Değişiklikten bihaber yola çıktı.
+Abes|Boş, gereksiz|Bu saatte aramak abes olur.
+İnfial|Kızgınlık|Karar halkta infial uyandırdı.
+Miskin|Uyuşuk, çok tembel|Miskin miskin oturma.
+Muhatap|Kendisine söz söylenen|Bu sorunun muhatabı ben değilim.
+Meçhul|Bilinmeyen|Mektubun yazarı meçhul.
+Mesken|Ev, konut|Bu vadi kartallara mesken olmuş.
+Kıyas|Karşılaştırma|Kendini başkasıyla kıyas etme.
+Hissiyat|Duygular|Hissiyatını saklamadan yazdı.
+Esasen|Aslında, zaten|Esasen o da gelmek istemiyordu.
+Alâmet|Belirti|Kara bulut yağmurun alâmetidir.
+Fevkalade|Olağanüstü|Fevkalade bir manzaraydı.
+Mucip|Gerektiren|Bu hata cezayı mucip değil.
+Layık|Değer, uygun|Bu ödüle layıktı.
+Bezgin|Bıkmış|Bezgin bir hâlde eve döndü.
+Maruf|Bilinen, tanınan|Maruf bir hattattı.
+Afaki|Dayanaksız, gerçekle ilgisiz|Afaki sözlerle vakit geçirdiler.
+Heyula|Korkunç hayal|Karanlıkta bir heyula gördüğünü sandı.
+Bedbin|Kötümser|Bedbin olma, işler düzelir.
+İzale|Giderme|Lekeyi izale etmek zor oldu.
+İkrar|Açıkça söyleme|Hatasını ikrar etti.
+Mahfuz|Saklı, korunmuş|Her hakkı mahfuzdur.
+Himmet|Çaba, yardım|Büyüklerin himmetiyle okul açıldı.
+Mütemadiyen|Durmadan|Yağmur mütemadiyen yağdı.
+Dem|Zaman, an|Çocukluk demlerini andı.
+Mazhar|Erişmiş, kavuşmuş|Büyük bir ilgiye mazhar oldu.
+Husumet|Düşmanlık|İki aile arasındaki husumet bitti.
+Hıfzetmek|Ezberlemek, saklamak|Şiirin tamamını hıfzetti.
+İmtina|Kaçınma|Konuşmaktan imtina etti.
+Ehemmiyet|Önem|Bu işin ehemmiyeti büyük.
+Lüzum|Gerek|Telaşa lüzum yok.
+Binaenaleyh|Bundan dolayı|Yol kapandı, binaenaleyh yarın gideceğiz.
+Muhit|Çevre|İyi bir muhitte büyüdü.
+Fasih|Açık ve düzgün|Fasih bir Türkçeyle konuşurdu.
+Elem|Acı, üzüntü|Elemini kimseye belli etmedi.
+Beliğ|Düzgün ve etkili|Beliğ bir konuşma yaptı.
+Hüviyet|Kimlik|Mahalle yeni bir hüviyet kazandı.
+Münevver|Aydın|Münevver bir hanımdı.
+Girift|Karışık, iç içe|Girift bir mesele bu.
+Mazur|Özrü olan|Beni mazur görün.
+Meserret|Sevinç|Haber evde meserretle karşılandı.
+Hacalet|Utanç|Hacaletten başını kaldıramadı.
+Leziz|Tadı güzel|Leziz bir sofra kurdular.
+Bariz|Belirgin|Arada bariz bir fark var.
+Mümeyyiz|Ayırt eden|Mümeyyiz bir kulağı vardı.
+İtibar|Saygınlık, değer|Çevresinde büyük itibarı var.
+Cevval|Hareketli, atılgan|Cevval bir çırak buldular.
+Müthiş|Şaşılacak derecede büyük|Müthiş bir gürültü koptu.
+Muhasebe|Hesaplaşma, hesap işi|Her gece nefis muhasebesi yapardı.
+İttifak|Anlaşma, birlik|Karar ittifakla alındı.
+Aguş|Kucak|Çocuk annesinin aguşunda uyudu.
+Hassas|Duyarlı|Terazi çok hassastır.
+Felah|Kurtuluş|Felaha giden yol sabırdan geçer.
+İhtişam|Görkem|Sarayın ihtişamı sürüyor.
+Kusur|Eksiklik|Kusura bakma, geç kaldım.
+Meşveret|Danışma|İşlerini meşveretle yürütürdü.

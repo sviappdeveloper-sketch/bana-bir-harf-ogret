@@ -116,7 +116,29 @@ day 011607002027.00; adb shell input keyevent HOME; fire 4; shot 62_gun22_hadis
 adb shell am start -S -W -n $P/$N.MainActivity --ei detail 2 >/dev/null; shot 63_gun22_detay
 day 012307002027.00; adb shell am start -S -W -n $P/$N.MainActivity --ei detail 4 >/dev/null; shot 64_gun29_tavsiye
 day 012407002027.00; check "30. gun" "$(ui)" "Study, Book"
-day 012507002027.00; check "31. gun basa doner" "$(ui)" "Knowledge, Read"
+day 012507002027.00; W1=$(python3 -c "import json;print(json.load(open('app/src/main/assets/content.json'))['days'][30]['words'][0]['en'])"); check "31. gun yeni icerik" "$(ui)" "$W1"
+day 032607002027.00; check "91. gun basa doner" "$(ui)" "Knowledge, Read"
+# Gunluk miktar: 3 kat, ek slotlar, detay, oneri
+day 032707002027.00; adb shell am start -S -W -n $P/$N.MainActivity --ei detail -2 >/dev/null; sleep 1; tapon "Günlük miktar"; shot a0_miktar; check "miktar sayfasi" "$(ui)" "Günde 42 tam ekran"
+tapon "3 kat"; sleep 1; shot a1_uc_kat; adb shell am start -S -W -n $P/$N.MainActivity >/dev/null; sleep 2; shot a2_ana_uc; check "21 bilgi hedefi" "$(ui)" "21 bilgi okuyunca"; check "3 katta ana ekran kaymiyor" "$(ui | grep -o 'class="android.widget.ScrollView"[^>]*scrollable="[a-z]*"')" 'scrollable="false"'
+adb shell am start -S -W -n $P/$N.MainActivity --ei detail -5 >/dev/null; shot a3_saatler
+check "ek alarmlar kurulu" "$(adb shell dumpsys alarm | grep -c "$P.*AlarmReceiver")" "[0-9][0-9]"
+adb shell input keyevent HOME; fire 42; check "3. ayet tam ekran" "$(topact)" ReminderActivity; shot a4_ayet3; sleep 1; tap; sleep 1; gone "3. ayet kapaniyor"
+adb shell am start -S -W -n $P/$N.MainActivity >/dev/null; sleep 2; check "1 bilgi sayildi" "$(ui)" "Bugün 1 bilgi"; check "ayet 1 / 3" "$(ui)" 'text="1 / 3"'
+adb shell am start -S -W -n $P/$N.MainActivity --ei detail 1 >/dev/null; shot a5_15kelime; check "15 kelime" "$(ui)" "15 kelimesi"
+adb shell am start -S -W -n $P/$N.MainActivity --ei detail 4 >/dev/null; shot a6_tavsiyeler
+day 032807002027.00; W4=$(python3 -c "import json;print(json.load(open('app/src/main/assets/content.json'))['days'][4]['words'][0]['en'])"); check "3 katta ertesi gun 3 ilerliyor" "$(ui)" "$W4"
+adb shell am start -S -W -n $P/$N.MainActivity --ei detail -11 >/dev/null; sleep 1; tapon "Kapat"; check "tekrarsiz 24" "$(ui)" "Günde 24 tam ekran"; tapon "Normal"; tapon "Aç"
+adb shell input keyevent HOME; fire 42; gone "kapali takim gelmiyor"
+adb shell am force-stop $P; D0=$(adb shell 'echo $(( ($(date +%s) + 10800) / 86400 ))' | tr -d '\r'); X=""; for k in 1 2 3 4 5 6; do X="$X<int name=\\\"log$((D0-k))\\\" value=\\\"319\\\" />"; done
+adb shell "run-as $P sed -i \"s#</map>#$X</map>#\" shared_prefs/app.xml"; adb shell am start -W -n $P/$N.MainActivity >/dev/null; sleep 3; shot a7_oneri; check "duzenli okuyana oneri" "$(ui)" "2 kata çıkar"; tapon "BÖYLE İYİ"; tapon "Böyle iyi"
+# PDF ekleme
+adb shell mkdir -p /sdcard/Download; adb push tools/deneme.pdf /sdcard/Download/Deneme_Kitabi.pdf >/dev/null; adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/Deneme_Kitabi.pdf >/dev/null
+tapon "Kitaplık"; for i in 1 2 3; do ui > shots/ui.xml; grep -q 'text="PDF ekle"' shots/ui.xml && break; adb shell input swipe 540 1500 540 1000 300; sleep 1; done; shot b0_pdf_ekle; tapon "PDF ekle"; sleep 4; shot b1_secici
+ui > shots/secici.xml; tapon "Deneme_Kitabi.pdf"; sleep 4; shot b2_eklendi; check "PDF kitaplikta" "$(ui)" "Deneme Kitabi"; check "PDF sayfa sayisi" "$(ui)" "5 sayfa"
+tapon "Deneme Kitabi"; sleep 3; shot b3_pdf; check "PDF aciliyor" "$(ui)" 'text="1 / 5"'; tapon "Sonraki"; tapon "Sonraki"; adb shell input swipe 900 1100 150 1100 120; sleep 1; check "kaydirinca sayfa degisiyor" "$(ui)" 'text="4 / 5"'
+tapon "+"; tapon "+"; sleep 1; shot b4_yakin; adb shell input swipe 600 1400 400 900 400; sleep 1; shot b5_gezin
+adb shell am force-stop $P; adb shell am start -W -n $P/$N.MainActivity >/dev/null; sleep 2; tapon "Kitaplık"; check "PDF kaldigi sayfa" "$(ui)" "Sayfa 4"; shot b6_devam; tapon "Devam et"; sleep 2; check "PDF 4. sayfadan devam" "$(ui)" 'text="4 / 5"'
 adb shell am force-stop $P; adb shell am start -n $P/$N.MainActivity >/dev/null; sleep 0.9; adb exec-out screencap -p > shots/50_acilis.png; sleep 2; check "acilis kapaniyor" "$(ui)" "Takip"
 adb shell input keyevent HOME; sleep 1; adb shell input swipe 540 2000 540 400 200; sleep 2; adb exec-out screencap -p > shots/51_simge.png; adb shell input keyevent HOME
 adb logcat -d -b crash > shots/crash.txt
