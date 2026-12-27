@@ -1,0 +1,85 @@
+OK   acikken tam ekran tur 0
+OK   geri tusu kapatmiyor tur 0
+OK   acikken tam ekran tur 2
+OK   geri tusu kapatmiyor tur 2
+OK   acikken tam ekran tur 3
+OK   geri tusu kapatmiyor tur 3
+OK   acikken tam ekran tur 4
+OK   geri tusu kapatmiyor tur 4
+OK   acikken tam ekran tur 1
+OK   geri tusu kapatmiyor tur 1
+OK   dokununca sonraki kelime, ekran acik
+OK   cikinca bildirim duruyor
+OK   okunmayan 5 dk sonra geri geliyor
+OK   kaldigi kelimede
+OK   okunus gorunuyor
+OK   5. kelime ekranda
+OK   son dokunus kapatiyor
+OK   hadis tek dokunusla kapaniyor
+OK   okununca bildirimi kaldiriyor
+OK   17.00 alarmi kilitli ekranda aciliyor
+OK   ekran uyaniyor
+OK   gun donunce yeni icerik
+OK   12.30 sorusu saatinde geliyor
+OK   once Kur'an sorusu
+OK   cevapsiz kapanmiyor
+OK   Henuz degil kapatiyor
+OK   Henuz degil sonrasi yine Kur'an soruyor
+OK   Okudum kapatiyor
+OK   sonra ayeti soruyor
+OK   yeni bilgi sorunun onune geciyor
+OK   bilgiden sonra soru geri geliyor
+OK   soru kapandi
+OK   ana ekranda 2 okundu
+OK   bugun okundu yazisi
+OK   ertesi gun 2. sayfa
+OK   uygulamada Okudum sayiliyor
+OK   takip bugun
+OK   takip dun: cevapsiz okumadi
+OK   ana ekran kaymiyor
+OK   aliskanlik eklendi
+OK   aliskanlik saatinde soruyor
+OK   Yaptim kapatiyor
+OK   aliskanlik takipte
+OK   menude dort sayfa
+OK   360dp ekranda kaymiyor
+OK   nadir kelime tam ekran
+OK   nadir kelimeler 5 dokunusta kapaniyor
+OK   nadir kelime sayildi
+OK   okuma daveti
+OK   kitap secilmemisse kitaplik acilir
+OK   kitap bolumleri
+OK   geri sayim
+OK   kaldigi yer
+OK   ayni satirdan devam
+OK   10 dakika dolunca okundu
+OK   not kayitli
+OK   kitap takipte
+OK   okunduysa kitap sorulmuyor
+OK   402 bolumlu kitap aciliyor
+OK   10. gun
+OK   16. gun
+OK   30. gun
+OK   31. gun yeni icerik
+OK   91. gun basa doner
+OK   miktar sayfasi
+OK   21 bilgi hedefi
+OK   3 katta ana ekran kaymiyor
+OK   ek alarmlar kurulu
+OK   3. ayet tam ekran
+OK   3. ayet kapaniyor
+OK   1 bilgi sayildi
+OK   ayet 1 / 3
+OK   15 kelime
+OK   3 katta ertesi gun 3 ilerliyor
+OK   tekrarsiz 24
+OK   kapali takim gelmiyor
+OK   duzenli okuyana oneri
+OK   PDF kitaplikta
+OK   PDF sayfa sayisi
+OK   PDF aciliyor
+OK   kaydirinca sayfa degisiyor
+OK   PDF kaldigi sayfa
+OK   PDF 4. sayfadan devam
+OK   acilis kapaniyor
+OK   cokme yok
