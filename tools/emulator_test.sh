@@ -135,7 +135,10 @@ adb shell "run-as $P sed -i \"s#</map>#$X</map>#\" shared_prefs/app.xml"; adb sh
 # PDF ekleme
 adb shell mkdir -p /sdcard/Download; adb push tools/deneme.pdf /sdcard/Download/Deneme_Kitabi.pdf >/dev/null; adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/Deneme_Kitabi.pdf >/dev/null
 tapon "Kitaplık"; for i in 1 2 3; do ui > shots/ui.xml; grep -q 'text="PDF ekle"' shots/ui.xml && break; adb shell input swipe 540 1500 540 1000 300; sleep 1; done; shot b0_pdf_ekle; tapon "PDF ekle"; sleep 4; shot b1_secici
-ui > shots/secici.xml; tapon "Deneme_Kitabi.pdf"; sleep 4; shot b2_eklendi; check "PDF kitaplikta" "$(ui)" "Deneme Kitabi"; check "PDF sayfa sayisi" "$(ui)" "5 sayfa"
+menuac() { ui > shots/ui.xml; set -- $(grep -o 'content-desc="Show roots"[^>]*bounds="[^"]*"' shots/ui.xml | head -1 | grep -o '\[[0-9,]*\]\[[0-9,]*\]' | tr -c '0-9\n' ' '); [ -n "$4" ] && adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); sleep 2; }
+menuac; shot b1a_menu; tapon "Downloads"; sleep 3; ui > shots/secici.xml
+if ! grep -q "Deneme_Kitabi" shots/secici.xml; then menuac; K=$(grep -o 'text="[^"]*sdk[^"]*"' shots/ui.xml | head -1); ui > shots/ui.xml; K=$(grep -io 'text="[^"]*sdk[^"]*"' shots/ui.xml | head -1 | sed 's/text="//;s/"$//'); tapon "$K"; sleep 2; tapon "Download"; sleep 2; ui > shots/secici.xml; fi
+shot b1b_dosya; tapon "Deneme_Kitabi.pdf"; sleep 4; shot b2_eklendi; check "PDF kitaplikta" "$(ui)" "Deneme Kitabi"; check "PDF sayfa sayisi" "$(ui)" "5 sayfa"
 tapon "Deneme Kitabi"; sleep 3; shot b3_pdf; check "PDF aciliyor" "$(ui)" 'text="1 / 5"'; tapon "Sonraki"; tapon "Sonraki"; adb shell input swipe 900 1100 150 1100 120; sleep 1; check "kaydirinca sayfa degisiyor" "$(ui)" 'text="4 / 5"'
 tapon "+"; tapon "+"; sleep 1; shot b4_yakin; adb shell input swipe 600 1400 400 900 400; sleep 1; shot b5_gezin
 adb shell am force-stop $P; adb shell am start -W -n $P/$N.MainActivity >/dev/null; sleep 2; tapon "Kitaplık"; check "PDF kaldigi sayfa" "$(ui)" "Sayfa 4"; shot b6_devam; tapon "Devam et"; sleep 2; check "PDF 4. sayfadan devam" "$(ui)" 'text="4 / 5"'
