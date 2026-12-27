@@ -6,6 +6,8 @@
         <item name="android:windowSplashScreenBackground">#0C4A3E</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_empty</item>
         <item name="android:colorAccent">#0C4A3E</item>
+        <item name="android:buttonBarButtonStyle">@style/DialogButton</item>
+        <item name="android:alertDialogTheme">@style/Dialog</item>
     </style>
     <style name="ReminderTheme" parent="AppTheme">
         <item name="android:windowBackground">#0C4A3E</item>
