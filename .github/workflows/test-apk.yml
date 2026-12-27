@@ -20,6 +20,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.13' }
       - run: gradle --no-daemon lintDebug assembleDebug
+      - name: Test surumunu yayinla
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          N=${{ github.run_number }}
+          cp app/build/outputs/apk/debug/app-debug.apk BanaBirHarfOgret-test-$N.apk
+          gh release create test-$N BanaBirHarfOgret-test-$N.apk --prerelease --target "$GITHUB_SHA" --title "Test $N" --notes "Test sürümü"
       - name: KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -40,9 +46,3 @@ jobs:
           [ -d shots ] || exit 0
           cd shots && git init -q -b ci-shots && git add . && git -c user.name=ci -c user.email=ci@localhost commit -qm "Ekran goruntuleri"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-shots
-      - name: Test surumunu yayinla
-        env: { GH_TOKEN: '${{ github.token }}' }
-        run: |
-          N=${{ github.run_number }}
-          cp app/build/outputs/apk/debug/app-debug.apk BanaBirHarfOgret-test-$N.apk
-          gh release create test-$N BanaBirHarfOgret-test-$N.apk --prerelease --target "$GITHUB_SHA" --title "Test $N" --notes "Test sürümü"

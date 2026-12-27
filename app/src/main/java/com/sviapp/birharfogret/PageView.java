@@ -23,6 +23,8 @@ final class PageView extends View {
     private final GestureDetector touch;
     private final OverScroller scroller;
     private Bitmap page;
+    private float downX, downY;
+    private boolean swipe;
     private float ratio = 1.4f, zoom = 1, x, y;
 
     PageView(Context c, Host host) {
@@ -38,7 +40,6 @@ final class PageView extends View {
             @Override public boolean onDown(MotionEvent e) { scroller.forceFinished(true); return true; }
             @Override public boolean onScroll(MotionEvent a, MotionEvent b, float dx, float dy) { x -= dx; y -= dy; settle(); return true; }
             @Override public boolean onFling(MotionEvent a, MotionEvent b, float vx, float vy) {
-                if (zoom < 1.05f && Math.abs(vx) > Math.abs(vy) * 1.3f) { host.turn(vx < 0 ? 1 : -1); return true; }
                 scroller.fling((int) x, (int) y, (int) vx, (int) vy, (int) Math.min(0, getWidth() - w()), 0, (int) Math.min(0, getHeight() - h()), 0);
                 postInvalidateOnAnimation();
                 return true;
@@ -87,6 +88,13 @@ final class PageView extends View {
     @Override public boolean performClick() { return super.performClick(); }
 
     @Override public boolean onTouchEvent(MotionEvent e) {
+        int act = e.getActionMasked();
+        if (act == MotionEvent.ACTION_DOWN) { downX = e.getX(); downY = e.getY(); swipe = zoom < 1.05f; }
+        if (act == MotionEvent.ACTION_POINTER_DOWN) swipe = false;
+        if (act == MotionEvent.ACTION_UP && swipe) {
+            float dx = e.getX() - downX, dy = e.getY() - downY;
+            if (Math.abs(dx) > getWidth() / 6f && Math.abs(dx) > Math.abs(dy) * 1.3f) host.turn(dx < 0 ? 1 : -1);
+        }
         pinch.onTouchEvent(e);
         if (!pinch.isInProgress()) touch.onTouchEvent(e);
         return true;
